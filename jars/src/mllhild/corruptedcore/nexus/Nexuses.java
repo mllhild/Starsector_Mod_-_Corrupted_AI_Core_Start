@@ -32,6 +32,9 @@ public final class Nexuses {
 		Global.getSector().registerPlugin(new NexusCampaignPlugin());
 		Global.getSector().addTransientListener(new NexusBattleListener());
 		Global.getSector().getListenerManager().addListener(new NexusEconomy(), true);
+		for (CorruptedNexus nexus : getList()) {
+			nexus.matchStationToCore();
+		}
 		restoreIntel();
 	}
 
@@ -63,6 +66,11 @@ public final class Nexuses {
 
 	public static int getCount() {
 		return getList().size();
+	}
+
+	/** False once the Nexus was destroyed. */
+	public static boolean exists(CorruptedNexus nexus) {
+		return getList().contains(nexus);
 	}
 
 	/** Returns the Nexus that this station or dock belongs to, or null. */

@@ -61,6 +61,46 @@
 	"cacs_nexusesForBetaGuards":3,
 	"cacs_nexusesForAlphaGuards":6,
 
+	# The Omega hunt starts when the player destroys a Remnant Nexus or capital ship, meets Omega, Threat or Dweller
+	# ships, or reaches this level.
+	"cacs_huntLevel":10,
+	"cacs_firstHuntDaysMin":5,
+	"cacs_firstHuntDaysMax":10,
+	# Days until a hunting fleet gives up
+	"cacs_huntDuration":40,
+	# Four tiers: from how many Nexuses on, the size of the Remnant escort in fleet points, and the days between the end
+	# of one hunt and the start of the next. The Omega ships are 1 shard, 2 shards, 1 facet and 1 shard, and 1 tesseract
+	# and 2 shards.
+	"cacs_hunt1_nexuses":0,
+	"cacs_hunt1_points":40,
+	"cacs_hunt1_days":60,
+	"cacs_hunt2_nexuses":3,
+	"cacs_hunt2_points":80,
+	"cacs_hunt2_days":45,
+	"cacs_hunt3_nexuses":6,
+	"cacs_hunt3_points":130,
+	"cacs_hunt3_days":30,
+	"cacs_hunt4_nexuses":10,
+	"cacs_hunt4_points":200,
+	"cacs_hunt4_days":20,
+
+	# Attacks on Nexuses by the Hegemony, Tri-Tachyon and the Knights of Ludd. They start after this many days, or as
+	# soon as the player has this many Nexuses.
+	"cacs_attackGraceDays":180,
+	"cacs_attackNexuses":3,
+	# Only Nexuses within this distance from the center of the map are attacked. One light-year is 2000.
+	"cacs_attackRadius":30000,
+	"cacs_firstAttackDaysMin":5,
+	"cacs_firstAttackDaysMax":15,
+	# Days between the end of one attack and the next
+	"cacs_attackDaysMin":60,
+	"cacs_attackDaysMax":90,
+	# Days the fleets prepare before they leave. The player knows about the attack during that time.
+	"cacs_attackWarningDays":15,
+	# Total size of the attacking fleets. 1 is a small patrol, and 10 is the largest fleet of a faction.
+	"cacs_attackBaseSize":6,
+	"cacs_attackSizePerNexus":2,
+
 	# Nexus Dominion skills
 	"cacs_rapidAssemblyPercent":25,
 	"cacs_deepExtractionPercent":25,

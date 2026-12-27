@@ -13,6 +13,7 @@ import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithTriggers.OfficerQuality;
 import com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantAssignmentAI;
 import com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantSeededFleetManager;
+import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.skills.NexusSkills;
 
@@ -22,6 +23,8 @@ public class NexusFleetManager extends SourceBasedFleetManager {
 	private static final float RANGE_LIGHT_YEARS = 1f;
 	private static final float RESPAWN_DAYS = 15f;
 	private static final float LARGE_FLEET_POINTS = 90f;
+	/** About what AI cores and good ships add to a guard fleet's points. */
+	private static final float STRENGTH_PER_POINT = 1.5f;
 
 	NexusFleetManager(CampaignFleetAPI station) {
 		super(station, RANGE_LIGHT_YEARS, 0, 0, RESPAWN_DAYS);
@@ -50,6 +53,22 @@ public class NexusFleetManager extends SourceBasedFleetManager {
 		return OfficerQuality.AI_GAMMA;
 	}
 
+	private static float getSizeMultiplier() {
+		return NexusSkills.ROOTED_DEFENSES.isKnown() ? 1f + NexusSkills.ROOTED_DEFENSES.getPercent() / 100f : 1f;
+	}
+
+	/** Whether the player is close enough for the guard fleets of this station to exist. */
+	static boolean isActive(CampaignFleetAPI station) {
+		return Misc.getDistanceLY(station, Global.getSector().getPlayerFleet()) <= RANGE_LIGHT_YEARS;
+	}
+
+	/** Estimated strength of one guard fleet, for when there are none to measure. */
+	static float getAverageStrength() {
+		float points = (Global.getSettings().getInt("cacs_guardFleetMinPoints")
+				+ Global.getSettings().getInt("cacs_guardFleetMaxPoints")) / 2f;
+		return points * getSizeMultiplier() * STRENGTH_PER_POINT;
+	}
+
 	@Override
 	protected CampaignFleetAPI spawnFleet() {
 		if (!(source.getContainingLocation() instanceof StarSystemAPI)) return null;
@@ -58,10 +77,7 @@ public class NexusFleetManager extends SourceBasedFleetManager {
 
 		int min = Global.getSettings().getInt("cacs_guardFleetMinPoints");
 		int max = Global.getSettings().getInt("cacs_guardFleetMaxPoints");
-		float points = min + random.nextInt(max - min + 1);
-		if (NexusSkills.ROOTED_DEFENSES.isKnown()) {
-			points *= 1f + NexusSkills.ROOTED_DEFENSES.getPercent() / 100f;
-		}
+		float points = (min + random.nextInt(max - min + 1)) * getSizeMultiplier();
 
 		// Made as a Remnant fleet so that it gets their ships and AI cores.
 		FleetParamsV3 params = new FleetParamsV3(source.getLocationInHyperspace(), Factions.REMNANTS,
