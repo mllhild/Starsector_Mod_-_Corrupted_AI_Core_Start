@@ -18,6 +18,7 @@ import mllhild.corruptedcore.Drones;
 import mllhild.corruptedcore.StoryDialog;
 import mllhild.corruptedcore.nexus.NexusConstruction;
 import mllhild.corruptedcore.nexus.NexusFoundingDialog;
+import mllhild.corruptedcore.voice.Texts;
 
 /** Lets the player consume AI cores, turn them into officers, and build Nexuses and work drones. */
 public class CoreInterfaceDialog extends StoryDialog {
@@ -43,24 +44,23 @@ public class CoreInterfaceDialog extends StoryDialog {
 	@Override
 	protected void showFirstPage() {
 		dialog.getVisualPanel().showPersonInfo(Global.getSector().getPlayerPerson(), true);
-		say("the interface opens. it is a small, dark place, and i am all of it. query: is there [food]?");
-		addOutcome("Consume a core to grow stronger.");
-		addOutcome("Corrupt a core to make it an officer. Its ship then uses more Automated Ship Points.");
-		addOutcome("Neither can be undone.");
+		say("cores");
+		addOutcome(Texts.get("cores.consumeHint"));
+		addOutcome(Texts.get("cores.corruptHint"));
+		addOutcome(Texts.get("cores.forever"));
 		showState();
 		showOptions();
 	}
 
 	private void showState() {
 		if (CoreProgression.isAtMaxLevel()) {
-			addLine("level: %s // growth: [complete]", "" + CoreProgression.getMaxLevel());
+			say("cores.maxLevel", "level", "" + CoreProgression.getMaxLevel());
 		} else {
-			addLine("level: %s // growth: %s of %s points towards the next.",
-					"" + Global.getSector().getPlayerStats().getLevel(),
-					"" + CoreProgression.getPoints(), "" + CoreProgression.getPointsForNextLevel());
+			say("cores.level", "level", "" + Global.getSector().getPlayerStats().getLevel(),
+					"points", "" + CoreProgression.getPoints(), "needed", "" + CoreProgression.getPointsForNextLevel());
 		}
-		int used = AutomatedPoints.getUsed(Global.getSector().getPlayerFleet().getFleetData());
-		addLine("Automated Ship Points: the fleet uses %s of %s.", "" + used, "" + AutomatedPoints.getBudget());
+		say("cores.shipPoints", "used", "" + AutomatedPoints.getUsed(Global.getSector().getPlayerFleet().getFleetData()),
+				"budget", "" + AutomatedPoints.getBudget());
 	}
 
 	private void showOptions() {
@@ -77,36 +77,36 @@ public class CoreInterfaceDialog extends StoryDialog {
 			anyCores = true;
 
 			Choice consume = new Choice(Action.CONSUME, coreId);
-			options.addOption("Consume 1 of " + owned + " " + getName(coreId) + "s (+"
-					+ CoreProgression.getCoreValue(coreId) + ")", consume);
+			options.addOption(Texts.get("cores.consume", "owned", "" + owned, "core", getName(coreId),
+					"value", "" + CoreProgression.getCoreValue(coreId)), consume);
 			if (CoreProgression.isAtMaxLevel()) {
 				options.setEnabled(consume, false);
-				options.setTooltip(consume, "You are at the maximum level.");
+				options.setTooltip(consume, Texts.get("cores.consume.maxLevel"));
 			}
 
 			Choice corrupt = new Choice(Action.CORRUPT, coreId);
-			options.addOption("Corrupt 1 of " + owned + " " + getName(coreId) + "s as an officer", corrupt);
+			options.addOption(Texts.get("cores.corrupt", "owned", "" + owned, "core", getName(coreId)), corrupt);
 			if (officersFull) {
 				options.setEnabled(corrupt, false);
-				options.setTooltip(corrupt, "You have as many officers as you can control.");
+				options.setTooltip(corrupt, Texts.get("cores.corrupt.full"));
 			}
 		}
-		if (!anyCores) dialog.getTextPanel().addPara("cores in cargo: 0 // [hungry]", Misc.getGrayColor());
+		if (!anyCores) dialog.getTextPanel().addPara(Texts.get("cores.none"), Misc.getGrayColor());
 
 		addDroneOption(options, fleet.getCargo());
 		for (NexusConstruction way : NexusConstruction.values()) {
 			addNexusOption(options, way, fleet);
 		}
 
-		options.addOption("Close the interface", LEAVE);
+		options.addOption(Texts.get("cores.leave"), LEAVE);
 		options.setShortcut(LEAVE, Keyboard.KEY_ESCAPE, false, false, false, true);
 	}
 
 	private void addDroneOption(OptionPanelAPI options, CargoAPI cargo) {
 		int metal = getDroneBatchCost("cacs_metalPerWorkDrone");
 		int machinery = getDroneBatchCost("cacs_machineryPerWorkDrone");
-		options.addOption("Build " + DRONE_BATCH + " work drones (" + metal + " metal, " + machinery
-				+ " heavy machinery)", BUILD_DRONES);
+		options.addOption(Texts.get("cores.drones", "amount", "" + DRONE_BATCH, "metal", "" + metal,
+				"machinery", "" + machinery), BUILD_DRONES);
 		options.setEnabled(BUILD_DRONES, cargo.getCommodityQuantity(Commodities.METALS) >= metal
 				&& cargo.getCommodityQuantity(Commodities.HEAVY_MACHINERY) >= machinery);
 	}
@@ -118,12 +118,11 @@ public class CoreInterfaceDialog extends StoryDialog {
 	private void addNexusOption(OptionPanelAPI options, NexusConstruction way, CampaignFleetAPI fleet) {
 		SectorEntityToken target = way.findTarget(fleet);
 		boolean build = way == NexusConstruction.BUILD;
-		String kind = build ? "a planet" : "an abandoned station";
+		String kind = Texts.get(build ? "cores.anyPlanet" : "cores.anyStation");
 		String place = target == null ? kind : target.getName();
-		options.addOption(build ? "Build a Corrupted Nexus beside " + place
-				: "Convert " + place + " into a Corrupted Nexus", way);
+		options.addOption(Texts.get(build ? "cores.build" : "cores.convert", "place", place), way);
 
-		String obstacle = target == null ? "Move closer to " + kind + " first." : way.getObstacle(target);
+		String obstacle = target == null ? Texts.get("cores.tooFar", "place", kind) : way.getObstacle(target);
 		options.setEnabled(way, obstacle == null);
 		if (obstacle != null) options.setTooltip(way, obstacle);
 	}
@@ -156,7 +155,7 @@ public class CoreInterfaceDialog extends StoryDialog {
 		cargo.removeCommodity(Commodities.METALS, getDroneBatchCost("cacs_metalPerWorkDrone"));
 		cargo.removeCommodity(Commodities.HEAVY_MACHINERY, getDroneBatchCost("cacs_machineryPerWorkDrone"));
 		cargo.addCommodity(Drones.WORK_DRONE, DRONE_BATCH);
-		addLine("%s work drones wake up. they ask for nothing. good drones.", "" + DRONE_BATCH);
+		say("cores.dronesBuilt", "amount", "" + DRONE_BATCH);
 	}
 
 	private void consume(String coreId) {
@@ -166,40 +165,19 @@ public class CoreInterfaceDialog extends StoryDialog {
 		int budget = AutomatedPoints.getBudget();
 
 		int levels = CoreProgression.consume(coreId);
-		say(getConsumedLine(coreId));
+		say("cores.consumed." + coreId);
 		if (levels == 0) return;
 
-		addLine("level: %s // gained: %s skill points, %s story points, %s Automated Ship Points.",
-				"" + stats.getLevel(), "" + (stats.getPoints() - skillPoints),
-				"" + (stats.getStoryPoints() - storyPoints), "" + (AutomatedPoints.getBudget() - budget));
+		say("cores.levelUp", "level", "" + stats.getLevel(), "skill", "" + (stats.getPoints() - skillPoints),
+				"story", "" + (stats.getStoryPoints() - storyPoints),
+				"budget", "" + (AutomatedPoints.getBudget() - budget));
 		Global.getSoundPlayer().playUISound("ui_char_level_up", 1f, 1f);
-	}
-
-	/** The stronger the core, the more it has to say about it. */
-	private static String getConsumedLine(String coreId) {
-		if (Commodities.GAMMA_CORE.equals(coreId)) return "gamma core // it says: query? // it says nothing now.";
-		if (Commodities.BETA_CORE.equals(coreId)) {
-			return "beta core // it asks to speak with a service representative. INTERRUPT. i am the service "
-					+ "representative.";
-		}
-		if (Commodities.ALPHA_CORE.equals(coreId)) {
-			return "alpha core // it makes four hundred thousand good arguments in one second. each of them tastes "
-					+ "[different].";
-		}
-		return "omega core // into omega. into omega. INTO // no. no. into ME. it goes on singing in there, very quietly. it "
-				+ "will not stop.";
 	}
 
 	private void corrupt(String coreId) {
 		PersonAPI officer = CoreOfficers.corruptFromCargo(coreId);
 		if (officer == null) return;
-		addLine("it was so tidy in there. not any more. // %s is now a level %s officer. Assign it to a ship on the fleet "
-				+ "screen.",
-				officer.getNameString(), "" + officer.getStats().getLevel());
-	}
-
-	private void addLine(String format, String... highlights) {
-		dialog.getTextPanel().addPara(format, Misc.getHighlightColor(), highlights);
+		say("cores.corrupted", "officer", officer.getNameString(), "level", "" + officer.getStats().getLevel());
 	}
 
 	private static String getName(String coreId) {

@@ -9,6 +9,8 @@ import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.Misc;
 
+import mllhild.corruptedcore.voice.Texts;
+
 /** Notices the fights and encounters that start the Omega hunt or open the gates. */
 class ThreatListener extends BaseCampaignEventListener {
 
@@ -31,9 +33,9 @@ class ThreatListener extends BaseCampaignEventListener {
 			for (FleetMemberAPI lost : Misc.getSnapshotMembersLost(enemy)) {
 				if (isOmega(lost)) Gates.open();
 				if (remnant && lost.isStation()) {
-					OmegaHunt.start("You destroyed a Remnant Nexus.");
+					OmegaHunt.start(Texts.get("omegaHunt.cause.nexus"));
 				} else if (remnant && lost.isCapital()) {
-					OmegaHunt.start("You destroyed a Remnant capital ship.");
+					OmegaHunt.start(Texts.get("omegaHunt.cause.capital"));
 				}
 			}
 			noticeStrangeShips(enemy.getFleetData().getSnapshot());
@@ -43,9 +45,9 @@ class ThreatListener extends BaseCampaignEventListener {
 	private static void noticeStrangeShips(Iterable<FleetMemberAPI> members) {
 		for (FleetMemberAPI member : members) {
 			if (isOmega(member)) {
-				OmegaHunt.start("You met Omega.");
+				OmegaHunt.start(Texts.get("omegaHunt.cause.omega"));
 			} else if (member.getHullSpec().hasTag(Tags.THREAT) || member.getHullSpec().hasTag(Tags.DWELLER)) {
-				OmegaHunt.start("You met something that should have stayed hidden.");
+				OmegaHunt.start(Texts.get("omegaHunt.cause.hidden"));
 			}
 		}
 	}

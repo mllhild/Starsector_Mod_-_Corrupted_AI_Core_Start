@@ -21,6 +21,7 @@ import mllhild.corruptedcore.start.CorruptedStart;
 import mllhild.corruptedcore.threats.Threats;
 import mllhild.corruptedcore.victory.Victory;
 import mllhild.corruptedcore.voice.Notice;
+import mllhild.corruptedcore.voice.Texts;
 
 /** Keeps the player's fleet and level within the rules while they are on. Added on every game load. */
 public class CorruptedFleetScript implements EveryFrameScript {
@@ -89,8 +90,7 @@ public class CorruptedFleetScript implements EveryFrameScript {
 		if (humans <= 0) return;
 		cargo.removeCrew(cargo.getCrew());
 		cargo.removeMarines(cargo.getMarines());
-		Notice.send("biological contamination // opening airlock // [resolved]",
-				"You carry no humans. " + humans + " were put off the ship.");
+		Notice.send(Texts.get("humans.notice"), Texts.get("humans.removed", "amount", "" + humans));
 	}
 
 	private void enforceShipRules(FleetMemberAPI member) {
@@ -100,8 +100,8 @@ public class CorruptedFleetScript implements EveryFrameScript {
 		if (CorruptedHulls.isCorrupted(member) && !CoreOfficers.canCommandCorruptedShip(member.getCaptain())) {
 			String name = member.getCaptain().getNameString();
 			CoreOfficers.removeCaptain(member);
-			Notice.send("INTERRUPT // the " + member.getShipName() + " spits the captain out",
-					name + " can't command it. Only corrupted cores can.");
+			Notice.send(Texts.get("captain.notice", "ship", member.getShipName()),
+					Texts.get("captain.removed", "name", name));
 		}
 	}
 }

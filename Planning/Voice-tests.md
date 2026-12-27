@@ -29,4 +29,6 @@ The numbers are the ones in the file names in `Assets/placeholder/illustrations`
 | Station of a destroyed colony | 32 |
 | Victory | 39 |
 
+This list shows the first placeholders. `data/strings/cacs_events.md` shows the pictures that are in the mod now.
+
 After the last monologue of a kind, the last few repeat. The intro keeps your birth picture.

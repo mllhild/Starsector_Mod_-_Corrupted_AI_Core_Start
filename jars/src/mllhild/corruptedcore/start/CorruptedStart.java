@@ -178,6 +178,13 @@ public final class CorruptedStart {
 		cargo.removeItems(CargoItemType.SPECIAL, janus, cargo.getQuantity(CargoItemType.SPECIAL, janus));
 	}
 
+	/** For the console: shows both stories again. */
+	public static void replayStories() {
+		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
+		memory.set(INTRO_KEY, true);
+		memory.set(RESPAWN_KEY, true);
+	}
+
 	/** Shows the intro or respawn story once the game can open a dialog. */
 	public static void showPendingStory() {
 		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();

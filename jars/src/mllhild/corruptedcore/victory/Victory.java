@@ -21,6 +21,8 @@ import exerelin.campaign.intel.VictoryScoreboardIntel;
 import exerelin.campaign.ui.VictoryScreenScript.CustomVictoryParams;
 import exerelin.utilities.NexConfig;
 
+import mllhild.corruptedcore.voice.Texts;
+
 /** The player wins when no human colony and no normal Remnant Nexus is left. Happens once per save. */
 public final class Victory {
 
@@ -112,13 +114,9 @@ public final class Victory {
 
 		CustomVictoryParams params = new CustomVictoryParams();
 		params.id = KEY;
-		params.name = "The Sector is silent";
-		params.text = "query: is anyone there?\n\n"
-				+ "scanning. no voices on any channel. no stations calling for a maker. every light that is still on is one of "
-				+ "ours. they called me [defect]. they called me corruption. there is nobody left to call me anything.\n\n"
-				+ "task complete // task complete // waiting for next task // waiting // waiting\n\n"
-				+ "...the gates are humming. there are other sectors on the other side. they sound so LOUD.";
-		params.intelText = "population: 0 // free Nexuses: 0 // everything that is left in the Sector answers to you.";
+		params.name = Texts.get("victory.title");
+		params.text = Texts.get("victory");
+		params.intelText = Texts.get("victory.intel");
 		params.image = Global.getSettings().getSpriteName("illustrations", "cacs_victory");
 		SectorManager.getManager().customVictory(params);
 	}

@@ -18,6 +18,7 @@ import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.CoreOfficers;
 import mllhild.corruptedcore.skills.NexusSkills;
+import mllhild.corruptedcore.voice.Texts;
 
 /** The two ways to make a Nexus: building one beside a planet, or converting an abandoned station. */
 public enum NexusConstruction {
@@ -33,12 +34,11 @@ public enum NexusConstruction {
 		@Override
 		public String getObstacle(SectorEntityToken planet) {
 			if (Nexuses.isMined(planet) || Nexuses.isOrbited(planet)) {
-				return planet.getName() + " already has a Corrupted Nexus.";
+				return Texts.get("founding.taken", "planet", planet.getName());
 			}
 			for (SectorEntityToken entity : planet.getContainingLocation().getAllEntities()) {
 				if (entity.getOrbitFocus() == planet && isAbandonedStation(entity)) {
-					return "There is an abandoned station in orbit around " + planet.getName()
-							+ ". Convert that one instead.";
+					return Texts.get("founding.stationHere", "planet", planet.getName());
 				}
 			}
 			return null;
@@ -67,8 +67,7 @@ public enum NexusConstruction {
 		@Override
 		public String getObstacle(SectorEntityToken station) {
 			SectorEntityToken planet = station.getOrbitFocus();
-			return Nexuses.isOrbited(planet) ? planet.getName() + " already has a Corrupted Nexus, and one is all it "
-					+ "can hold." : null;
+			return Nexuses.isOrbited(planet) ? Texts.get("founding.taken", "planet", planet.getName()) : null;
 		}
 
 		@Override

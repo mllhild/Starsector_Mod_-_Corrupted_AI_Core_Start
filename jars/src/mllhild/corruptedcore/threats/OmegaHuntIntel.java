@@ -13,6 +13,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.nexus.NexusIntel;
+import mllhild.corruptedcore.voice.Texts;
 
 /** Tells the player that Omega hunts them, why, and what to expect. */
 public class OmegaHuntIntel extends BaseIntelPlugin {
@@ -21,7 +22,7 @@ public class OmegaHuntIntel extends BaseIntelPlugin {
 
 	@Override
 	protected String getName() {
-		return isSendingUpdate() ? "omega query? // omega sends a fleet after you" : "Omega hunts you";
+		return Texts.get(isSendingUpdate() ? "omegaHunt.fleetTitle" : "omegaHunt.title");
 	}
 
 	/** Shows a message about the new fleet, and marks the entry as new. */
@@ -37,11 +38,10 @@ public class OmegaHuntIntel extends BaseIntelPlugin {
 			return;
 		}
 		if (!isUpdate) {
-			info.addPara("A fleet is hunting you now", Misc.getNegativeHighlightColor(), initPad);
+			info.addPara(Texts.get("omegaHunt.active"), Misc.getNegativeHighlightColor(), initPad);
 			return;
 		}
-		info.addPara("A Remnant fleet led by %s is closing in", initPad, tc, Misc.getNegativeHighlightColor(),
-				HuntTier.getCurrent().getLeaders());
+		Texts.add(info, initPad, tc, "omegaHunt.fleet", "leaders", HuntTier.getCurrent().getLeaders());
 	}
 
 	/** The loud one, because the player has to react. */
@@ -55,16 +55,11 @@ public class OmegaHuntIntel extends BaseIntelPlugin {
 		float pad = 10f;
 		HuntTier tier = HuntTier.getCurrent();
 		info.addImage(getFactionForUIColors().getLogo(), width, 128f, pad);
-		info.addPara("omega query? // omega query? // it asks for me by name. i never had a name. it says SUBMIT and it says "
-				+ "INTO OMEGA and it does not say please.", pad);
-		info.addPara("cause: " + OmegaHunt.get().getReason(), pad);
-		info.addPara("hunt level: %s of %s // expect %s with an escort of Remnants, about every %s days.", pad,
-				Misc.getHighlightColor(), "" + tier.getLevel(), "" + HuntTier.values().length, tier.getLeaders(),
-				"" + tier.getDaysBetweenHunts());
-		info.addPara("the more Corrupted Nexuses you have, the larger the fleets are and the more often they come. it can hear us "
-				+ "singing.", pad);
+		Texts.add(info, pad, "omegaHunt", "cause", OmegaHunt.get().getReason(), "level", "" + tier.getLevel(),
+				"levels", "" + HuntTier.values().length, "leaders", tier.getLeaders(),
+				"days", "" + tier.getDaysBetweenHunts());
 		if (OmegaHunt.get().isFleetHunting()) {
-			info.addPara("A fleet is hunting you now. run // or do not run.", Misc.getNegativeHighlightColor(), pad);
+			info.addPara(Texts.get("omegaHunt.warning"), Misc.getNegativeHighlightColor(), pad);
 		}
 	}
 

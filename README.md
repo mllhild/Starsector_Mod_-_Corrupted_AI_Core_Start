@@ -2,7 +2,7 @@
 
 A [Starsector](https://fractalsoftworks.com/) mod that adds a custom start to Nexerelin. You are not a captain. You are an AI core that a dying Remnant Nexus built wrong, and everyone wants you gone.
 
-Version 0.10.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
+Version 0.11.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
 
 ## Installing
 
@@ -55,7 +55,7 @@ All numbers are in `data/config/settings.json`, with a comment for each group. C
 
 ## Changing texts and pictures
 
-The core's monologues are in `data/strings/strings.json`. Each has its own picture in `graphics/cacs/illustrations/` with the same name, for example `colony_3.png`. To use another picture, replace the file with one of 480 by 300 pixels.
+[cacs_events.md](data/strings/cacs_events.md) shows every event of the mod with its text and picture. The mod reads the texts straight from that file, so you change an event by editing it there. It also explains how to replace the pictures, which are in `graphics/cacs/illustrations/`.
 
 ## For testers
 

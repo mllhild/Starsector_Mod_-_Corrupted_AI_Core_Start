@@ -17,6 +17,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 import mllhild.corruptedcore.skills.NexusSkills;
 import mllhild.corruptedcore.voice.Notice;
+import mllhild.corruptedcore.voice.Texts;
 
 /** All of the player's Corrupted Nexuses, and what they share. */
 public final class Nexuses {
@@ -117,10 +118,10 @@ public final class Nexuses {
 		if (saved) moveStorage(nexus.getStorage(), getList().get(0).getStorage());
 		nexus.removeDock();
 		Global.getSector().getPlayerFleet().getFleetData().setSyncNeeded();
-		Notice.send("signal lost: " + nexus.getSystemName() + " // it was calling for us // it st-",
-				"The Corrupted Nexus in " + nexus.getSystemName() + " was destroyed.",
-				saved ? "Its storage was moved to " + getList().get(0).getSystemName() + "."
-						: "Everything in its storage is lost.");
+		Notice.send(Texts.get("nexusLost.notice", "name", nexus.getSystemName()),
+				Texts.get("nexusLost.destroyed", "name", nexus.getSystemName()),
+				saved ? Texts.get("nexusLost.moved", "other", getList().get(0).getSystemName())
+						: Texts.get("nexusLost.nothing"));
 	}
 
 	static void moveStorage(CargoAPI from, CargoAPI to) {

@@ -28,6 +28,7 @@ import mllhild.corruptedcore.voice.Deed;
 import mllhild.corruptedcore.voice.Monologue;
 import mllhild.corruptedcore.voice.MonologueDialog;
 import mllhild.corruptedcore.voice.Notice;
+import mllhild.corruptedcore.voice.Texts;
 
 /** A corrupted core never keeps a human colony: every colony that becomes the player's is destroyed at once. */
 public final class Conquest {
@@ -167,20 +168,18 @@ public final class Conquest {
 	private static void tell(MarketAPI market, LocationAPI location, List<SectorEntityToken> stations,
 			boolean podsLeft) {
 		List<String> outcomes = new ArrayList<String>();
-		outcomes.add(market.getName() + " is destroyed.");
-		if (!stations.isEmpty()) {
-			outcomes.add("Its station is abandoned. Dock there to turn it into a Corrupted Nexus.");
-		}
-		if (podsLeft) outcomes.add("Everything worth taking is in cargo pods in orbit.");
+		outcomes.add(Texts.get("colony.destroyed", "name", market.getName()));
+		if (!stations.isEmpty()) outcomes.add(Texts.get("colony.station"));
+		if (podsLeft) outcomes.add(Texts.get("colony.pods"));
 		tell(market.getName(), location, outcomes);
 	}
 
 	/** The core only talks about it while it is there to see it. */
 	static void tell(String colony, LocationAPI location, List<String> outcomes) {
 		Monologue monologue = Deed.COLONY.commit(colony);
-		Notice.send(colony + " // population: 0", outcomes.toArray(new String[0]));
+		Notice.send(Texts.get("colony.notice", "name", colony), outcomes.toArray(new String[0]));
 		if (Global.getSector().getPlayerFleet().getContainingLocation() == location) {
-			MonologueDialog.showWhenFree(monologue, outcomes, "Leave the silence behind");
+			MonologueDialog.showWhenFree(monologue, outcomes, Texts.get("colony.leave"));
 		}
 	}
 }

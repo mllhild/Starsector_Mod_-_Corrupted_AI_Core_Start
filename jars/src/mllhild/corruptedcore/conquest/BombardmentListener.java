@@ -9,6 +9,8 @@ import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.listeners.ColonyPlayerHostileActListener;
 import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.MarketCMD.TempData;
 
+import mllhild.corruptedcore.voice.Texts;
+
 /** Notices colonies that the player destroys from orbit, without conquering them first. */
 class BombardmentListener implements ColonyPlayerHostileActListener {
 
@@ -17,7 +19,7 @@ class BombardmentListener implements ColonyPlayerHostileActListener {
 		// Larger colonies only shrink.
 		if (market.isInEconomy()) return;
 		Conquest.tell(market.getName(), market.getContainingLocation(),
-				Collections.singletonList(market.getName() + " is destroyed."));
+				Collections.singletonList(Texts.get("colony.destroyed", "name", market.getName())));
 	}
 
 	@Override

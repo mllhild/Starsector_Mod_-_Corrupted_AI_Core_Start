@@ -49,6 +49,7 @@ import mllhild.corruptedcore.threats.OmegaHunters;
 import mllhild.corruptedcore.victory.Victory;
 import mllhild.corruptedcore.voice.Deed;
 import mllhild.corruptedcore.voice.MonologueDialog;
+import mllhild.corruptedcore.voice.Texts;
 
 /** Test tools. See data/console/commands.csv for the help text. */
 public class CorruptedCommand implements BaseCommand {
@@ -245,7 +246,10 @@ public class CorruptedCommand implements BaseCommand {
 	}
 
 	private CommandResult voice() {
-		int screens = 0;
+		if (!CorruptedStart.isActive()) return rulesAreOff();
+		Texts.load();
+		CorruptedStart.replayStories();
+		int screens = 2;
 		for (Deed deed : Deed.values()) {
 			for (int number = 1; number <= deed.getMonologues(); number++) {
 				MonologueDialog.showWhenFree(deed.getMonologue(number, "Testbed"),
@@ -253,7 +257,8 @@ public class CorruptedCommand implements BaseCommand {
 				screens++;
 			}
 		}
-		Console.showMessage("Close the console to see all " + screens + " monologues, one after the other.");
+		Console.showMessage("Close the console to see " + screens + " screens, one after the other: the beginning, the "
+				+ "respawn, and every monologue.");
 		return CommandResult.SUCCESS;
 	}
 

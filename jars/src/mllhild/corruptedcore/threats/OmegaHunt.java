@@ -5,6 +5,8 @@ import java.util.Map;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 
+import mllhild.corruptedcore.voice.Texts;
+
 /** Remnant fleets led by Omega that come after the player, one at a time. Starts once and never ends. */
 public final class OmegaHunt {
 
@@ -37,7 +39,7 @@ public final class OmegaHunt {
 	static void advance(float days) {
 		if (get() == null) {
 			int level = Threats.getSetting("cacs_huntLevel");
-			if (Global.getSector().getPlayerStats().getLevel() >= level) start("You reached level " + level + ".");
+			if (Global.getSector().getPlayerStats().getLevel() >= level) start(Texts.get("omegaHunt.cause.level", "level", "" + level));
 			return;
 		}
 		get().advanceHunters(days);
@@ -70,7 +72,7 @@ public final class OmegaHunt {
 	 * the game could not create one.
 	 */
 	public static boolean hurry() {
-		start("You called it.");
+		start(Texts.get("omegaHunt.cause.console"));
 		return !get().isFleetHunting() && get().sendHunters();
 	}
 

@@ -11,6 +11,8 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.combat.EngagementResultAPI;
 import com.fs.starfarer.api.util.Misc;
 
+import mllhild.corruptedcore.voice.Texts;
+
 /**
  * A dialog that only tells the player something and has no combat or rules behind it. The core speaks in lower case, like
  * the base game's damaged AI cores, and what the player has to know is added in plain words.
@@ -40,9 +42,9 @@ public abstract class StoryDialog implements InteractionDialogPlugin {
 				PICTURE_WIDTH, PICTURE_HEIGHT);
 	}
 
-	/** Adds a paragraph that the core says or thinks. */
-	public final void say(String text) {
-		dialog.getTextPanel().addPara(text);
+	/** Adds a text from data/strings/cacs_events.md. See Texts for the values. */
+	public final void say(String id, String... values) {
+		Texts.add(dialog.getTextPanel(), id, values);
 	}
 
 	/** Adds a small line about what has changed for the player. */

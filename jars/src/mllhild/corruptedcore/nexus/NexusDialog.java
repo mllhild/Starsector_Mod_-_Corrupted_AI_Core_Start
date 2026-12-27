@@ -18,6 +18,7 @@ import mllhild.corruptedcore.CoreOfficers;
 import mllhild.corruptedcore.StoryDialog;
 import mllhild.corruptedcore.progression.CoreInterfaceDialog;
 import mllhild.corruptedcore.voice.Deed;
+import mllhild.corruptedcore.voice.Texts;
 
 /** The menu shown when the player docks at one of their Nexuses. */
 class NexusDialog extends StoryDialog {
@@ -35,10 +36,7 @@ class NexusDialog extends StoryDialog {
 	@Override
 	protected void showFirstPage() {
 		showPicture("cacs_nexusMenu");
-		say(nexus.hasAlphaCore() ? "query: is it you? // it is you. it is us. the docks were open before you asked. they "
-				+ "are always open. // they are always open"
-				: "query / query : who // is // it is you. it is [us]. docks opening. some of the docks opening. do not "
-						+ "look at the dark side of the station.");
+		say(nexus.hasAlphaCore() ? "nexusMenu.intact" : "nexusMenu.damaged");
 		showState();
 		showOptions();
 	}
@@ -49,9 +47,9 @@ class NexusDialog extends StoryDialog {
 			if (goods.length() > 0) goods.append(", ");
 			goods.append(entry.getValue()).append(" ").append(NexusIntel.getCommodityName(entry.getKey()));
 		}
-		addLine("output per month: %s and %s.", goods.toString(),
-				Misc.getDGSCredits(NexusEconomy.getIncomePerNexus()));
-		addLine("production capacity, shared by all of us: %s.", Misc.getDGSCredits(Nexuses.getCapacity()));
+		say("nexusMenu.output", "goods", goods.toString(),
+				"credits", Misc.getDGSCredits(NexusEconomy.getIncomePerNexus()));
+		say("nexusMenu.capacity", "capacity", Misc.getDGSCredits(Nexuses.getCapacity()));
 	}
 
 	private void showOptions() {
@@ -59,40 +57,38 @@ class NexusDialog extends StoryDialog {
 		options.clearOptions();
 
 		// The same keys as at a colony.
-		options.addOption("Open the storage", Option.STORAGE);
+		options.addOption(Texts.get("nexusMenu.storage"), Option.STORAGE);
 		options.setShortcut(Option.STORAGE, Keyboard.KEY_I, false, false, false, true);
-		options.addOption("Open the hangar", Option.HANGAR);
+		options.addOption(Texts.get("nexusMenu.hangar"), Option.HANGAR);
 		options.setShortcut(Option.HANGAR, Keyboard.KEY_F, false, false, false, true);
-		options.addOption("Refit your ships", Option.REFIT);
+		options.addOption(Texts.get("nexusMenu.refit"), Option.REFIT);
 		options.setShortcut(Option.REFIT, Keyboard.KEY_R, false, false, false, true);
 		addRepairOption(options);
 		options.setShortcut(Option.REPAIR, Keyboard.KEY_A, false, false, false, true);
-		options.addOption("Order ships and weapons", Option.ORDER);
-		options.setTooltip(Option.ORDER, "Orders cost credits as well as production capacity, and are delivered to "
-				+ "this Nexus.");
+		options.addOption(Texts.get("nexusMenu.order"), Option.ORDER);
+		options.setTooltip(Option.ORDER, Texts.get("nexusMenu.order.tip"));
 
 		if (!nexus.hasAlphaCore()) {
-			options.addOption("Replace its beta core with a corrupted alpha core", Option.UPGRADE);
+			options.addOption(Texts.get("nexusMenu.upgrade"), Option.UPGRADE);
 			boolean ready = CoreOfficers.find(Commodities.ALPHA_CORE) != null;
 			options.setEnabled(Option.UPGRADE, ready);
-			options.setTooltip(Option.UPGRADE, ready ? "Repairs the station, and raises the limit of guard "
-					+ "fleets by one. The corrupted beta core joins your officers." : "None of your officers is a corrupted alpha core. Corrupt one in "
-					+ "the Core Interface first.");
+			options.setTooltip(Option.UPGRADE, Texts.get(ready ? "nexusMenu.upgrade.tip" : "nexusMenu.upgrade.noCore"));
 		}
-		options.addOption("Use the Core Interface", Option.CORES);
-		options.addOption("Leave", Option.LEAVE);
+		options.addOption(Texts.get("nexusMenu.cores"), Option.CORES);
+		options.addOption(Texts.get("nexusMenu.leave"), Option.LEAVE);
 		options.setShortcut(Option.LEAVE, Keyboard.KEY_ESCAPE, false, false, false, true);
 	}
 
 	private void addRepairOption(OptionPanelAPI options) {
 		int needed = getRepairSupplies();
-		options.addOption("Repair your ships" + (needed > 0 ? " (" + needed + " supplies)" : ""), Option.REPAIR);
+		options.addOption(needed > 0 ? Texts.get("nexusMenu.repair", "supplies", "" + needed)
+				: Texts.get("nexusMenu.noRepair"), Option.REPAIR);
 		if (needed <= 0) {
 			options.setEnabled(Option.REPAIR, false);
-			options.setTooltip(Option.REPAIR, "Your ships don't need repairs.");
+			options.setTooltip(Option.REPAIR, Texts.get("nexusMenu.repair.notNeeded"));
 		} else if (getAvailableSupplies() < needed) {
 			options.setEnabled(Option.REPAIR, false);
-			options.setTooltip(Option.REPAIR, "There are not enough supplies in your cargo and in storage.");
+			options.setTooltip(Option.REPAIR, Texts.get("nexusMenu.repair.noSupplies"));
 		}
 	}
 
@@ -126,9 +122,8 @@ class NexusDialog extends StoryDialog {
 			nexus.installAlphaCore();
 			CoreOfficers.add(Commodities.BETA_CORE);
 			Deed.INTACT_NEXUS.commit(nexus.getSystemName()).show(this);
-			addOutcome("The station is repaired, and this Nexus can now keep " + nexus.getGuardFleetLimit()
-					+ " guard fleets.");
-			addOutcome("The corrupted beta core is back among your officers.");
+			addOutcome(Texts.get("intactNexus.repaired", "limit", "" + nexus.getGuardFleetLimit()));
+			addOutcome(Texts.get("intactNexus.officer"));
 			showOptions();
 			break;
 		case CORES:
@@ -176,10 +171,6 @@ class NexusDialog extends StoryDialog {
 		nexus.getStorage().removeSupplies(fromStorage);
 		fleet.getCargo().removeSupplies(needed - fromStorage);
 		fleet.getLogistics().updateRepairUtilizationForUI();
-		addLine("hull integrity [restored] // supplies used: %s", "" + needed);
-	}
-
-	private void addLine(String format, String... highlights) {
-		dialog.getTextPanel().addPara(format, Misc.getHighlightColor(), highlights);
+		say("nexusMenu.repaired", "supplies", "" + needed);
 	}
 }

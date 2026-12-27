@@ -19,6 +19,7 @@ import com.fs.starfarer.api.util.Misc;
 import mllhild.corruptedcore.Drones;
 import mllhild.corruptedcore.skills.NexusSkills;
 import mllhild.corruptedcore.voice.Notice;
+import mllhild.corruptedcore.voice.Texts;
 
 /** What the Nexuses make each month. */
 public class NexusEconomy implements EconomyTickListener, TooltipCreator {
@@ -52,9 +53,8 @@ public class NexusEconomy implements EconomyTickListener, TooltipCreator {
 	public void reportEconomyMonthEnd() {
 		if (Nexuses.getCount() == 0) return;
 		runMonth();
-		Notice.send("production cycle complete // begin again // begin again",
-				"Your Corrupted Nexuses have delivered this month's goods and drones to their storage.",
-				"You can order ships and weapons worth " + Misc.getDGSCredits(Nexuses.getCapacity()) + ".");
+		Notice.send(Texts.get("month.notice"), Texts.get("month.goods"),
+				Texts.get("month.capacity", "capacity", Misc.getDGSCredits(Nexuses.getCapacity())));
 	}
 
 	/** Everything a month brings except the credits, which the game pays out through the monthly report. */
