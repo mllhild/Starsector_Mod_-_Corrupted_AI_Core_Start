@@ -7,14 +7,12 @@ import org.lwjgl.input.Keyboard;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.CampaignUIAPI.CoreUITradeMode;
-import com.fs.starfarer.api.campaign.CargoAPI;
 import com.fs.starfarer.api.campaign.CoreInteractionListener;
 import com.fs.starfarer.api.campaign.CoreUITabId;
 import com.fs.starfarer.api.campaign.OptionPanelAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.util.Misc;
 
-import mllhild.corruptedcore.Drones;
 import mllhild.corruptedcore.StoryDialog;
 import mllhild.corruptedcore.progression.CoreInterfaceDialog;
 
@@ -22,10 +20,8 @@ import mllhild.corruptedcore.progression.CoreInterfaceDialog;
 class NexusDialog extends StoryDialog {
 
 	private enum Option {
-		STORAGE, REFIT, REPAIR, ORDER, TAKE_DRONES, CORES, LEAVE
+		STORAGE, HANGAR, REFIT, REPAIR, ORDER, CORES, LEAVE
 	}
-
-	private static final String[] DRONES = {Drones.WORK_DRONE, Drones.MARINE_DRONE};
 
 	private final CorruptedNexus nexus;
 
@@ -56,19 +52,19 @@ class NexusDialog extends StoryDialog {
 	private void showOptions() {
 		OptionPanelAPI options = dialog.getOptionPanel();
 		options.clearOptions();
-		CargoAPI storage = nexus.getStorage();
 
+		// The same keys as at a colony.
 		options.addOption("Open the storage", Option.STORAGE);
+		options.setShortcut(Option.STORAGE, Keyboard.KEY_I, false, false, false, true);
+		options.addOption("Open the hangar", Option.HANGAR);
+		options.setShortcut(Option.HANGAR, Keyboard.KEY_F, false, false, false, true);
 		options.addOption("Refit your ships", Option.REFIT);
+		options.setShortcut(Option.REFIT, Keyboard.KEY_R, false, false, false, true);
 		addRepairOption(options);
+		options.setShortcut(Option.REPAIR, Keyboard.KEY_A, false, false, false, true);
 		options.addOption("Order ships and weapons", Option.ORDER);
 		options.setTooltip(Option.ORDER, "Orders cost credits as well as production capacity, and are delivered to "
 				+ "this Nexus.");
-
-		int work = (int) storage.getCommodityQuantity(Drones.WORK_DRONE);
-		int marine = (int) storage.getCommodityQuantity(Drones.MARINE_DRONE);
-		options.addOption("Load the drones (" + work + " work, " + marine + " marine)", Option.TAKE_DRONES);
-		options.setEnabled(Option.TAKE_DRONES, work + marine > 0);
 
 		options.addOption("Use the Core Interface", Option.CORES);
 		options.addOption("Leave", Option.LEAVE);
@@ -93,6 +89,9 @@ class NexusDialog extends StoryDialog {
 		case STORAGE:
 			openScreen(CoreUITabId.CARGO);
 			break;
+		case HANGAR:
+			openScreen(CoreUITabId.FLEET);
+			break;
 		case REFIT:
 			openScreen(CoreUITabId.REFIT);
 			break;
@@ -108,10 +107,6 @@ class NexusDialog extends StoryDialog {
 					showOptions();
 				}
 			}));
-			break;
-		case TAKE_DRONES:
-			takeDrones();
-			showOptions();
 			break;
 		case CORES:
 			CoreInterfaceDialog cores = new CoreInterfaceDialog();
@@ -159,20 +154,6 @@ class NexusDialog extends StoryDialog {
 		fleet.getCargo().removeSupplies(needed - fromStorage);
 		fleet.getLogistics().updateRepairUtilizationForUI();
 		addLine("Your ships are repaired for %s supplies.", "" + needed);
-	}
-
-	private void takeDrones() {
-		CargoAPI storage = nexus.getStorage();
-		CargoAPI cargo = Global.getSector().getPlayerFleet().getCargo();
-		int[] taken = new int[DRONES.length];
-		for (int i = 0; i < DRONES.length; i++) {
-			// A drone takes one unit of cargo space.
-			taken[i] = (int) Math.min(storage.getCommodityQuantity(DRONES[i]), Math.max(0f, cargo.getSpaceLeft()));
-			if (taken[i] <= 0) continue;
-			storage.removeCommodity(DRONES[i], taken[i]);
-			cargo.addCommodity(DRONES[i], taken[i]);
-		}
-		addLine("You load %s work drones and %s marine drones.", "" + taken[0], "" + taken[1]);
 	}
 
 	private void addLine(String format, String... highlights) {

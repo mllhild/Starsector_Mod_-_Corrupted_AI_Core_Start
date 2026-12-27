@@ -22,6 +22,8 @@ import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 public final class CorruptedRules {
 
 	private static final String ACTIVE_KEY = "$cacs_active";
+	/** Set by the base game once the player has named their faction. */
+	private static final String FACTION_NAMED_KEY = "$shownFactionConfigDialog";
 	private static final String OFFICER_LIMIT_ID = "cacs_core_officers";
 	private static final float EXTRA_OFFICERS = 20f;
 
@@ -41,6 +43,7 @@ public final class CorruptedRules {
 
 	public static void activate() {
 		Global.getSector().getMemoryWithoutUpdate().set(ACTIVE_KEY, true);
+		CoreInterfaceAbility.requestSlot();
 		apply();
 	}
 
@@ -55,6 +58,8 @@ public final class CorruptedRules {
 
 		Global.getSector().getCharacterData().addHullMod(CorruptedHulls.CONVERSION);
 		CoreInterfaceAbility.grant(Global.getSector().getPlayerFleet());
+		// The player never keeps a colony, so the game should not ask them to name a faction after the first one.
+		Global.getSector().getMemoryWithoutUpdate().set(FACTION_NAMED_KEY, true);
 		hideOtherAptitudes();
 		Nexuses.register();
 	}

@@ -4,6 +4,7 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.PersistentUIDataAPI.AbilitySlotAPI;
 import com.fs.starfarer.api.campaign.PersistentUIDataAPI.AbilitySlotsAPI;
+import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.impl.campaign.abilities.BaseDurationAbility;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
@@ -12,31 +13,59 @@ import com.fs.starfarer.api.util.Misc;
 public class CoreInterfaceAbility extends BaseDurationAbility {
 
 	private static final String ID = "cacs_core_interface";
+	private static final String NOT_ON_BAR_KEY = "$cacs_putAbilityOnBar";
 	private static final int ABILITY_BARS = 5;
+	/** The last slot of the first bar, which the 0 key uses. */
+	private static final int SLOT = 9;
 
-	/** Gives the player the ability and puts it in the first free slot, unless they have it already. */
+	/** Gives the player the ability. Safe to repeat. */
 	public static void grant(CampaignFleetAPI fleet) {
 		if (!Global.getSector().getCharacterData().getAbilities().contains(ID)) {
 			Global.getSector().getCharacterData().addAbility(ID);
-			putInFreeSlot();
 		}
 		if (!fleet.hasAbility(ID)) fleet.addAbility(ID);
 	}
 
-	private static void putInFreeSlot() {
+	/** Asks for the button to be put on the ability bar once the campaign is running. Done once per save. */
+	public static void requestSlot() {
+		Global.getSector().getMemoryWithoutUpdate().set(NOT_ON_BAR_KEY, true);
+	}
+
+	/** Puts the button in its slot if that was asked for. What was there moves to the first free slot. */
+	public static void fillRequestedSlot() {
+		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
+		if (!memory.getBoolean(NOT_ON_BAR_KEY)) return;
+		memory.unset(NOT_ON_BAR_KEY);
+
 		AbilitySlotsAPI slots = Global.getSector().getUIData().getAbilitySlotsAPI();
 		int shownBar = slots.getCurrBarIndex();
-		boolean placed = false;
-		for (int bar = 0; bar < ABILITY_BARS && !placed; bar++) {
+		removeFromBars(slots);
+		slots.setCurrBarIndex(0);
+		AbilitySlotAPI slot = slots.getCurrSlotsCopy().get(SLOT);
+		String displaced = slot.getAbilityId();
+		slot.setAbilityId(ID);
+		if (displaced != null) putInFreeSlot(slots, displaced);
+		slots.setCurrBarIndex(shownBar);
+	}
+
+	private static void removeFromBars(AbilitySlotsAPI slots) {
+		for (int bar = 0; bar < ABILITY_BARS; bar++) {
+			slots.setCurrBarIndex(bar);
+			for (AbilitySlotAPI slot : slots.getCurrSlotsCopy()) {
+				if (ID.equals(slot.getAbilityId())) slot.setAbilityId(null);
+			}
+		}
+	}
+
+	private static void putInFreeSlot(AbilitySlotsAPI slots, String ability) {
+		for (int bar = 0; bar < ABILITY_BARS; bar++) {
 			slots.setCurrBarIndex(bar);
 			for (AbilitySlotAPI slot : slots.getCurrSlotsCopy()) {
 				if (slot.getAbilityId() != null) continue;
-				slot.setAbilityId(ID);
-				placed = true;
-				break;
+				slot.setAbilityId(ability);
+				return;
 			}
 		}
-		slots.setCurrBarIndex(shownBar);
 	}
 
 	@Override

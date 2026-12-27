@@ -2,7 +2,7 @@
 	"id":"mllhild_corruptedcore",
 	"name":"Corrupted AI Core Start (prototype)",
 	"author":"mllhild",
-	"version":"0.4.0",
+	"version":"0.5.0",
 	"description":"Adds a Nexerelin custom start as a corrupted AI core. Unfinished test build, so use a throwaway save.",
 	"gameVersion":"0.98.5a-RC9",
 	"jars":["jars/corruptedcore.jar"],

@@ -1,3 +1,4 @@
 id,type,text1,text2,text3,text4,text5,notes
 cacs_work_drone,RESOURCE,A general-purpose work drone slaved to a corrupted core. One drone does the work of ten crew or ten units of heavy machinery during salvage and survey operations.,,,,,
 cacs_marine_drone,RESOURCE,"An autonomous combat drone. It fights as one marine in raids and ground battles, and needs no crew quarters.",,,,,
+cacs_silent_station,CUSTOM,"The station of a colony that no longer exists. The docks stand open, the lights are off and nobody answers. The frame is sound, and there is enough power left to hold the orbit. Corrupted cores could use a place like this.",,,,,

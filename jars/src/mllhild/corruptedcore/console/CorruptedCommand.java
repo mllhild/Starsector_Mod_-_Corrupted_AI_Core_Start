@@ -12,6 +12,7 @@ import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.CargoAPI;
 import com.fs.starfarer.api.campaign.LocationAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
+import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.characters.OfficerDataAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
@@ -25,6 +26,9 @@ import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.Debri
 import com.fs.starfarer.api.util.Misc;
 
 import data.scripts.crewReplacer_Main;
+import exerelin.campaign.InvasionRound;
+import exerelin.campaign.intel.groundbattle.GroundBattleRoundResolve;
+import exerelin.utilities.NexUtilsMarket;
 import mllhild.corruptedcore.AutomatedPoints;
 import mllhild.corruptedcore.CoreOfficers;
 import mllhild.corruptedcore.CorruptedHulls;
@@ -57,6 +61,8 @@ public class CorruptedCommand implements BaseCommand {
 		if ("remnants".equals(parts[0])) return remnants();
 		if ("materials".equals(parts[0])) return materials();
 		if ("month".equals(parts[0])) return month();
+		if ("marines".equals(parts[0])) return marines();
+		if ("conquer".equals(parts[0])) return conquer();
 		if ("status".equals(parts[0])) return status();
 		return CommandResult.BAD_SYNTAX;
 	}
@@ -140,6 +146,37 @@ public class CorruptedCommand implements BaseCommand {
 		Global.getSector().getPlayerFleet().getCargo().getCredits().add(credits);
 		Console.showMessage("Your Nexuses made a month of goods, drones and production capacity, and "
 				+ Misc.getDGSCredits(credits) + ".");
+		return CommandResult.SUCCESS;
+	}
+
+	private CommandResult marines() {
+		CargoAPI cargo = Global.getSector().getPlayerFleet().getCargo();
+		cargo.addCommodity(Drones.MARINE_DRONE, 400);
+		cargo.addCommodity(Commodities.SUPPLIES, 200);
+		Console.showMessage("Added 400 marine drones and 200 supplies.");
+		return CommandResult.SUCCESS;
+	}
+
+	/** Skips the ground battle, but hands out the loot and the colony with the same calls as a won one. */
+	private CommandResult conquer() {
+		if (!CorruptedRules.isActive()) return rulesAreOff();
+		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
+		if (fleet.isInHyperspace()) return enterASystem();
+		MarketAPI nearest = null;
+		for (MarketAPI market : Global.getSector().getEconomy().getMarkets(fleet.getContainingLocation())) {
+			if (!NexUtilsMarket.canBeInvaded(market, true)) continue;
+			if (nearest == null || Misc.getDistance(fleet, market.getPrimaryEntity())
+					< Misc.getDistance(fleet, nearest.getPrimaryEntity())) {
+				nearest = market;
+			}
+		}
+		if (nearest == null) {
+			Console.showMessage("There is no colony to conquer in this system.");
+			return CommandResult.ERROR;
+		}
+		GroundBattleRoundResolve.lootMarket(nearest, 1f);
+		InvasionRound.conquerMarket(nearest, Global.getSector().getPlayerFaction(), true);
+		Console.showMessage("Conquered " + nearest.getName() + ". Close the console to see what happens to it.");
 		return CommandResult.SUCCESS;
 	}
 
