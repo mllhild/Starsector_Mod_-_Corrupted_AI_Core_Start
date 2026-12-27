@@ -27,8 +27,9 @@ class ConquestDialog extends StoryDialog {
 		text.addPara("You have no use for a colony. It needs air, food and people, and you need none of these. By "
 				+ "the time the drones return there is only a ruin on the map.");
 		if (stationLeft) {
-			text.addPara("The station is another matter. It is empty and dark, but its frame is sound. A beta core "
-					+ "and some material would turn it into a Corrupted Nexus. Fly to it and use the Core Interface.");
+			text.addPara("The station is another matter. It is empty and dark, but its frame is sound. A "
+					+ "corrupted beta or alpha core and some material would turn it into a Corrupted Nexus. Dock at it "
+					+ "to begin.");
 		}
 		if (podsLeft) {
 			text.addPara("Everything worth taking is packed into cargo pods and waits in orbit.");

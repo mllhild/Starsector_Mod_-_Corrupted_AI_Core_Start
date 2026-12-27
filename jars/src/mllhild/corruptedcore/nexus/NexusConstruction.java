@@ -16,9 +16,10 @@ import com.fs.starfarer.api.impl.campaign.ids.Entities;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.Misc;
 
+import mllhild.corruptedcore.CoreOfficers;
 import mllhild.corruptedcore.skills.NexusSkills;
 
-/** The two ways to pay for a Nexus: building one beside a planet, or converting an abandoned station. */
+/** The two ways to make a Nexus: building one beside a planet, or converting an abandoned station. */
 public enum NexusConstruction {
 
 	BUILD("cacs_build") {
@@ -26,7 +27,21 @@ public enum NexusConstruction {
 		public SectorEntityToken findTarget(CampaignFleetAPI fleet) {
 			if (fleet.isInHyperspace()) return null;
 			SectorEntityToken planet = Misc.findNearestPlanetTo(fleet, false, false);
-			return planet != null && isClose(fleet, planet) && !Nexuses.isMined(planet) ? planet : null;
+			return planet != null && isClose(fleet, planet) ? planet : null;
+		}
+
+		@Override
+		public String getObstacle(SectorEntityToken planet) {
+			if (Nexuses.isMined(planet) || Nexuses.isOrbited(planet)) {
+				return planet.getName() + " already has a Corrupted Nexus.";
+			}
+			for (SectorEntityToken entity : planet.getContainingLocation().getAllEntities()) {
+				if (entity.getOrbitFocus() == planet && isAbandonedStation(entity)) {
+					return "There is an abandoned station in orbit around " + planet.getName()
+							+ ". Convert that one instead.";
+				}
+			}
+			return null;
 		}
 
 		@Override
@@ -47,6 +62,13 @@ public enum NexusConstruction {
 				if (isAbandonedStation(entity) && isClose(fleet, entity)) return entity;
 			}
 			return null;
+		}
+
+		@Override
+		public String getObstacle(SectorEntityToken station) {
+			SectorEntityToken planet = station.getOrbitFocus();
+			return Nexuses.isOrbited(planet) ? planet.getName() + " already has a Corrupted Nexus, and one is all it "
+					+ "can hold." : null;
 		}
 
 		@Override
@@ -80,8 +102,11 @@ public enum NexusConstruction {
 		this.settingPrefix = settingPrefix;
 	}
 
-	/** Returns the planet or station that would be used, or null if the fleet is not beside a free one. */
+	/** Returns the planet or station that would be used, or null if the fleet is not beside one. */
 	public abstract SectorEntityToken findTarget(CampaignFleetAPI fleet);
+
+	/** Says why this planet or station can't get a Nexus. Null if it can. */
+	public abstract String getObstacle(SectorEntityToken target);
 
 	protected abstract CorruptedNexus found(CampaignFleetAPI fleet, SectorEntityToken target);
 
@@ -89,7 +114,7 @@ public enum NexusConstruction {
 		return Misc.getDistance(fleet, entity) - entity.getRadius() - fleet.getRadius() <= MAX_DISTANCE;
 	}
 
-	private static boolean isAbandonedStation(SectorEntityToken entity) {
+	public static boolean isAbandonedStation(SectorEntityToken entity) {
 		// A station that was just converted or salvaged is not clickable while it fades out.
 		if (!entity.isAlive() || entity.hasTag(Tags.NON_CLICKABLE)) return false;
 		if (entity.getMemoryWithoutUpdate().getBoolean("$abandonedStation")) return true;
@@ -97,10 +122,9 @@ public enum NexusConstruction {
 		return entity.getMarket() == null && DERELICT_STATIONS.contains(entity.getCustomEntityType());
 	}
 
-	/** Commodity ids and amounts, including the beta core. */
-	public Map<String, Integer> getCost() {
+	/** Commodity ids and amounts. The corrupted core comes on top. */
+	public Map<String, Integer> getMaterials() {
 		Map<String, Integer> cost = new LinkedHashMap<String, Integer>();
-		cost.put(Commodities.BETA_CORE, 1);
 		float discount = NexusSkills.PARASITIC_CONSTRUCTION.isKnown()
 				? NexusSkills.PARASITIC_CONSTRUCTION.getPercent() / 100f : 0f;
 		for (String id : MATERIALS) {
@@ -111,17 +135,20 @@ public enum NexusConstruction {
 	}
 
 	public boolean canAfford(CargoAPI cargo) {
-		for (Map.Entry<String, Integer> item : getCost().entrySet()) {
+		for (Map.Entry<String, Integer> item : getMaterials().entrySet()) {
 			if (cargo.getCommodityQuantity(item.getKey()) < item.getValue()) return false;
 		}
 		return true;
 	}
 
-	/** Takes the cost from the fleet and adds the Nexus. Check the target and the cost first. */
-	public CorruptedNexus pay(CampaignFleetAPI fleet, SectorEntityToken target) {
-		for (Map.Entry<String, Integer> item : getCost().entrySet()) {
+	/** Takes the materials and one corrupted core of this kind, and adds the Nexus. Check that all of it is there. */
+	CorruptedNexus pay(CampaignFleetAPI fleet, SectorEntityToken target, String coreId) {
+		for (Map.Entry<String, Integer> item : getMaterials().entrySet()) {
 			fleet.getCargo().removeCommodity(item.getKey(), item.getValue());
 		}
-		return found(fleet, target);
+		CoreOfficers.spend(coreId);
+		CorruptedNexus nexus = found(fleet, target);
+		if (Commodities.ALPHA_CORE.equals(coreId)) nexus.installAlphaCore();
+		return nexus;
 	}
 }

@@ -128,11 +128,15 @@ public class CorruptedCommand implements BaseCommand {
 	/** Fills in what is missing, so that using this twice does not overload the fleet. */
 	private CommandResult materials() {
 		CargoAPI cargo = Global.getSector().getPlayerFleet().getCargo();
-		for (Map.Entry<String, Integer> item : NexusConstruction.BUILD.getCost().entrySet()) {
+		for (Map.Entry<String, Integer> item : NexusConstruction.BUILD.getMaterials().entrySet()) {
 			float missing = item.getValue() - cargo.getCommodityQuantity(item.getKey());
 			if (missing > 0f) cargo.addCommodity(item.getKey(), missing);
 		}
-		Console.showMessage("You now carry enough to build a Corrupted Nexus. Converting a station takes less.");
+		for (String coreId : new String[] {Commodities.BETA_CORE, Commodities.ALPHA_CORE}) {
+			if (CoreOfficers.find(coreId) == null) CoreOfficers.add(coreId);
+		}
+		Console.showMessage("You now have the materials for a Corrupted Nexus, and a corrupted beta and alpha core as "
+				+ "officers. Converting a station takes less.");
 		return CommandResult.SUCCESS;
 	}
 
@@ -218,6 +222,7 @@ public class CorruptedCommand implements BaseCommand {
 					.append((int) nexus.getStorage().getCommodityQuantity(Drones.WORK_DRONE))
 					.append(", marine drones: ")
 					.append((int) nexus.getStorage().getCommodityQuantity(Drones.MARINE_DRONE))
+					.append(", guard fleet limit: ").append(nexus.getGuardFleetLimit())
 					.append(", friendly: ").append(!nexus.getStation().getFaction().isHostileTo(Factions.PLAYER));
 		}
 

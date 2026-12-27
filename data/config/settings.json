@@ -21,7 +21,7 @@
 	"cacs_metalPerWorkDrone":5,
 	"cacs_machineryPerWorkDrone":1,
 
-	# Materials for a Corrupted Nexus. A beta core is always needed as well.
+	# Materials for a Corrupted Nexus. A corrupted beta or alpha core is always needed as well.
 	"cacs_build_metals":4000,
 	"cacs_build_rare_metals":300,
 	"cacs_build_heavy_machinery":300,
@@ -49,20 +49,30 @@
 	"cacs_transplutonicsPerRareOre":20,
 
 	# Fleets that guard a Nexus. Sizes are in the base game's fleet points.
-	"cacs_guardFleetsPerNexus":3,
-	"cacs_guardFleetMinPoints":60,
-	"cacs_guardFleetMaxPoints":130,
+	"cacs_guardFleetsPerNexus":1,
+	"cacs_guardFleetsForAlphaCore":1,
+	"cacs_guardFleetMinPoints":40,
+	"cacs_guardFleetMaxPoints":80,
+
+	# Ship quality of the guards: 1 means no damaged ships, and every 0.2 below that means one more d-mod per ship.
+	"cacs_guardFleetBaseQuality":0.4,
+	"cacs_guardFleetQualityPerNexus":0.1,
+	# Guards only have gamma cores until the player has this many Nexuses.
+	"cacs_nexusesForBetaGuards":3,
+	"cacs_nexusesForAlphaGuards":6,
 
 	# Nexus Dominion skills
 	"cacs_rapidAssemblyPercent":25,
 	"cacs_deepExtractionPercent":25,
 	"cacs_droneFoundryStoragePercent":50,
 	"cacs_endlessLaborStoragePercent":50,
-	"cacs_rootedDefensesPercent":25,
+	"cacs_rootedDefensesPercent":50,
 	"cacs_falseLedgersPercent":25,
 	"cacs_parasiticConstructionPercent":50,
 	"cacs_perfectReplicationPercent":20,
 	"cacs_chorusPointsPerNexus":30,
+
+	"ruleCommandPackages":["mllhild.corruptedcore.rulecmd"],
 
 	"graphics":{
 		"cacs_portraits":{

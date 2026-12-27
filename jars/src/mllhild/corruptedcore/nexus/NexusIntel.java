@@ -18,10 +18,17 @@ import mllhild.corruptedcore.Drones;
 /** Shows a Nexus on the map and what it makes. */
 public class NexusIntel extends BaseIntelPlugin {
 
+	/** The name of the intel screen's filter for all Nexuses. */
+	private static final String TAG = "Corrupted";
+
 	private final CorruptedNexus nexus;
 
 	NexusIntel(CorruptedNexus nexus) {
 		this.nexus = nexus;
+	}
+
+	CorruptedNexus getNexus() {
+		return nexus;
 	}
 
 	@Override
@@ -36,6 +43,10 @@ public class NexusIntel extends BaseIntelPlugin {
 		info.addImage(getFactionForUIColors().getLogo(), width, 128f, pad);
 		info.addPara(nexus.getPlanet() == null ? "It has no planet to mine."
 				: "It mines " + nexus.getPlanet().getName() + ".", pad);
+
+		info.addPara("It runs on a corrupted %s core and keeps up to %s in its system.", pad, highlight,
+				nexus.hasAlphaCore() ? "alpha" : "beta",
+				nexus.getGuardFleetLimit() + (nexus.getGuardFleetLimit() == 1 ? " guard fleet" : " guard fleets"));
 
 		info.addPara("Monthly output:", pad);
 		bullet(info);
@@ -74,7 +85,7 @@ public class NexusIntel extends BaseIntelPlugin {
 	public Set<String> getIntelTags(SectorMapAPI map) {
 		Set<String> tags = super.getIntelTags(map);
 		tags.add(Tags.INTEL_PRODUCTION);
-		tags.add(CorruptedFaction.ID);
+		tags.add(TAG);
 		return tags;
 	}
 

@@ -99,7 +99,7 @@ public enum NexusSkills {
 	public static class SleeplessWatch extends Description {
 		@Override
 		public String getEffectDescription(float level) {
-			return "One more fleet guards every Corrupted Nexus";
+			return "Destroyed guard fleets of a Corrupted Nexus are replaced twice as fast";
 		}
 	}
 
@@ -114,7 +114,7 @@ public enum NexusSkills {
 		@Override
 		public String getEffectDescription(float level) {
 			return "Building or converting a Corrupted Nexus takes " + PARASITIC_CONSTRUCTION.getPercent()
-					+ "% less material, but still a beta core";
+					+ "% less material, but still a corrupted core";
 		}
 	}
 

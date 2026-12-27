@@ -1,7 +1,5 @@
 package mllhild.corruptedcore.progression;
 
-import java.util.Map;
-
 import org.lwjgl.input.Keyboard;
 
 import com.fs.starfarer.api.Global;
@@ -18,8 +16,8 @@ import mllhild.corruptedcore.AutomatedPoints;
 import mllhild.corruptedcore.CoreOfficers;
 import mllhild.corruptedcore.Drones;
 import mllhild.corruptedcore.StoryDialog;
-import mllhild.corruptedcore.nexus.CorruptedNexus;
 import mllhild.corruptedcore.nexus.NexusConstruction;
+import mllhild.corruptedcore.nexus.NexusFoundingDialog;
 
 /** Lets the player consume AI cores, turn them into officers, and build Nexuses and work drones. */
 public class CoreInterfaceDialog extends StoryDialog {
@@ -118,24 +116,14 @@ public class CoreInterfaceDialog extends StoryDialog {
 	private void addNexusOption(OptionPanelAPI options, NexusConstruction way, CampaignFleetAPI fleet) {
 		SectorEntityToken target = way.findTarget(fleet);
 		boolean build = way == NexusConstruction.BUILD;
-		String kind = build ? "a planet without a Nexus" : "an abandoned station";
+		String kind = build ? "a planet" : "an abandoned station";
 		String place = target == null ? kind : target.getName();
 		options.addOption(build ? "Build a Corrupted Nexus beside " + place
 				: "Convert " + place + " into a Corrupted Nexus", way);
 
-		StringBuilder tooltip = new StringBuilder();
-		for (Map.Entry<String, Integer> item : way.getCost().entrySet()) {
-			tooltip.append(tooltip.length() == 0 ? "Takes " : ", ");
-			tooltip.append(item.getValue()).append(" ").append(getName(item.getKey()));
-		}
-		tooltip.append(".");
-		if (target == null) {
-			tooltip.append(" Move closer to ").append(kind).append(" first.");
-		} else if (!way.canAfford(fleet.getCargo())) {
-			tooltip.append(" You don't have all of it.");
-		}
-		options.setEnabled(way, target != null && way.canAfford(fleet.getCargo()));
-		options.setTooltip(way, tooltip.toString());
+		String obstacle = target == null ? "Move closer to " + kind + " first." : way.getObstacle(target);
+		options.setEnabled(way, obstacle == null);
+		if (obstacle != null) options.setTooltip(way, obstacle);
 	}
 
 	@Override
@@ -148,7 +136,9 @@ public class CoreInterfaceDialog extends StoryDialog {
 				corrupt(choice.coreId);
 			}
 		} else if (optionData instanceof NexusConstruction) {
-			foundNexus((NexusConstruction) optionData);
+			NexusConstruction way = (NexusConstruction) optionData;
+			NexusFoundingDialog.open(dialog, way, way.findTarget(Global.getSector().getPlayerFleet()));
+			return;
 		} else if (BUILD_DRONES.equals(optionData)) {
 			buildDrones();
 		} else {
@@ -157,12 +147,6 @@ public class CoreInterfaceDialog extends StoryDialog {
 		}
 		showState();
 		showOptions();
-	}
-
-	private void foundNexus(NexusConstruction way) {
-		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
-		CorruptedNexus nexus = way.pay(fleet, way.findTarget(fleet));
-		addLine("The beta core unfolds into the frame. A Corrupted Nexus now holds %s.", nexus.getSystemName());
 	}
 
 	private void buildDrones() {

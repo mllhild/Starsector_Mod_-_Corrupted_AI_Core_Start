@@ -10,7 +10,9 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CargoAPI;
 import com.fs.starfarer.api.campaign.LocationAPI;
 import com.fs.starfarer.api.campaign.OrbitAPI;
+import com.fs.starfarer.api.campaign.PlanetAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
+import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 import mllhild.corruptedcore.skills.NexusSkills;
@@ -30,6 +32,18 @@ public final class Nexuses {
 		Global.getSector().registerPlugin(new NexusCampaignPlugin());
 		Global.getSector().addTransientListener(new NexusBattleListener());
 		Global.getSector().getListenerManager().addListener(new NexusEconomy(), true);
+		restoreIntel();
+	}
+
+	/** The intel screen is the only place that lists the Nexuses, so none of them may be missing there. */
+	private static void restoreIntel() {
+		List<CorruptedNexus> missing = getAll();
+		for (IntelInfoPlugin intel : Global.getSector().getIntelManager().getIntel(NexusIntel.class)) {
+			missing.remove(((NexusIntel) intel).getNexus());
+		}
+		for (CorruptedNexus nexus : missing) {
+			Global.getSector().getIntelManager().addIntel(new NexusIntel(nexus), true);
+		}
 	}
 
 	@SuppressWarnings("unchecked")
@@ -62,6 +76,15 @@ public final class Nexuses {
 	static boolean isMined(SectorEntityToken planet) {
 		for (CorruptedNexus nexus : getList()) {
 			if (nexus.getPlanet() == planet) return true;
+		}
+		return false;
+	}
+
+	/** Whether one of the Nexuses is in orbit around this planet. */
+	static boolean isOrbited(SectorEntityToken planet) {
+		if (!(planet instanceof PlanetAPI) || ((PlanetAPI) planet).isStar()) return false;
+		for (CorruptedNexus nexus : getList()) {
+			if (nexus.getStation().getOrbitFocus() == planet) return true;
 		}
 		return false;
 	}
