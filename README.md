@@ -4,7 +4,7 @@ A custom scenario for Nexrelin where you start as an corrupted AI core.
 
 ## Status
 
-Version 0.8.0 adds the victory: the player wins when no human colony and no normal Remnant Nexus is left. It also lets every abandoned station in the core worlds be converted, and turns the Omega hunt's messages into notifications. None of this has been run in the game yet. See [Planning/Victory-tests.md](Planning/Victory-tests.md).
+Version 0.8.1 adds the victory: the player wins when no human colony and no normal Remnant Nexus is left. It also lets every abandoned station in the core worlds be converted, and turns the Omega hunt's messages into notifications. None of this has been run in the game yet. See [Planning/Victory-tests.md](Planning/Victory-tests.md).
 
 The threats passed their tests in 0.7.0: Omega hunts the player, human factions attack Corrupted Nexuses, and defeating an Omega ship opens the gates. See [Planning/Threats-tests.md](Planning/Threats-tests.md).
 

@@ -1,4 +1,4 @@
-# Victory, and two fixes (version 0.8.0)
+# Victory, and two fixes (version 0.8.1)
 
 These tests work in a 0.7.0 save. Install as before: delete the old `CorruptedAICoreStart` folder from `Starsector/mods`, unzip the new one there, and leave PatchLib off.
 
@@ -6,6 +6,7 @@ These tests work in a 0.7.0 save. Install as before: delete the old `CorruptedAI
 
 | # | Test | Do this | It works when |
 |---|---|---|---|
+| 0 | New game | Start a new game as the corrupted core. Load a 0.7.0 save as well. | Neither crashes. After a day, the message "Silence the Sector" appears. |
 | 1 | Telepylus Station | Fly to Telepylus Station at Penelope's Star and dock. | The menu has "Convert the station into a Corrupted Nexus". It works as at any other abandoned station, and "Go back" returns to the station. |
 | 2 | Tia-Ta'xet | Dock at the Abandoned Research Station there. | The same option is there. |
 | 3 | Hunt notification | Run `corrupted hunt`. | A notification with an icon and a sound says "Omega sends a fleet after you" and names the Omega ships. Clicking it opens "Omega hunts you", which is marked as new. |
