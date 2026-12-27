@@ -25,4 +25,4 @@ The console command `corrupted conquer` makes the nearest colony in the current 
 - Any colony that becomes yours is destroyed, however you got it. That includes one you found yourself.
 - Cargo pods from a conquest don't expire. In the core worlds an abandoned station can't be used as storage, so the spoils are never put there.
 - Ships you had stored at the colony move to your first Nexus, or to your fleet if you have none.
-- If you destroy a colony by bombing it, the base game decides what happens to its station, and most of them disappear.
+- If you destroy a colony by bombing it, the base game decides what happens to its station. A station the colony built itself disappears.
