@@ -72,8 +72,8 @@ class NexusDialog extends StoryDialog {
 			options.addOption("Replace its beta core with a corrupted alpha core", Option.UPGRADE);
 			boolean ready = CoreOfficers.find(Commodities.ALPHA_CORE) != null;
 			options.setEnabled(Option.UPGRADE, ready);
-			options.setTooltip(Option.UPGRADE, ready ? "Raises the limit of guard fleets by one. The corrupted beta "
-					+ "core joins your officers." : "None of your officers is a corrupted alpha core. Corrupt one in "
+			options.setTooltip(Option.UPGRADE, ready ? "Repairs the station, and raises the limit of guard "
+					+ "fleets by one. The corrupted beta core joins your officers." : "None of your officers is a corrupted alpha core. Corrupt one in "
 					+ "the Core Interface first.");
 		}
 		options.addOption("Use the Core Interface", Option.CORES);
@@ -122,8 +122,8 @@ class NexusDialog extends StoryDialog {
 			CoreOfficers.spend(Commodities.ALPHA_CORE);
 			nexus.installAlphaCore();
 			CoreOfficers.add(Commodities.BETA_CORE);
-			addLine("The alpha core takes over. This Nexus can now keep %s guard fleets, and the corrupted beta core "
-					+ "is back among your officers.", "" + nexus.getGuardFleetLimit());
+			addLine("The alpha core takes over, and broken sections of the station come back to life. This Nexus can "
+					+ "now keep %s guard fleets, and the corrupted beta core is back among your officers.", "" + nexus.getGuardFleetLimit());
 			showOptions();
 			break;
 		case CORES:

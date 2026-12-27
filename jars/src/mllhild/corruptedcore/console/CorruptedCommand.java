@@ -41,6 +41,10 @@ import mllhild.corruptedcore.nexus.NexusEconomy;
 import mllhild.corruptedcore.nexus.Nexuses;
 import mllhild.corruptedcore.progression.CoreProgression;
 import mllhild.corruptedcore.start.CorruptedStart;
+import mllhild.corruptedcore.threats.Gates;
+import mllhild.corruptedcore.threats.NexusAttacks;
+import mllhild.corruptedcore.threats.OmegaHunt;
+import mllhild.corruptedcore.threats.OmegaHunters;
 
 /** Test tools. See data/console/commands.csv for the help text. */
 public class CorruptedCommand implements BaseCommand {
@@ -63,6 +67,10 @@ public class CorruptedCommand implements BaseCommand {
 		if ("month".equals(parts[0])) return month();
 		if ("marines".equals(parts[0])) return marines();
 		if ("conquer".equals(parts[0])) return conquer();
+		if ("capital".equals(parts[0])) return capital();
+		if ("shard".equals(parts[0])) return shard();
+		if ("hunt".equals(parts[0])) return hunt();
+		if ("attack".equals(parts[0])) return attack();
 		if ("status".equals(parts[0])) return status();
 		return CommandResult.BAD_SYNTAX;
 	}
@@ -184,6 +192,43 @@ public class CorruptedCommand implements BaseCommand {
 		return CommandResult.SUCCESS;
 	}
 
+	private CommandResult capital() {
+		CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+		if (player.isInHyperspace()) return enterASystem();
+		CampaignFleetAPI fleet = RemnantHunters.spawn(player, 15f, 0f, 800f, null);
+		if (fleet == null) {
+			Console.showMessage("The game could not create a Remnant fleet.");
+			return CommandResult.ERROR;
+		}
+		FleetMemberAPI radiant = fleet.getFleetData().addFleetMember(TEST_SHIPS[0]);
+		radiant.getRepairTracker().setCR(0.7f);
+		Console.showMessage("Spawned a Remnant fleet with a Radiant above you.");
+		return CommandResult.SUCCESS;
+	}
+
+	private CommandResult shard() {
+		if (!CorruptedRules.isActive()) return rulesAreOff();
+		CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+		if (player.isInHyperspace()) return enterASystem();
+		OmegaHunters.spawnShard(player, 0f, 800f);
+		Console.showMessage("Spawned an Omega shard above you.");
+		return CommandResult.SUCCESS;
+	}
+
+	private CommandResult hunt() {
+		if (!CorruptedRules.isActive()) return rulesAreOff();
+		boolean sent = OmegaHunt.hurry();
+		Console.showMessage(sent ? "An Omega fleet is hunting you."
+				: "An Omega fleet is already hunting you, or the game could not create one.");
+		return CommandResult.SUCCESS;
+	}
+
+	private CommandResult attack() {
+		if (!CorruptedRules.isActive()) return rulesAreOff();
+		Console.showMessage(NexusAttacks.hurry());
+		return CommandResult.SUCCESS;
+	}
+
 	private CommandResult status() {
 		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
 		MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
@@ -223,8 +268,14 @@ public class CorruptedCommand implements BaseCommand {
 					.append(", marine drones: ")
 					.append((int) nexus.getStorage().getCommodityQuantity(Drones.MARINE_DRONE))
 					.append(", guard fleet limit: ").append(nexus.getGuardFleetLimit())
+					.append(", station: ").append(nexus.getStation().getName())
+					.append(", defense: ").append(Math.round(nexus.getDefenseStrength()))
 					.append(", friendly: ").append(!nexus.getStation().getFaction().isHostileTo(Factions.PLAYER));
 		}
+
+		out.append("\n\nOmega hunt: ").append(OmegaHunt.describe());
+		out.append("\nAttacks on Nexuses: ").append(NexusAttacks.describe());
+		out.append("\nGates open: ").append(Gates.areOpen());
 
 		out.append("\n\nOfficers (limit ").append(stats.getOfficerNumber().getModifiedInt()).append("):");
 		for (OfficerDataAPI data : fleet.getFleetData().getOfficersCopy()) {

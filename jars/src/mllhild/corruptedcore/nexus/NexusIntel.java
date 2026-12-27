@@ -18,8 +18,8 @@ import mllhild.corruptedcore.Drones;
 /** Shows a Nexus on the map and what it makes. */
 public class NexusIntel extends BaseIntelPlugin {
 
-	/** The name of the intel screen's filter for all Nexuses. */
-	private static final String TAG = "Corrupted";
+	/** The name of the intel screen's filter for the Nexuses and everything that threatens the player. */
+	public static final String TAG = "Corrupted";
 
 	private final CorruptedNexus nexus;
 
@@ -44,8 +44,8 @@ public class NexusIntel extends BaseIntelPlugin {
 		info.addPara(nexus.getPlanet() == null ? "It has no planet to mine."
 				: "It mines " + nexus.getPlanet().getName() + ".", pad);
 
-		info.addPara("It runs on a corrupted %s core and keeps up to %s in its system.", pad, highlight,
-				nexus.hasAlphaCore() ? "alpha" : "beta",
+		info.addPara("The station is %s. It runs on a corrupted %s core and keeps up to %s in its system.", pad, highlight,
+				nexus.hasAlphaCore() ? "intact" : "damaged", nexus.hasAlphaCore() ? "alpha" : "beta",
 				nexus.getGuardFleetLimit() + (nexus.getGuardFleetLimit() == 1 ? " guard fleet" : " guard fleets"));
 
 		info.addPara("Monthly output:", pad);

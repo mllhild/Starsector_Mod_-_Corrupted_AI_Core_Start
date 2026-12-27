@@ -18,6 +18,7 @@ import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 import mllhild.corruptedcore.progression.CoreProgression;
 import mllhild.corruptedcore.skills.ScavengerSkills;
 import mllhild.corruptedcore.start.CorruptedStart;
+import mllhild.corruptedcore.threats.Threats;
 
 /** Keeps the player's fleet and level within the rules while they are on. Added on every game load. */
 public class CorruptedFleetScript implements EveryFrameScript {
@@ -46,6 +47,7 @@ public class CorruptedFleetScript implements EveryFrameScript {
 		if (CorruptedStart.isActive()) enforceStart(fleet, amount);
 		CoreInterfaceAbility.fillRequestedSlot();
 		CoreProgression.matchXP();
+		if (!Global.getSector().isPaused()) Threats.advance(Global.getSector().getClock().convertToDays(amount));
 		ScavengerSkills.matchHullRestoration(Global.getSector().getPlayerStats());
 		// Lets the player recover Remnant ships after a battle. Skills can remove the tag again.
 		Misc.getAllowedRecoveryTags().add(Tags.AUTOMATED_RECOVERABLE);

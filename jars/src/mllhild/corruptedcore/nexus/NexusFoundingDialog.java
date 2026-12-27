@@ -51,7 +51,8 @@ public class NexusFoundingDialog extends StoryDialog {
 			dialog.getTextPanel().addPara(obstacle);
 		} else {
 			dialog.getTextPanel().addPara("A Nexus needs a mind. The corrupted core you put into " + target.getName()
-					+ " leaves your officers and stays there. An alpha core keeps one more guard fleet than a beta core.");
+					+ " leaves your officers and stays there. A beta core can only run a damaged Nexus, without shields. "
+					+ "An alpha core runs an intact one and keeps one more guard fleet.");
 			showMaterials();
 			addCoreOption(options, Commodities.BETA_CORE);
 			addCoreOption(options, Commodities.ALPHA_CORE);

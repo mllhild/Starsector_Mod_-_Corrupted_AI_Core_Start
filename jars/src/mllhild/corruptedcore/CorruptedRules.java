@@ -14,6 +14,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Skills;
 
 import mllhild.corruptedcore.nexus.Nexuses;
 import mllhild.corruptedcore.progression.CoreInterfaceAbility;
+import mllhild.corruptedcore.threats.Threats;
 
 /**
  * Turns the corrupted core rules on and off. Whether they are on is stored in the save, but the settings
@@ -62,6 +63,7 @@ public final class CorruptedRules {
 		Global.getSector().getMemoryWithoutUpdate().set(FACTION_NAMED_KEY, true);
 		hideOtherAptitudes();
 		Nexuses.register();
+		Threats.register();
 	}
 
 	/** XP is taken back by CorruptedFleetScript, but must not cause a level-up before that. */
