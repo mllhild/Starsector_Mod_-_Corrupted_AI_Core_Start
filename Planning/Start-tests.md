@@ -30,7 +30,3 @@ An old test save should also repair itself: any corrupted ship that still has th
 
 - 40 work drones, 60 supplies and 120 fuel. Is that enough to reach a first salvage site?
 - One hunter fleet of about 15 fleet points. Is it too easy or too hard to get away from?
-
-## Not in this version
-
-Consuming cores, levels, Automated Ship Points, combat readiness limits, the conversion hullmod and the real skill tree are step 3.

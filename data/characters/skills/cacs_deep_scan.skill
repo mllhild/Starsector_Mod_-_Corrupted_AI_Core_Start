@@ -1,15 +1,46 @@
 {
-	"id":"cacs_deep_scan",
-	"governingAptitude":"cacs_corruption",
-	"scope":"FLEET",
-	"effectGroups":[
+	"id": "cacs_deep_scan",
+	"governingAptitude": "cacs_scavenger",
+	"compressHullmods": false,
+	"scope": "FLEET",
+	"effectGroups": [
 		{
-			"requiredSkillLevel":1,
-			"effectBasedOnLevel":false,
-			"effects":[
-				{"type":"FLEET", "script":"com.fs.starfarer.api.impl.campaign.skills.Sensors$Level1"},
-				{"type":"FLEET", "script":"com.fs.starfarer.api.impl.campaign.skills.Sensors$Level2"},
-				{"type":"FLEET", "script":"com.fs.starfarer.api.impl.campaign.skills.Sensors$Level3"}
+			"requiredSkillLevel": 0,
+			"effects": [
+				{
+					"type": "DESCRIPTION",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.Sensors$Level0"
+				}
+			]
+		},
+		{
+			"requiredSkillLevel": 1,
+			"effectBasedOnLevel": false,
+			"effects": [
+				{
+					"type": "FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.Sensors$Level1"
+				},
+				{
+					"type": "FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.Sensors$Level2"
+				},
+				{
+					"type": "FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.Sensors$Level3"
+				},
+				{
+					"type": "HULLMOD_UNLOCK",
+					"hullmods": {
+						"hiressensors": 1
+					}
+				},
+				{
+					"type": "ABILITY_UNLOCK",
+					"abilities": [
+						"gravitic_scan"
+					]
+				}
 			]
 		}
 	]

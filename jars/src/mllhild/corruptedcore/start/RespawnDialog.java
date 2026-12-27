@@ -2,6 +2,8 @@ package mllhild.corruptedcore.start;
 
 import com.fs.starfarer.api.campaign.TextPanelAPI;
 
+import mllhild.corruptedcore.StoryDialog;
+
 /** Shown after a total loss: how the core and its ships ended up near a port. */
 class RespawnDialog extends StoryDialog {
 

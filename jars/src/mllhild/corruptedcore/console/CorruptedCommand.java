@@ -24,18 +24,19 @@ import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.Debri
 import com.fs.starfarer.api.util.Misc;
 
 import data.scripts.crewReplacer_Main;
+import mllhild.corruptedcore.AutomatedPoints;
 import mllhild.corruptedcore.CoreOfficers;
 import mllhild.corruptedcore.CorruptedHulls;
 import mllhild.corruptedcore.CorruptedRules;
 import mllhild.corruptedcore.Drones;
 import mllhild.corruptedcore.RemnantHunters;
+import mllhild.corruptedcore.progression.CoreProgression;
 import mllhild.corruptedcore.start.CorruptedStart;
 
-/** Test tools for the prototype. See data/console/commands.csv for the help text. */
+/** Test tools. See data/console/commands.csv for the help text. */
 public class CorruptedCommand implements BaseCommand {
 
-	private static final String[] TEST_SHIPS = {"glimmer_Assault", "fulgent_Assault", "brilliant_Standard"};
-	private static final int TEST_SKILL_POINTS = 4;
+	private static final String[] TEST_SHIPS = {"radiant_Standard", "hammerhead_Balanced"};
 
 	@Override
 	public CommandResult runCommand(String args, CommandContext context) {
@@ -45,57 +46,33 @@ public class CorruptedCommand implements BaseCommand {
 		}
 
 		String[] parts = args.trim().toLowerCase(Locale.ROOT).split("\\s+");
-		if ("setup".equals(parts[0])) return setup();
-		if ("core".equals(parts[0]) && parts.length == 2) return core(parts[1]);
+		if ("cores".equals(parts[0])) return cores();
+		if ("ships".equals(parts[0])) return ships();
 		if ("salvage".equals(parts[0])) return salvage();
 		if ("remnants".equals(parts[0])) return remnants();
 		if ("status".equals(parts[0])) return status();
-		if ("off".equals(parts[0])) return off();
 		return CommandResult.BAD_SYNTAX;
 	}
 
-	private CommandResult setup() {
-		if (CorruptedRules.isActive()) {
-			Console.showMessage("The corrupted core rules are already on in this save.");
-			return CommandResult.ERROR;
-		}
-		CorruptedRules.activate();
+	private CommandResult cores() {
+		CargoAPI cargo = Global.getSector().getPlayerFleet().getCargo();
+		cargo.addCommodity(Commodities.GAMMA_CORE, 5);
+		cargo.addCommodity(Commodities.BETA_CORE, 5);
+		cargo.addCommodity(Commodities.ALPHA_CORE, 25);
+		Console.showMessage("Added 5 gamma, 5 beta and 25 alpha cores. That is enough for level 20.");
+		return CommandResult.SUCCESS;
+	}
 
+	private CommandResult ships() {
+		if (!CorruptedRules.isActive()) return rulesAreOff();
 		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
 		for (String variant : TEST_SHIPS) {
 			FleetMemberAPI member = fleet.getFleetData().addFleetMember(variant);
 			CorruptedHulls.corrupt(member);
 			member.getRepairTracker().setCR(0.7f);
 		}
-
-		CargoAPI cargo = fleet.getCargo();
-		cargo.addCommodity(Drones.WORK_DRONE, 40);
-		cargo.addCommodity(Drones.MARINE_DRONE, 100);
-		cargo.addCommodity(Commodities.ALPHA_CORE, 1);
-		cargo.addCommodity(Commodities.BETA_CORE, 1);
-		cargo.addCommodity(Commodities.GAMMA_CORE, 1);
-		Global.getSector().getPlayerStats().addPoints(TEST_SKILL_POINTS);
-
-		Console.showMessage("Corrupted core rules are on. Added 3 corrupted ships, 3 AI cores, 40 work drones, "
-				+ "100 marine drones and " + TEST_SKILL_POINTS + " skill points.");
-		return CommandResult.SUCCESS;
-	}
-
-	private CommandResult core(String type) {
-		String coreId = type + "_core";
-		if (!Commodities.ALPHA_CORE.equals(coreId) && !Commodities.BETA_CORE.equals(coreId)
-				&& !Commodities.GAMMA_CORE.equals(coreId)) {
-			return CommandResult.BAD_SYNTAX;
-		}
-		if (!CorruptedRules.isActive()) return rulesAreOff();
-
-		PersonAPI officer = CoreOfficers.corruptFromCargo(coreId);
-		if (officer == null) {
-			Console.showMessage("You have no " + type + " core in your cargo.");
-			return CommandResult.ERROR;
-		}
-		Console.showMessage(officer.getNameString() + " (level " + officer.getStats().getLevel()
-				+ ") is now an officer. Assign it on the fleet screen.");
+		fleet.getCargo().addCommodity(Commodities.SUPPLIES, 100);
+		Console.showMessage("Added a Radiant, which is corrupted, a crewed Hammerhead, which is not, and 100 supplies.");
 		return CommandResult.SUCCESS;
 	}
 
@@ -154,9 +131,15 @@ public class CorruptedCommand implements BaseCommand {
 					.append(", corrupted: ").append(CorruptedHulls.isCorrupted(member))
 					.append(", automated: ").append(Misc.isAutomated(member))
 					.append(", crew: ").append((int) member.getMinCrew()).append("-").append((int) member.getMaxCrew())
-					.append(", CR: ").append(Math.round(member.getRepairTracker().getCR() * 100f)).append("%")
+					.append(", CR: ").append(Math.round(member.getRepairTracker().getCR() * 100f)).append("% of ")
+					.append(Math.round(member.getRepairTracker().getMaxCR() * 100f)).append("%")
+					.append(", ship points: ").append(CorruptedHulls.isCorrupted(member)
+							? AutomatedPoints.getCost(member) : 0)
 					.append(", captain: ").append(noCaptain ? "none" : captain.getNameString());
 		}
+
+		out.append("\nAutomated Ship Points: ").append(AutomatedPoints.getUsed(fleet.getFleetData())).append(" of ")
+				.append(AutomatedPoints.getBudget());
 
 		out.append("\n\nOfficers (limit ").append(stats.getOfficerNumber().getModifiedInt()).append("):");
 		for (OfficerDataAPI data : fleet.getFleetData().getOfficersCopy()) {
@@ -171,8 +154,10 @@ public class CorruptedCommand implements BaseCommand {
 		appendJobs(out, Drones.WORK_JOBS, fleet);
 		appendJobs(out, Drones.MARINE_JOBS, fleet);
 
-		out.append("\n\nLevel ").append(stats.getLevel()).append(", XP ").append(stats.getXP())
+		out.append("\n\nLevel ").append(stats.getLevel()).append(", core points ").append(CoreProgression.getPoints()).append(" of ")
+				.append(CoreProgression.getPointsForNextLevel()).append(", XP ").append(stats.getXP())
 				.append(", skill points ").append(stats.getPoints())
+				.append(", story points ").append(stats.getStoryPoints())
 				.append(", combat XP multiplier ").append(Global.getSettings().getFloat("xpGainMult"))
 				.append(", max level ").append(Global.getSettings().getInt("playerMaxLevel"));
 		out.append("\nVisible skill trees: ").append(CorruptedRules.getVisibleAptitudes());
@@ -188,15 +173,8 @@ public class CorruptedCommand implements BaseCommand {
 		}
 	}
 
-	private CommandResult off() {
-		if (!CorruptedRules.isActive()) return rulesAreOff();
-		CorruptedRules.deactivate();
-		Console.showMessage("Normal rules are back. Your corrupted ships, core officers and drones stay in the save.");
-		return CommandResult.SUCCESS;
-	}
-
 	private CommandResult rulesAreOff() {
-		Console.showMessage("The corrupted core rules are off. Run 'corrupted setup' first.");
+		Console.showMessage("This save was not made with the corrupted AI core start.");
 		return CommandResult.ERROR;
 	}
 

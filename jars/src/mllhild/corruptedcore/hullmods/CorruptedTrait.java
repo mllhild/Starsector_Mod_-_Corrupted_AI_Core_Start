@@ -1,5 +1,6 @@
 package mllhild.corruptedcore.hullmods;
 
+import com.fs.starfarer.api.campaign.FleetDataAPI;
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
@@ -7,17 +8,47 @@ import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.combat.WeaponAPI.WeaponType;
 import com.fs.starfarer.api.combat.listeners.WeaponBaseRangeModifier;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.skills.BaseSkillEffectDescription;
 import com.fs.starfarer.api.impl.hullmods.EnergyBoltCoherer;
+import com.fs.starfarer.api.ui.TooltipMakerAPI;
+import com.fs.starfarer.api.util.Misc;
+
+import mllhild.corruptedcore.AutomatedPoints;
+import mllhild.corruptedcore.CorruptedRules;
 
 /** Replaces the base game's automated trait, so the ship needs no crew but the player can fly it. */
 public class CorruptedTrait extends BaseHullMod {
 
 	private static final String COHERER = "coherer";
+	/** What the game gives every ship as "basic maintenance" before anything else changes it. */
+	private static final float NORMAL_READINESS = 0.7f;
 
 	@Override
 	public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
 		stats.getMinCrewMod().modifyMult(id, 0f);
 		stats.getMaxCrewMod().modifyMult(id, 0f);
+
+		if (!isInPlayerFleet(stats) || !CorruptedRules.isActive()) return;
+		FleetDataAPI fleet = BaseSkillEffectDescription.getFleetData(stats);
+		if (fleet == null) return;
+		stats.getMaxCombatReadiness().modifyFlat(id, AutomatedPoints.getMaxReadiness(fleet) - NORMAL_READINESS,
+				"Automated Ship Points");
+	}
+
+	@Override
+	public void addPostDescriptionSection(TooltipMakerAPI tooltip, HullSize hullSize, ShipAPI ship, float width,
+			boolean isForModSpec) {
+		if (isForModSpec || !isInPlayerFleet(ship) || !CorruptedRules.isActive()) return;
+		FleetMemberAPI member = ship.getFleetMember();
+		FleetDataAPI fleet = BaseSkillEffectDescription.getFleetData(member.getStats());
+		if (fleet == null) return;
+
+		tooltip.addPara("This ship uses %s Automated Ship Points. The fleet uses %s of %s, so maximum combat "
+				+ "readiness is %s before other bonuses.", 10f, Misc.getHighlightColor(),
+				"" + AutomatedPoints.getCost(member), "" + AutomatedPoints.getUsed(fleet),
+				"" + AutomatedPoints.getBudget(),
+				Math.round(AutomatedPoints.getMaxReadiness(fleet) * 100f) + "%");
 	}
 
 	@Override

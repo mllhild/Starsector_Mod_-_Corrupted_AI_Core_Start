@@ -5,19 +5,22 @@ import org.apache.log4j.Logger;
 import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
-import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
+import com.fs.starfarer.api.campaign.CampaignUIAPI;
+import com.fs.starfarer.api.campaign.CargoAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.IntervalUtil;
+import com.fs.starfarer.api.util.Misc;
 
+import mllhild.corruptedcore.progression.CoreProgression;
+import mllhild.corruptedcore.skills.ScavengerSkills;
 import mllhild.corruptedcore.start.CorruptedStart;
 
-/** Keeps the player fleet and XP within the rules while they are on. Added on every game load. */
+/** Keeps the player's fleet and level within the rules while they are on. Added on every game load. */
 public class CorruptedFleetScript implements EveryFrameScript {
 
 	private static final Logger log = Global.getLogger(CorruptedFleetScript.class);
 
-	/** XP to hold the player at, or -1 while the rules are off. */
-	private long allowedXP = -1;
 	private CampaignFleetAPI lastFleet;
 	private final IntervalUtil relationsInterval = new IntervalUtil(1f, 1f);
 
@@ -33,18 +36,26 @@ public class CorruptedFleetScript implements EveryFrameScript {
 
 	@Override
 	public void advance(float amount) {
-		if (!CorruptedRules.isActive()) {
-			allowedXP = -1;
-			return;
-		}
+		if (!CorruptedRules.isActive()) return;
 		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
 		if (fleet == null) return;
 
 		if (CorruptedStart.isActive()) enforceStart(fleet, amount);
-		holdXP();
+		CoreProgression.matchXP();
+		ScavengerSkills.matchHullRestoration(Global.getSector().getPlayerStats());
+		// Lets the player recover Remnant ships after a battle. Skills can remove the tag again.
+		Misc.getAllowedRecoveryTags().add(Tags.AUTOMATED_RECOVERABLE);
+
 		for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
 			enforceShipRules(member);
 		}
+		// The refit and loot screens work on their own copies, so wait until they are closed.
+		CampaignUIAPI ui = Global.getSector().getCampaignUI();
+		if (ui.isShowingDialog() || ui.getCurrentCoreTab() != null) return;
+		for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
+			CorruptedHulls.markUnconverted(member);
+		}
+		discardHumans(fleet.getCargo());
 	}
 
 	private void enforceStart(CampaignFleetAPI fleet, float amount) {
@@ -59,15 +70,12 @@ public class CorruptedFleetScript implements EveryFrameScript {
 		if (relationsInterval.intervalElapsed()) CorruptedStart.makeEveryoneHostile();
 	}
 
-	private void holdXP() {
-		MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
-		long xp = stats.getXP();
-		if (allowedXP < 0) {
-			allowedXP = xp;
-		} else if (xp > allowedXP) {
-			log.info("Took back " + (xp - allowedXP) + " XP");
-			stats.setXP(allowedXP);
-		}
+	private void discardHumans(CargoAPI cargo) {
+		int humans = cargo.getCrew() + cargo.getMarines();
+		if (humans <= 0) return;
+		cargo.removeCrew(cargo.getCrew());
+		cargo.removeMarines(cargo.getMarines());
+		Global.getSector().getCampaignUI().addMessage("You carry no humans. " + humans + " were put off the ship.");
 	}
 
 	private void enforceShipRules(FleetMemberAPI member) {

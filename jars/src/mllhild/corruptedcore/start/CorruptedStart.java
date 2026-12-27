@@ -32,6 +32,7 @@ import com.fs.starfarer.api.util.Misc;
 import mllhild.corruptedcore.CorruptedHulls;
 import mllhild.corruptedcore.CorruptedRules;
 import mllhild.corruptedcore.RemnantHunters;
+import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 
 /** Everything that is specific to a save made with the corrupted core start. */
 public final class CorruptedStart {
@@ -186,6 +187,7 @@ public final class CorruptedStart {
 			if (CorruptedHulls.isCorrupted(member)) return;
 		}
 		StartingFleet.replace(fleet);
+		CoreInterfaceAbility.grant(fleet);
 		turnOffTransponder(fleet);
 		if (!fleet.isInHyperspace()) addSalvagerWreck(fleet);
 		Global.getSector().getMemoryWithoutUpdate().set(RESPAWN_KEY, true);

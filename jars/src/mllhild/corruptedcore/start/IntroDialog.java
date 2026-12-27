@@ -4,6 +4,8 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.util.Misc;
 
+import mllhild.corruptedcore.StoryDialog;
+
 /** Two pages shown once when the start begins: what happened, then the state of the player's core. */
 class IntroDialog extends StoryDialog {
 
@@ -45,6 +47,8 @@ class IntroDialog extends StoryDialog {
 				"immediate");
 		dialog.getTextPanel().addPara("Reach a jump point. You have fuel for about 40 light-years and supplies for a "
 				+ "few months. No port will trade with you, so salvage is how you get more.");
+		dialog.getTextPanel().addPara("You learn nothing from experience. To grow, consume other AI cores through the "
+				+ "Core Interface on your ability bar.");
 
 		dialog.getOptionPanel().addOption("Break away from the Nexus", Option.LEAVE);
 	}

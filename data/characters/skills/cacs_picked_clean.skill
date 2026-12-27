@@ -1,0 +1,22 @@
+{
+	"id": "cacs_picked_clean",
+	"governingAptitude": "cacs_scavenger",
+	"compressHullmods": false,
+	"scope": "FLEET",
+	"effectGroups": [
+		{
+			"requiredSkillLevel": 1,
+			"effectBasedOnLevel": false,
+			"effects": [
+				{
+					"type": "FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.Salvaging$Level1"
+				},
+				{
+					"type": "FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.Salvaging$Level3"
+				}
+			]
+		}
+	]
+}

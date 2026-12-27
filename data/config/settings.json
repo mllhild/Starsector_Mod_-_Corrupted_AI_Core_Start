@@ -1,4 +1,22 @@
 {
+	# Levels. A core gives its value in points, and going from level N to N+1 costs N points.
+	"cacs_maxLevel":20,
+	"cacs_storyPointsPerLevel":2,
+	"cacs_corePoints_gamma_core":1,
+	"cacs_corePoints_beta_core":3,
+	"cacs_corePoints_alpha_core":8,
+	"cacs_corePoints_omega_core":25,
+
+	# Automated Ship Points
+	"cacs_startingShipPoints":60,
+	"cacs_shipPointsPerLevel":15,
+	"cacs_expandedBandwidthPoints":30,
+	"cacs_hiveMindPoints":70,
+
+	# Drone skills
+	"cacs_droneLossReductionPercent":75,
+	"cacs_raidStrengthPercent":50,
+
 	"graphics":{
 		"cacs_portraits":{
 			"player":"graphics/cacs/portraits/player.png",

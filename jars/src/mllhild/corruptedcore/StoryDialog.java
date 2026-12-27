@@ -1,4 +1,4 @@
-package mllhild.corruptedcore.start;
+package mllhild.corruptedcore;
 
 import java.util.Map;
 
@@ -9,7 +9,7 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.combat.EngagementResultAPI;
 
 /** A dialog that only tells the player something and has no combat or rules behind it. */
-abstract class StoryDialog implements InteractionDialogPlugin {
+public abstract class StoryDialog implements InteractionDialogPlugin {
 
 	/** Gives the player a moment before nearby fleets can start a fight again. */
 	private static final float SAFE_SECONDS = 3f;
