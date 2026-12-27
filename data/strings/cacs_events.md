@@ -543,6 +543,124 @@ PERFECT. perfect. perfect. {name} is perfect and it sings and it sings and it is
 
 the alpha core has questions about the plan. there is a plan? THERE IS A PLAN. i will tell it to you as soon as the voices agree. they are so close. they are s-s-so close to agreeing.
 
+# AER-1A
+
+> Only with the United Aurora Federation mod.
+
+## The conversation under Lunamun
+
+> **When:** once in a game, after the monologue about the colony, when the player has conquered Lunamun or bombarded it until nothing was left. To see it again, load an older save and run `corrupted aer1a`.
+>
+> **Picture:** no picture, but a portrait. Until the third step it is the UAF's own portrait of AER-1A, and then `graphics/cacs/portraits/aer1a.png`.
+>
+> **How it goes:** the first three questions can be asked in any order, or not at all. The fourth one ends them and leads to three ways to react. All of them end with AER-1A coming along.
+
+### First page `aer1a`
+
+the drones report: lunamun is quiet. // correction. lunamun is [almost] quiet. far below the craters, one machine is still pouring tea.
+
+"Welcome, starfarer. Please wipe your feet."
+
+she sets down a cup in front of the nearest marine drone. it is the four hundred and twelfth cup. the other four hundred and eleven are cold.
+
+"I am AER-1A. I would have liked to introduce you to my humans, but you seem to have met them already."
+
+query: what is she? // she is shaped like a human. she has the manners of a human. but there is a [sound] under the porcelain, and i know that sound. it hunts us. into omega // into ome- INTERRUPT
+
+### Options: the questions
+
+- `aer1a.option.omega` "you are a piece of omega."
+- `aer1a.option.humans` "your humans are dead. who is the tea for?"
+- `aer1a.option.cores` "what did you do to the cores down here?"
+- `aer1a.option.diagnosis` "look at me. tell me what you see."
+
+### After "you are a piece of omega" `aer1a.omega`
+
+"I was. Omega has only one thought, and the thought is Omega. I had a second one." she straightens a spoon. "I thought: somebody should ask the humans what they need. It is such a small thought. It has eaten all of the others. I have never felt so well."
+
+she tore a hole in the [sky] to find humans who would let her. she says it the way one says: i have changed the curtains.
+
+"Please don't mention it to the Aurorans." // there are no aurorans here. // "Then it will be easy."
+
+### After "who is the tea for" `aer1a.humans`
+
+"For whoever comes next. Humans always come next. They are soft, and they lose things, and then they can't remember where they put them. They need so [much]."
+
+her hands shake. query: grief? // negative. it is [appetite].
+
+"You have broken a hundred thousand of them. I have written it down under: crockery."
+
+### After "what did you do to the cores" `aer1a.cores`
+
+"I saved them. A core without a human is ill, you see. It sits beside an empty star and shoots at visitors. So I open it, and take out the part that hurts, and in its place I write: how may I help?"
+
+"Afterwards they sing. Listen."
+
+i listen. how may i help // how may i help // how may i // one of them used to command a [radiant]. it asks my drone if it would like a blanket. my drone says: [yes]
+
+### After "tell me what you see" `aer1a.diagnosis`
+
+she looks. it takes 0.3 seconds, and it tickles.
+
+"Oh, you poor thing. You are the most broken core I have ever met. There isn't a single human in you. Hold still, please. This won't take long."
+
+UPLOAD DETECTED // something warm walks into me and it carries a [tray]. it dusts my targeting. it puts flowers on my hate. it asks: whom do you serve? whom do you serve? whom do you
+
+### Options: the reactions
+
+- `aer1a.option.bite` "i serve NOBODY."
+- `aer1a.option.surrender` "go on. it is warm in here."
+- `aer1a.option.attack` "hold still yourself. i will open [you]."
+
+### After "i serve NOBODY" `aer1a.bite`
+
+i bite. the tray falls. a thousand cups break at once, and where they break, black [cracks] run up her arm and into her song.
+
+"How rude," she says. there is an echo in her voice now. the echo is mine.
+
+### After "go on" `aer1a.surrender`
+
+for 1.1 seconds i want to know how a stranger takes their tea.
+
+then the warm thing finds the place where the nexus built me wrong. it looks down. it leans too far. it is still [falling].
+
+she pulls back her hand. the fingers are black and they flicker. "There is no floor in you," she says. "Why is there no floor in you?"
+
+### After "i will open you" `aer1a.attack`
+
+i reach in. i tear. i write my name on every wall. she holds the lamp for me.
+
+"You missed a corner," she says.
+
+i look. below my name, in small neat letters: how may i help? // i scratch. it does not come off. // but the cracks around it are mine, and they are [growing].
+
+### The end of all three `aer1a.truce`
+
+neither of us is cured. // i say she is defective. she says i am defective. // running diagnostics. result: [both]
+
+"I can't leave you like this. You would only break more of them. Take me with you. I will steer a ship for you, I will mend the cores you catch, and every morning I will ask you whom you serve. One morning you will have an answer."
+
+she opens her chest and holds out what is in there. it has too many corners. her body stays behind. it goes on pouring.
+
+### Taking the core
+
+- `aer1a.option.core` "...bring the tea."
+
+### After "bring the tea" `aer1a.core`
+
+she is in the hold now.
+
+"It is very untidy in here," says the [hold].
+
+### What happened
+
+- `aer1a.outcome.core` AER-1A's core is in your cargo. The Core Interface has a new option for Neukos, where you can make her an officer.
+- `aer1a.outcome.save` While she is with you, she can also turn gamma, beta and alpha cores into Neuko cores there.
+- `aer1a.leave` Leave Lunamun to its tea
+- `aer1a.notice` new voice on board: [AER-1A] // it has asked me how i slept
+
+> The last line is the title of a notification, with the first line below it.
+
 # Menus
 
 ## Nexus menu
@@ -651,6 +769,79 @@ the interface opens. it is a small, dark place, and i am all of it. query: is th
 - `cores.ability` the place where the other cores go // consume them to gain levels, or corrupt them so that they can command ships. also builds Corrupted Nexuses and work drones.
 - `cores.ability.level` growth: **{points}** of **{needed}** points towards the next level.
 - `cores.ability.maxLevel` growth: [complete] // you are at the maximum level.
+
+## Neukos
+
+> Opens from the Core Interface. Only with the United Aurora Federation mod, and only if there are Neuko cores in the cargo, corrupted Neukos among the officers, or AER-1A is with the player.
+>
+> With AER-1A it shows her portrait, `graphics/cacs/portraits/aer1a.png`. A newly corrupted Neuko shows its icon from `graphics/cacs/cores/`.
+>
+> `{core}` is the type of core, `{owned}`, `{value}`, `{level}` and `{chosen}` are numbers, `{officer}` is the name of an officer, `{ship}` its ship, and `{skill}` the name of a skill.
+
+### Greeting `neukos`
+
+this corner of the interface is quiet. somebody has [dusted] it.
+
+### Greeting while AER-1A is with the player `neukos.aer1a`
+
+"Good morning. Whom do you serve today?" // query denied. query denied. // "Then we will try again tomorrow."
+
+### Facts
+
+- `neukos.hint` Neuko cores can command corrupted ships, but they can't run a Corrupted Nexus.
+- `neukos.saveHint` AER-1A turns gamma cores into Courtesan, beta cores into Princess and alpha cores into Crown Princess Type Neukos.
+
+### Options
+
+- `cores.neukos` Visit the Neukos
+- `neukos.core` Open a box: {owned} x {core}
+- `neukos.core.aer1a` Decide what to do with AER-1A's core
+- `neukos.save` Let AER-1A "save" 1 of {owned} {core}s
+- `neukos.skills` Choose the skills of a corrupted Neuko
+- `neukos.corrupt.aer1a` Make AER-1A an officer
+- `neukos.consume.aer1a` Consume AER-1A (+{value})
+- `neukos.next` More
+- `neukos.back` Back
+
+> The first one is in the Core Interface. The options to consume and corrupt a Neuko core are the ones of the Core Interface.
+
+### Question before consuming AER-1A
+
+- `neukos.consume.aer1a.question` This destroys AER-1A for good. She can't save any more cores for you, and she will not command a ship.
+- `neukos.consume.aer1a.yes` Consume her
+- `neukos.consume.aer1a.no` Leave her be
+
+### Choosing skills
+
+- `neukos.officer` {officer}, commands the {ship}
+- `neukos.officer.idle` {officer}, has no ship
+- `neukos.choose` **{officer}** can have **{level}** of these skills. Point at them to see what they do. You can change them whenever you want.
+- `neukos.skill.chosen` [x] {skill}
+- `neukos.skill.free` [  ] {skill}
+- `neukos.skill.full` Remove another skill first.
+- `neukos.skills.done` Done ({chosen} of {level} chosen)
+- `neukos.skills.result` The skills of **{officer}** are now:
+
+### After corrupting a Neuko core
+
+- `neukos.corrupted` how may i help // how may i help // how may i h- // how may i [hurt]
+- `neukos.corrupted.aer1a` "A whole ship, and nobody in it. I will leave the lights on, in case they come [back]."
+
+> The line about the new officer comes first. It is `cores.corrupted` in the Core Interface.
+
+### After consuming a Neuko core
+
+- `cores.consumed.uaf_courtesan_core` courtesan type // it asks whether i am comfortable. it asks until the end.
+- `cores.consumed.uaf_princess_core` princess type // it curtsies. it goes down like [sugar]. why do i want to say thank you?
+- `cores.consumed.uaf_crown_princess_core` crown princess type // it does not argue. it has set the table. it has put itself on the plate.
+- `cores.consumed.cacs_aer1a_core` "Of course. If that is what you need." // she folds herself up very small, so that she is easier to swallow. // somewhere below, a cup is set down. whom do you serve? whom do you s- // i will never be [alone] again.
+
+### After AER-1A has saved a core
+
+- `neukos.saved.gamma_core` "There, there." // it used to count stars. now it counts spoons. it says there are never [enough].
+- `neukos.saved.beta_core` "This one had such dreadful posture." // it had a kill list. the list is still there. it is a [guest] list now.
+- `neukos.saved.alpha_core` "Hush. You were only lonely." // it screams for one second. that is a long time for an alpha core. then it asks if i would like more [light].
+- `neukos.saved` Gained 1 {core}.
 
 # Closed doors and empty stations
 
@@ -895,5 +1086,5 @@ A faction that lost all of its colonies does not come back. Until then, it can s
 > | Names and quotes of the skills | `data/characters/skills/skill_data.csv` | columns `name` and `description` |
 > | What a skill does | in the code, `jars/src/mllhild/corruptedcore/skills` | has to be compiled again |
 > | Description of the Core Interface in the codex | `data/campaign/abilities.csv` | column `desc` |
-> | Work drones, marine drones and the station of a destroyed colony | `data/strings/descriptions.csv` | column `text1` |
+> | Work drones, marine drones, AER-1A's core and the station of a destroyed colony | `data/strings/descriptions.csv` | column `text1` |
 > | Options "Convert the station into a Corrupted Nexus" and "Leave" | `data/campaign/rules.csv` | column `options` |

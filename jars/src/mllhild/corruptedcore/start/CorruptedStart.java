@@ -81,6 +81,7 @@ public final class CorruptedStart {
 		makeEveryoneHostile();
 		closeGalatiaQuests();
 		closeGates(player.getCargo());
+		Blueprints.forgetHumanShips();
 		StartingFleet.restoreReadiness(player);
 
 		CampaignFleetAPI nexus = HomeNexus.findOrCreate();

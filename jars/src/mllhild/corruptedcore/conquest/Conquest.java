@@ -24,6 +24,7 @@ import com.fs.starfarer.api.impl.campaign.intel.deciv.DecivTracker;
 import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.nexus.Nexuses;
+import mllhild.corruptedcore.uaf.Aer1a;
 import mllhild.corruptedcore.voice.Deed;
 import mllhild.corruptedcore.voice.Monologue;
 import mllhild.corruptedcore.voice.MonologueDialog;
@@ -105,6 +106,7 @@ public final class Conquest {
 
 		log.info("Cleansed " + market.getName() + ", abandoned stations left: " + stations.size());
 		tell(market, location, stations, podsLeft);
+		Aer1a.colonyDestroyed(market.getId());
 	}
 
 	/** Nexerelin also hands over mirrors and the like around the planet. The game would turn them into stations. */
