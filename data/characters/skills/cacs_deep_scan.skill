@@ -1,0 +1,16 @@
+{
+	"id":"cacs_deep_scan",
+	"governingAptitude":"cacs_corruption",
+	"scope":"FLEET",
+	"effectGroups":[
+		{
+			"requiredSkillLevel":1,
+			"effectBasedOnLevel":false,
+			"effects":[
+				{"type":"FLEET", "script":"com.fs.starfarer.api.impl.campaign.skills.Sensors$Level1"},
+				{"type":"FLEET", "script":"com.fs.starfarer.api.impl.campaign.skills.Sensors$Level2"},
+				{"type":"FLEET", "script":"com.fs.starfarer.api.impl.campaign.skills.Sensors$Level3"}
+			]
+		}
+	]
+}

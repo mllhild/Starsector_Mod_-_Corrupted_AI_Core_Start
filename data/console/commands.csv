@@ -1,0 +1,2 @@
+command,class,tags,syntax,help
+Corrupted,mllhild.corruptedcore.console.CorruptedCommand,"campaign,cheat",corrupted <setup|core|salvage|remnants|status|off>,"Test tools for the corrupted AI core prototype. 'setup' turns the rules on in this save and adds test ships, cores and drones. 'core <alpha|beta|gamma>' turns a core in your cargo into an officer. 'salvage' places a derelict station and a debris field nearby. 'remnants' spawns a small hostile Remnant fleet. 'status' reports the state of every test. 'off' restores the normal rules."

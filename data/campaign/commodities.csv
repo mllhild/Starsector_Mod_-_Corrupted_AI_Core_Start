@@ -1,0 +1,3 @@
+name,id,demand class,base price,sell price mult,export value,price variability,utility,origin,tags,stack size,cargo space,icon,sound id,sound id drop,order,economyTier,econUnitOrigUnused,econUnit,baseRaidDanger,eU * base value,iconWidthMult,plugin,desc
+Work Drone,cacs_work_drone,cacs_work_drone,200,,,0,1,,"nonecon, no_drop",1000,1,graphics/cacs/cargo/work_drone.png,ui_cargo_machinery,ui_cargo_machinery_drop,0.81,,,,,,1,,
+Marine Drone,cacs_marine_drone,cacs_marine_drone,300,,,0,1,,"nonecon, no_drop",1000,1,graphics/cacs/cargo/marine_drone.png,ui_cargo_machinery,ui_cargo_machinery_drop,0.91,,,,,,1,,

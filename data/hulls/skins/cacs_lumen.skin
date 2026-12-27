@@ -1,0 +1,10 @@
+{
+	"baseHullId":"lumen",
+	"skinHullId":"cacs_lumen",
+	"hullName":"Corrupted Lumen",
+	"descriptionId":"lumen",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cacs_corrupted"]
+}

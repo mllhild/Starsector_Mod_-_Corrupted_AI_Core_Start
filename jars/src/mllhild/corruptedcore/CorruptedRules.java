@@ -1,0 +1,106 @@
+package mllhild.corruptedcore;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.SettingsAPI;
+import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
+import com.fs.starfarer.api.characters.SkillSpecAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Skills;
+
+/**
+ * Turns the corrupted core rules on and off. Whether they are on is stored in the save, but the settings
+ * and skill tags they change are global, so they are undone before another save is used.
+ */
+public final class CorruptedRules {
+
+	public static final String CORRUPTION_APTITUDE = "cacs_aptitude_corruption";
+
+	private static final String ACTIVE_KEY = "$cacs_active";
+	private static final String OFFICER_LIMIT_ID = "cacs_core_officers";
+	private static final float EXTRA_OFFICERS = 20f;
+
+	private static final Map<String, Float> originalSettings = new HashMap<String, Float>();
+	private static final List<SkillSpecAPI> hiddenAptitudes = new ArrayList<SkillSpecAPI>();
+
+	private CorruptedRules() {
+	}
+
+	public static boolean isActive() {
+		return Global.getSector().getMemoryWithoutUpdate().getBoolean(ACTIVE_KEY);
+	}
+
+	public static void activate() {
+		Global.getSector().getMemoryWithoutUpdate().set(ACTIVE_KEY, true);
+		apply();
+	}
+
+	public static void deactivate() {
+		Global.getSector().getMemoryWithoutUpdate().unset(ACTIVE_KEY);
+		Global.getSector().getPlayerStats().getOfficerNumber().unmodify(OFFICER_LIMIT_ID);
+		restoreGlobals();
+	}
+
+	static void apply() {
+		MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
+		stats.getOfficerNumber().modifyFlat(OFFICER_LIMIT_ID, EXTRA_OFFICERS, "Corrupted cores");
+
+		override("xpGainMult", 0f);
+		// XP from other sources is taken back by CorruptedFleetScript, but must not cause a level-up first.
+		override("playerMaxLevel", (float) stats.getLevel());
+		override("officerSalaryBase", 0f);
+		override("officerSalaryPerLevel", 0f);
+
+		hideOtherAptitudes();
+	}
+
+	static void restoreGlobals() {
+		for (Map.Entry<String, Float> entry : originalSettings.entrySet()) {
+			Global.getSettings().setFloat(entry.getKey(), entry.getValue());
+		}
+		originalSettings.clear();
+
+		for (SkillSpecAPI aptitude : hiddenAptitudes) {
+			aptitude.getTags().remove(Skills.TAG_NPC_ONLY);
+		}
+		hiddenAptitudes.clear();
+		Global.getSettings().getSkillSpec(CORRUPTION_APTITUDE).addTag(Skills.TAG_NPC_ONLY);
+	}
+
+	private static void override(String key, float value) {
+		SettingsAPI settings = Global.getSettings();
+		if (!originalSettings.containsKey(key)) {
+			originalSettings.put(key, settings.getFloat(key));
+		}
+		settings.setFloat(key, value);
+	}
+
+	/** The character screen skips a skill tree whose aptitude is tagged npc_only. */
+	private static void hideOtherAptitudes() {
+		for (String id : Global.getSettings().getSkillIds()) {
+			SkillSpecAPI spec = Global.getSettings().getSkillSpec(id);
+			if (!spec.isAptitudeEffect()) continue;
+			if (CORRUPTION_APTITUDE.equals(id)) {
+				spec.getTags().remove(Skills.TAG_NPC_ONLY);
+			} else if (!spec.hasTag(Skills.TAG_NPC_ONLY)) {
+				spec.addTag(Skills.TAG_NPC_ONLY);
+				hiddenAptitudes.add(spec);
+			}
+		}
+	}
+
+	/** Names of the skill trees the character screen should currently show. */
+	public static List<String> getVisibleAptitudes() {
+		List<String> visible = new ArrayList<String>();
+		for (String id : Global.getSettings().getSkillIds()) {
+			SkillSpecAPI spec = Global.getSettings().getSkillSpec(id);
+			if (spec.isAptitudeEffect() && !spec.hasTag(Skills.TAG_NPC_ONLY)) {
+				visible.add(spec.getGoverningAptitudeName());
+			}
+		}
+		return visible;
+	}
+}
