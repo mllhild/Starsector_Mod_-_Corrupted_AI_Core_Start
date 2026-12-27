@@ -7,6 +7,7 @@ import com.fs.starfarer.api.campaign.AICoreOfficerPlugin;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.characters.FullName;
 import com.fs.starfarer.api.characters.FullName.Gender;
+import com.fs.starfarer.api.characters.OfficerDataAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Commodities;
@@ -41,6 +42,37 @@ public final class CoreOfficers {
 		fleet.getCargo().removeCommodity(coreId, 1f);
 		fleet.getFleetData().addOfficer(officer);
 		return officer;
+	}
+
+	/** Adds a corrupted core as an officer without taking a core from cargo. */
+	public static void add(String coreId) {
+		PersonAPI officer = create(coreId);
+		if (officer != null) Global.getSector().getPlayerFleet().getFleetData().addOfficer(officer);
+	}
+
+	/** Returns an officer made from this kind of core, if possible one without a ship. Null if there is none. */
+	public static PersonAPI find(String coreId) {
+		PersonAPI found = null;
+		for (OfficerDataAPI data : Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy()) {
+			PersonAPI person = data.getPerson();
+			if (!isCorruptedCore(person) || !coreId.equals(person.getMemoryWithoutUpdate().getString(CORE_KEY))) continue;
+			if (getShip(person) == null) return person;
+			if (found == null) found = person;
+		}
+		return found;
+	}
+
+	/** Returns the ship this officer commands, or null. */
+	public static FleetMemberAPI getShip(PersonAPI officer) {
+		return Global.getSector().getPlayerFleet().getFleetData().getMemberWithCaptain(officer);
+	}
+
+	/** Takes one officer made from this kind of core out of the fleet. Check with {@link #find} first. */
+	public static void spend(String coreId) {
+		PersonAPI officer = find(coreId);
+		FleetMemberAPI ship = getShip(officer);
+		if (ship != null) ship.setCaptain(null);
+		Global.getSector().getPlayerFleet().getFleetData().removeOfficer(officer);
 	}
 
 	private static PersonAPI create(String coreId) {

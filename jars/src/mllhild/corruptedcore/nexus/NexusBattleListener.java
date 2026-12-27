@@ -13,6 +13,7 @@ import com.fs.starfarer.api.campaign.CampaignEventListener.FleetDespawnReason;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.LocationAPI;
 import com.fs.starfarer.api.campaign.OrbitAPI;
+import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 
 /** Turns every Remnant Nexus the player destroys into a corrupted one, and notices when the player loses one. */
@@ -43,6 +44,7 @@ class NexusBattleListener extends BaseCampaignEventListener {
 		private final LocationAPI location;
 		private final Vector2f position;
 		private final OrbitAPI orbit;
+		private final SectorEntityToken planet;
 		private boolean done;
 
 		Conversion(CampaignFleetAPI station) {
@@ -50,12 +52,18 @@ class NexusBattleListener extends BaseCampaignEventListener {
 			location = Global.getSector().getPlayerFleet().getContainingLocation();
 			position = new Vector2f(station.getLocation());
 			orbit = station.getOrbit() == null ? null : station.getOrbit().makeCopy();
+			planet = station.getOrbitFocus();
 		}
 
 		@Override
 		public void advance(float amount) {
 			if (done || Global.getSector().getCampaignUI().isShowingDialog()) return;
 			done = true;
+			if (Nexuses.isOrbited(planet)) {
+				Global.getSector().getCampaignUI().addMessage("The broken Nexus stays silent. " + planet.getName()
+						+ " already has a Corrupted Nexus, and one is all it can hold.");
+				return;
+			}
 			CorruptedNexus nexus = Nexuses.found(location, position, orbit);
 			Global.getSector().getCampaignUI().addMessage("The broken Nexus in " + nexus.getSystemName()
 					+ " starts to repair itself. It answers to you now.");

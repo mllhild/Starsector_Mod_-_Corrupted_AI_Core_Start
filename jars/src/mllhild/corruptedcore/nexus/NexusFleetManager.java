@@ -10,6 +10,7 @@ import com.fs.starfarer.api.impl.campaign.fleets.FleetParamsV3;
 import com.fs.starfarer.api.impl.campaign.fleets.SourceBasedFleetManager;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
+import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithTriggers.OfficerQuality;
 import com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantAssignmentAI;
 import com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantSeededFleetManager;
 
@@ -20,7 +21,7 @@ public class NexusFleetManager extends SourceBasedFleetManager {
 
 	private static final float RANGE_LIGHT_YEARS = 1f;
 	private static final float RESPAWN_DAYS = 15f;
-	private static final float LARGE_FLEET_POINTS = 128f;
+	private static final float LARGE_FLEET_POINTS = 90f;
 
 	NexusFleetManager(CampaignFleetAPI station) {
 		super(station, RANGE_LIGHT_YEARS, 0, 0, RESPAWN_DAYS);
@@ -28,9 +29,25 @@ public class NexusFleetManager extends SourceBasedFleetManager {
 
 	@Override
 	public void advance(float amount) {
-		maxFleets = Global.getSettings().getInt("cacs_guardFleetsPerNexus")
-				+ (NexusSkills.SLEEPLESS_WATCH.isKnown() ? 1 : 0);
+		CorruptedNexus nexus = Nexuses.find(source);
+		if (nexus != null) maxFleets = nexus.getGuardFleetLimit();
+		respawnDelay = NexusSkills.SLEEPLESS_WATCH.isKnown() ? RESPAWN_DAYS / 2f : RESPAWN_DAYS;
 		super.advance(amount);
+	}
+
+	/** 1 means no damaged ships. Rises with the number of Nexuses. */
+	static float getShipQuality() {
+		return Math.min(1f, Global.getSettings().getFloat("cacs_guardFleetBaseQuality")
+				+ Nexuses.getCount() * Global.getSettings().getFloat("cacs_guardFleetQualityPerNexus"));
+	}
+
+	/** Few Nexuses only have simple cores for their guards. Null is the mix a Remnant fleet has. */
+	private static OfficerQuality getCoreQuality() {
+		if (Nexuses.getCount() >= Global.getSettings().getInt("cacs_nexusesForAlphaGuards")) return null;
+		if (Nexuses.getCount() >= Global.getSettings().getInt("cacs_nexusesForBetaGuards")) {
+			return OfficerQuality.AI_BETA_OR_GAMMA;
+		}
+		return OfficerQuality.AI_GAMMA;
 	}
 
 	@Override
@@ -47,10 +64,12 @@ public class NexusFleetManager extends SourceBasedFleetManager {
 		}
 
 		// Made as a Remnant fleet so that it gets their ships and AI cores.
-		FleetParamsV3 params = new FleetParamsV3(source.getLocationInHyperspace(), Factions.REMNANTS, 1f,
+		FleetParamsV3 params = new FleetParamsV3(source.getLocationInHyperspace(), Factions.REMNANTS,
+				getShipQuality(),
 				points > LARGE_FLEET_POINTS ? FleetTypes.PATROL_LARGE : FleetTypes.PATROL_MEDIUM,
 				points, 0f, 0f, 0f, 0f, 0f, 0f);
 		params.random = random;
+		params.aiCores = getCoreQuality();
 		CampaignFleetAPI fleet = FleetFactoryV3.createFleet(params);
 		if (fleet == null || fleet.isEmpty()) return null;
 

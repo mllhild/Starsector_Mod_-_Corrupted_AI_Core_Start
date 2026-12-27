@@ -1,5 +1,7 @@
 # Corrupted Nexus tests (version 0.4.0)
 
+These are the tests for that version. Costs, guard fleets and skills changed in 0.6.0, see [Nexus-changes-tests.md](Nexus-changes-tests.md).
+
 Start a new game for these tests. The new faction and skill tiers may not work in older saves.
 
 Install as before: delete the old `CorruptedAICoreStart` folder from `Starsector/mods`, unzip the new one there, and leave PatchLib off.

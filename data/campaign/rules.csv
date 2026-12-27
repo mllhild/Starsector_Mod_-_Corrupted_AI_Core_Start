@@ -1,0 +1,28 @@
+id,trigger,conditions,script,text,options,notes
+# colonies refuse the player with the transponder on or off,,,,,,
+cacs_dockingRefused,MarketPostOpen,"$global.cacs_active score:5000
+$hasMarket
+!$faction.isNeutralFaction
+$faction.id != player","$tradeMode = NONE 0
+FireBest MarketPostDock","Your $shipOrFleet goes into orbit around $marketName. No human voice answers for it, and every port closes. With or without a transponder signal, nobody here trades with a machine.",,
+,,,,,,
+# converting an abandoned station,,,,,,
+cacs_convertOption,PopulateOptions,"$global.cacs_active
+$hasMarket
+$menuState == main
+CacsStation isAbandoned",,,20:cacs_convertStation:Convert the station into a Corrupted Nexus,
+cacs_convertOptionBeforeSalvage,PopulateSalvageOptions1,"$global.cacs_active
+CacsStation isAbandoned",,,5:cacs_convertStation:Convert the station into a Corrupted Nexus,
+cacs_convertOptionSalvage,PopulateSalvageOptions2,"$global.cacs_active
+CacsStation isAbandoned",,,5:cacs_convertStation:Convert the station into a Corrupted Nexus,
+cacs_convertOptionCoreWorlds,OpenInteractionDialog,"$global.cacs_active score:200
+$global.extendedMode
+$abandonedStation
+$faction.isNeutralFaction
+$player.locTag:theme_core
+CacsStation isAbandoned","ShowDefaultVisual
+SetShortcut defaultLeave ""ESCAPE""","Your $shipOrFleet approaches the abandoned station.
+
+Anything stored here would be picked clean by scavengers. The structure itself is still of use to you.","cacs_convertStation:Convert the station into a Corrupted Nexus
+defaultLeave:Leave",
+cacs_convertSelected,DialogOptionSelected,$option == cacs_convertStation,CacsStation convert,,,

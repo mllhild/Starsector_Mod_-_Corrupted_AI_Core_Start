@@ -34,6 +34,8 @@ public class CorruptedNexus {
 	private final CampaignFleetAPI station;
 	private final SectorEntityToken dock;
 	private final PlanetAPI planet;
+	/** A Nexus runs on a beta core until it gets an alpha core. */
+	private boolean alphaCore;
 
 	/** The orbit may be null, and the station then stays where it is. */
 	CorruptedNexus(LocationAPI location, Vector2f position, OrbitAPI orbit) {
@@ -94,6 +96,19 @@ public class CorruptedNexus {
 
 	PlanetAPI getPlanet() {
 		return planet;
+	}
+
+	boolean hasAlphaCore() {
+		return alphaCore;
+	}
+
+	void installAlphaCore() {
+		alphaCore = true;
+	}
+
+	public int getGuardFleetLimit() {
+		return Global.getSettings().getInt("cacs_guardFleetsPerNexus")
+				+ (alphaCore ? Global.getSettings().getInt("cacs_guardFleetsForAlphaCore") : 0);
 	}
 
 	public CargoAPI getStorage() {

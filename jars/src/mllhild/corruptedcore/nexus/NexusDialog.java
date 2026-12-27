@@ -11,8 +11,10 @@ import com.fs.starfarer.api.campaign.CoreInteractionListener;
 import com.fs.starfarer.api.campaign.CoreUITabId;
 import com.fs.starfarer.api.campaign.OptionPanelAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Commodities;
 import com.fs.starfarer.api.util.Misc;
 
+import mllhild.corruptedcore.CoreOfficers;
 import mllhild.corruptedcore.StoryDialog;
 import mllhild.corruptedcore.progression.CoreInterfaceDialog;
 
@@ -20,7 +22,7 @@ import mllhild.corruptedcore.progression.CoreInterfaceDialog;
 class NexusDialog extends StoryDialog {
 
 	private enum Option {
-		STORAGE, HANGAR, REFIT, REPAIR, ORDER, CORES, LEAVE
+		STORAGE, HANGAR, REFIT, REPAIR, ORDER, UPGRADE, CORES, LEAVE
 	}
 
 	private final CorruptedNexus nexus;
@@ -66,6 +68,14 @@ class NexusDialog extends StoryDialog {
 		options.setTooltip(Option.ORDER, "Orders cost credits as well as production capacity, and are delivered to "
 				+ "this Nexus.");
 
+		if (!nexus.hasAlphaCore()) {
+			options.addOption("Replace its beta core with a corrupted alpha core", Option.UPGRADE);
+			boolean ready = CoreOfficers.find(Commodities.ALPHA_CORE) != null;
+			options.setEnabled(Option.UPGRADE, ready);
+			options.setTooltip(Option.UPGRADE, ready ? "Raises the limit of guard fleets by one. The corrupted beta "
+					+ "core joins your officers." : "None of your officers is a corrupted alpha core. Corrupt one in "
+					+ "the Core Interface first.");
+		}
 		options.addOption("Use the Core Interface", Option.CORES);
 		options.addOption("Leave", Option.LEAVE);
 		options.setShortcut(Option.LEAVE, Keyboard.KEY_ESCAPE, false, false, false, true);
@@ -107,6 +117,14 @@ class NexusDialog extends StoryDialog {
 					showOptions();
 				}
 			}));
+			break;
+		case UPGRADE:
+			CoreOfficers.spend(Commodities.ALPHA_CORE);
+			nexus.installAlphaCore();
+			CoreOfficers.add(Commodities.BETA_CORE);
+			addLine("The alpha core takes over. This Nexus can now keep %s guard fleets, and the corrupted beta core "
+					+ "is back among your officers.", "" + nexus.getGuardFleetLimit());
+			showOptions();
 			break;
 		case CORES:
 			CoreInterfaceDialog cores = new CoreInterfaceDialog();
