@@ -32,7 +32,7 @@ public class CorruptedTrait extends BaseHullMod {
 		if (!isInPlayerFleet(stats) || !CorruptedRules.isActive()) return;
 		FleetDataAPI fleet = BaseSkillEffectDescription.getFleetData(stats);
 		if (fleet == null) return;
-		stats.getMaxCombatReadiness().modifyFlat(id, AutomatedPoints.getMaxReadiness(fleet) - NORMAL_READINESS,
+		stats.getMaxCombatReadiness().modifyFlat(id, NORMAL_READINESS * (AutomatedPoints.getReadinessShare(fleet) - 1f),
 				"Automated Ship Points");
 	}
 
@@ -48,7 +48,7 @@ public class CorruptedTrait extends BaseHullMod {
 				+ "readiness is %s before other bonuses.", 10f, Misc.getHighlightColor(),
 				"" + AutomatedPoints.getCost(member), "" + AutomatedPoints.getUsed(fleet),
 				"" + AutomatedPoints.getBudget(),
-				Math.round(AutomatedPoints.getMaxReadiness(fleet) * 100f) + "%");
+				Math.round(NORMAL_READINESS * AutomatedPoints.getReadinessShare(fleet) * 100f) + "%");
 	}
 
 	@Override

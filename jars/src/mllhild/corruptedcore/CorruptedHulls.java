@@ -1,7 +1,9 @@
 package mllhild.corruptedcore;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import com.fs.starfarer.api.Global;
@@ -28,6 +30,15 @@ public final class CorruptedHulls {
 
 	public static boolean isCorrupted(FleetMemberAPI member) {
 		return member.getVariant().hasHullMod(TRAIT) || member.getVariant().hasHullMod(CONVERSION);
+	}
+
+	/** The undamaged corrupted hulls. */
+	public static List<String> getCorruptedHullIds() {
+		List<String> ids = new ArrayList<String>();
+		for (String hull : REMNANT_HULLS) {
+			ids.add(PREFIX + hull);
+		}
+		return ids;
 	}
 
 	/** Returns the id of the corrupted version, or null if this hull has none. Damaged (D) hulls stay damaged. */

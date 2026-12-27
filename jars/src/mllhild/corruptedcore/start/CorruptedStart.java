@@ -32,6 +32,7 @@ import com.fs.starfarer.api.util.Misc;
 import mllhild.corruptedcore.CorruptedHulls;
 import mllhild.corruptedcore.CorruptedRules;
 import mllhild.corruptedcore.RemnantHunters;
+import mllhild.corruptedcore.nexus.CorruptedFaction;
 import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 
 /** Everything that is specific to a save made with the corrupted core start. */
@@ -119,10 +120,14 @@ public final class CorruptedStart {
 		if (transponder != null) transponder.deactivate();
 	}
 
+	private static boolean isExempt(FactionAPI faction) {
+		return faction.isPlayerFaction() || faction.isNeutralFaction() || CorruptedFaction.ID.equals(faction.getId());
+	}
+
 	/** Nexerelin's diplomacy can improve relations, so CorruptedFleetScript repeats this every day. */
 	public static void makeEveryoneHostile() {
 		for (FactionAPI faction : Global.getSector().getAllFactions()) {
-			if (faction.isPlayerFaction() || faction.isNeutralFaction()) continue;
+			if (isExempt(faction)) continue;
 			if (faction.getRelationship(Factions.PLAYER) > BEST_RELATIONSHIP) {
 				faction.setRelationship(Factions.PLAYER, BEST_RELATIONSHIP);
 			}
@@ -133,7 +138,7 @@ public final class CorruptedStart {
 	public static List<String> getFactionsNotHostile() {
 		List<String> names = new ArrayList<String>();
 		for (FactionAPI faction : Global.getSector().getAllFactions()) {
-			if (faction.isPlayerFaction() || faction.isNeutralFaction()) continue;
+			if (isExempt(faction)) continue;
 			if (!faction.isHostileTo(Factions.PLAYER)) names.add(faction.getDisplayName());
 		}
 		return names;

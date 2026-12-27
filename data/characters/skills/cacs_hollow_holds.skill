@@ -1,0 +1,30 @@
+{
+	"id": "cacs_hollow_holds",
+	"governingAptitude": "cacs_scavenger",
+	"compressHullmods": false,
+	"scope": "ALL_SHIPS",
+	"effectGroups": [
+		{
+			"requiredSkillLevel": 1,
+			"effectBasedOnLevel": false,
+			"effects": [
+				{
+					"type": "ALL_SHIPS_IN_FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.BulkTransport$Level1"
+				},
+				{
+					"type": "ALL_SHIPS_IN_FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.BulkTransport$Level2"
+				},
+				{
+					"type": "ALL_SHIPS_IN_FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.BulkTransport$Level3"
+				},
+				{
+					"type": "ALL_SHIPS_IN_FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.BulkTransport$Level4"
+				}
+			]
+		}
+	]
+}

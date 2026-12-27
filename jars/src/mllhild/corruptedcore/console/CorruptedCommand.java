@@ -1,6 +1,7 @@
 package mllhild.corruptedcore.console;
 
 import java.util.Locale;
+import java.util.Map;
 
 import org.lazywizard.console.BaseCommand;
 import org.lazywizard.console.CommonStrings;
@@ -30,6 +31,10 @@ import mllhild.corruptedcore.CorruptedHulls;
 import mllhild.corruptedcore.CorruptedRules;
 import mllhild.corruptedcore.Drones;
 import mllhild.corruptedcore.RemnantHunters;
+import mllhild.corruptedcore.nexus.CorruptedNexus;
+import mllhild.corruptedcore.nexus.NexusConstruction;
+import mllhild.corruptedcore.nexus.NexusEconomy;
+import mllhild.corruptedcore.nexus.Nexuses;
 import mllhild.corruptedcore.progression.CoreProgression;
 import mllhild.corruptedcore.start.CorruptedStart;
 
@@ -50,6 +55,8 @@ public class CorruptedCommand implements BaseCommand {
 		if ("ships".equals(parts[0])) return ships();
 		if ("salvage".equals(parts[0])) return salvage();
 		if ("remnants".equals(parts[0])) return remnants();
+		if ("materials".equals(parts[0])) return materials();
+		if ("month".equals(parts[0])) return month();
 		if ("status".equals(parts[0])) return status();
 		return CommandResult.BAD_SYNTAX;
 	}
@@ -112,6 +119,30 @@ public class CorruptedCommand implements BaseCommand {
 		return CommandResult.SUCCESS;
 	}
 
+	/** Fills in what is missing, so that using this twice does not overload the fleet. */
+	private CommandResult materials() {
+		CargoAPI cargo = Global.getSector().getPlayerFleet().getCargo();
+		for (Map.Entry<String, Integer> item : NexusConstruction.BUILD.getCost().entrySet()) {
+			float missing = item.getValue() - cargo.getCommodityQuantity(item.getKey());
+			if (missing > 0f) cargo.addCommodity(item.getKey(), missing);
+		}
+		Console.showMessage("You now carry enough to build a Corrupted Nexus. Converting a station takes less.");
+		return CommandResult.SUCCESS;
+	}
+
+	private CommandResult month() {
+		if (Nexuses.getCount() == 0) {
+			Console.showMessage("You have no Corrupted Nexus.");
+			return CommandResult.ERROR;
+		}
+		int credits = Nexuses.getCount() * NexusEconomy.getIncomePerNexus();
+		NexusEconomy.runMonth();
+		Global.getSector().getPlayerFleet().getCargo().getCredits().add(credits);
+		Console.showMessage("Your Nexuses made a month of goods, drones and production capacity, and "
+				+ Misc.getDGSCredits(credits) + ".");
+		return CommandResult.SUCCESS;
+	}
+
 	private CommandResult status() {
 		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
 		MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
@@ -140,6 +171,18 @@ public class CorruptedCommand implements BaseCommand {
 
 		out.append("\nAutomated Ship Points: ").append(AutomatedPoints.getUsed(fleet.getFleetData())).append(" of ")
 				.append(AutomatedPoints.getBudget());
+
+		out.append("\n\nCorrupted Nexuses (production capacity ").append(Nexuses.getCapacity()).append("):");
+		for (CorruptedNexus nexus : Nexuses.getAll()) {
+			out.append("\n  ").append(nexus.getSystemName())
+					.append(", ships in storage: ")
+					.append(nexus.getStorage().getMothballedShips().getMembersListCopy().size())
+					.append(", work drones: ")
+					.append((int) nexus.getStorage().getCommodityQuantity(Drones.WORK_DRONE))
+					.append(", marine drones: ")
+					.append((int) nexus.getStorage().getCommodityQuantity(Drones.MARINE_DRONE))
+					.append(", friendly: ").append(!nexus.getStation().getFaction().isHostileTo(Factions.PLAYER));
+		}
 
 		out.append("\n\nOfficers (limit ").append(stats.getOfficerNumber().getModifiedInt()).append("):");
 		for (OfficerDataAPI data : fleet.getFleetData().getOfficersCopy()) {

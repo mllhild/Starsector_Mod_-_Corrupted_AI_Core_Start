@@ -12,6 +12,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 
+import mllhild.corruptedcore.nexus.CorruptedFaction;
 import mllhild.corruptedcore.progression.CoreProgression;
 import mllhild.corruptedcore.skills.ScavengerSkills;
 import mllhild.corruptedcore.start.CorruptedStart;
@@ -67,7 +68,10 @@ public class CorruptedFleetScript implements EveryFrameScript {
 
 		if (Global.getSector().isPaused()) return;
 		relationsInterval.advance(Global.getSector().getClock().convertToDays(amount));
-		if (relationsInterval.intervalElapsed()) CorruptedStart.makeEveryoneHostile();
+		if (relationsInterval.intervalElapsed()) {
+			CorruptedStart.makeEveryoneHostile();
+			CorruptedFaction.setRelations();
+		}
 	}
 
 	private void discardHumans(CargoAPI cargo) {

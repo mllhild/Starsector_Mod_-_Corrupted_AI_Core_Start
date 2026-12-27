@@ -24,10 +24,10 @@ Run `corrupted status` after tests 5 and 8.
 
 ## Numbers to judge
 
-- A ship within budget has 100% maximum readiness, as in the original formula. The base game's normal value is 70%, and anything above that gives a combat bonus.
+- Since 0.4.0, a ship within budget has 70% maximum readiness, like any ship in the base game. In 0.3.0 it was 100%.
 - Level 20 takes 190 points. Cores are worth 1 (gamma), 3 (beta), 8 (alpha) and 25 (omega).
 - All of these are in `data/config/settings.json` and can be changed without rebuilding.
 
 ## Not in this version
 
-The Nexus Dominion tree comes with the Corrupted Nexus in step 4. Derelict drones and automated ships from other mods can't be corrupted yet.
+The Nexus Dominion tree and the change to ten skills per tree came in 0.4.0, see [Nexus-tests.md](Nexus-tests.md). Derelict drones and automated ships from other mods can't be corrupted yet.

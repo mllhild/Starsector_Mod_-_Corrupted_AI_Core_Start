@@ -4,9 +4,11 @@ A custom scenario for Nexrelin where you start as an corrupted AI core.
 
 ## Status
 
-Version 0.3.0 adds core progression and the fleet rules: consuming AI cores, 20 levels, Automated Ship Points, the conversion hullmod and three skill trees. It has not been run in the game yet. See [Planning/Progression-tests.md](Planning/Progression-tests.md). The start itself passed its tests in 0.2.0, see [Planning/Start-tests.md](Planning/Start-tests.md).
+Version 0.4.0 adds the Corrupted Nexus: three ways to get one, storage, refits, ship production, monthly goods and income, and guard fleets. Every skill tree now has ten skills. It has not been run in the game yet. See [Planning/Nexus-tests.md](Planning/Nexus-tests.md).
 
-The numbers for levels, points and drone skills are in `data/config/settings.json`.
+Core progression and the fleet rules passed their tests in 0.3.0, see [Planning/Progression-tests.md](Planning/Progression-tests.md). The start passed in 0.2.0, see [Planning/Start-tests.md](Planning/Start-tests.md).
+
+The numbers for levels, points, skills and Nexuses are in `data/config/settings.json`.
 
 ## Building
 
