@@ -12,8 +12,9 @@ import mllhild.corruptedcore.nexus.NexusConstruction;
 import mllhild.corruptedcore.nexus.NexusFoundingDialog;
 
 /**
- * Used by data/campaign/rules.csv. "CacsStation isAbandoned" checks the station the player docked at, and
- * "CacsStation convert" asks how to turn it into a Nexus.
+ * Used by data/campaign/rules.csv. "CacsStation isAbandoned" checks the station the player docked at, "CacsStation
+ * isStoryWreck" does the same for the ones that have no menu of their own, and "CacsStation convert" asks how to turn it
+ * into a Nexus.
  */
 public class CacsStation extends BaseCommandPlugin {
 
@@ -21,9 +22,9 @@ public class CacsStation extends BaseCommandPlugin {
 	public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Token> params,
 			Map<String, MemoryAPI> memoryMap) {
 		if (dialog == null || dialog.getInteractionTarget() == null) return false;
-		if ("isAbandoned".equals(params.get(0).getString(memoryMap))) {
-			return NexusConstruction.isAbandonedStation(dialog.getInteractionTarget());
-		}
+		String action = params.get(0).getString(memoryMap);
+		if ("isAbandoned".equals(action)) return NexusConstruction.isAbandonedStation(dialog.getInteractionTarget());
+		if ("isStoryWreck".equals(action)) return NexusConstruction.isStoryWreck(dialog.getInteractionTarget());
 		NexusFoundingDialog.open(dialog, NexusConstruction.CONVERT, dialog.getInteractionTarget());
 		return true;
 	}

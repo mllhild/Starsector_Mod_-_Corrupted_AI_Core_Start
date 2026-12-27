@@ -1,9 +1,9 @@
 package mllhild.corruptedcore.start;
 
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.CargoAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
@@ -15,17 +15,16 @@ import mllhild.corruptedcore.Drones;
 final class StartingFleet {
 
 	static final String[] SHIPS = {"cacs_glimmer_Start", "cacs_lumen_Start", "cacs_lumen_Start"};
-	static final Map<String, Integer> CARGO;
-
-	static {
-		Map<String, Integer> cargo = new LinkedHashMap<String, Integer>();
-		cargo.put(Drones.WORK_DRONE, 40);
-		cargo.put(Commodities.SUPPLIES, 60);
-		cargo.put(Commodities.FUEL, 120);
-		CARGO = Collections.unmodifiableMap(cargo);
-	}
 
 	private StartingFleet() {
+	}
+
+	static Map<String, Integer> getCargo() {
+		Map<String, Integer> cargo = new LinkedHashMap<String, Integer>();
+		cargo.put(Drones.WORK_DRONE, Global.getSettings().getInt("cacs_startingWorkDrones"));
+		cargo.put(Commodities.SUPPLIES, Global.getSettings().getInt("cacs_startingSupplies"));
+		cargo.put(Commodities.FUEL, Global.getSettings().getInt("cacs_startingFuel"));
+		return cargo;
 	}
 
 	/** Replaces the ships, crew, supplies and fuel of the fleet the game hands out after a total loss. */
@@ -43,7 +42,7 @@ final class StartingFleet {
 		cargo.removeMarines(cargo.getMarines());
 		cargo.removeSupplies(cargo.getSupplies());
 		cargo.removeFuel(cargo.getFuel());
-		for (Map.Entry<String, Integer> entry : CARGO.entrySet()) {
+		for (Map.Entry<String, Integer> entry : getCargo().entrySet()) {
 			cargo.addCommodity(entry.getKey(), entry.getValue());
 		}
 		restoreReadiness(fleet);

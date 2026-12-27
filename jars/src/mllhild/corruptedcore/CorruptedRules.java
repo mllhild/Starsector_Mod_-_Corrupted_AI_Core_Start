@@ -15,6 +15,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Skills;
 import mllhild.corruptedcore.nexus.Nexuses;
 import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 import mllhild.corruptedcore.threats.Threats;
+import mllhild.corruptedcore.victory.Victory;
 
 /**
  * Turns the corrupted core rules on and off. Whether they are on is stored in the save, but the settings
@@ -64,6 +65,7 @@ public final class CorruptedRules {
 		hideOtherAptitudes();
 		Nexuses.register();
 		Threats.register();
+		Victory.register();
 	}
 
 	/** XP is taken back by CorruptedFleetScript, but must not cause a level-up before that. */
@@ -72,6 +74,7 @@ public final class CorruptedRules {
 	}
 
 	static void restoreGlobals() {
+		Victory.restoreGlobals();
 		for (Map.Entry<String, Float> entry : originalSettings.entrySet()) {
 			Global.getSettings().setFloat(entry.getKey(), entry.getValue());
 		}

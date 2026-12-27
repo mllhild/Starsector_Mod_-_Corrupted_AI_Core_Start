@@ -23,7 +23,6 @@ public final class Gates {
 		memory.set(GateEntityPlugin.CAN_SCAN_GATES, true);
 		memory.set(GateEntityPlugin.GATES_ACTIVE, true);
 		memory.set(GateEntityPlugin.PLAYER_CAN_USE_GATES, true);
-		Global.getSector().getCampaignUI().addMessage("The broken Omega ship still hums, and you understand the song. "
-				+ "It opens the gates. Scan two of them to travel between them.");
+		GatesIntel.add();
 	}
 }

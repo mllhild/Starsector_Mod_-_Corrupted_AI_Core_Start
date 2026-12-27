@@ -19,6 +19,7 @@ import mllhild.corruptedcore.progression.CoreProgression;
 import mllhild.corruptedcore.skills.ScavengerSkills;
 import mllhild.corruptedcore.start.CorruptedStart;
 import mllhild.corruptedcore.threats.Threats;
+import mllhild.corruptedcore.victory.Victory;
 
 /** Keeps the player's fleet and level within the rules while they are on. Added on every game load. */
 public class CorruptedFleetScript implements EveryFrameScript {
@@ -26,7 +27,7 @@ public class CorruptedFleetScript implements EveryFrameScript {
 	private static final Logger log = Global.getLogger(CorruptedFleetScript.class);
 
 	private CampaignFleetAPI lastFleet;
-	private final IntervalUtil relationsInterval = new IntervalUtil(1f, 1f);
+	private final IntervalUtil dailyInterval = new IntervalUtil(1f, 1f);
 
 	@Override
 	public boolean isDone() {
@@ -73,10 +74,11 @@ public class CorruptedFleetScript implements EveryFrameScript {
 		lastFleet = fleet;
 
 		if (Global.getSector().isPaused()) return;
-		relationsInterval.advance(Global.getSector().getClock().convertToDays(amount));
-		if (relationsInterval.intervalElapsed()) {
+		dailyInterval.advance(Global.getSector().getClock().convertToDays(amount));
+		if (dailyInterval.intervalElapsed()) {
 			CorruptedStart.makeEveryoneHostile();
 			CorruptedFaction.setRelations();
+			Victory.check();
 		}
 	}
 
