@@ -1,6 +1,5 @@
 package mllhild.corruptedcore.nexus;
 
-import java.awt.Color;
 import java.util.Map;
 import java.util.Set;
 
@@ -14,6 +13,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.Drones;
+import mllhild.corruptedcore.voice.Texts;
 
 /** Shows a Nexus on the map and what it makes. */
 public class NexusIntel extends BaseIntelPlugin {
@@ -33,43 +33,43 @@ public class NexusIntel extends BaseIntelPlugin {
 
 	@Override
 	protected String getName() {
-		return "Corrupted Nexus: " + nexus.getSystemName();
+		return Texts.get("nexusIntel.title", "name", nexus.getSystemName());
 	}
 
 	@Override
 	public void createSmallDescription(TooltipMakerAPI info, float width, float height) {
 		float pad = 10f;
-		Color highlight = Misc.getHighlightColor();
 		info.addImage(getFactionForUIColors().getLogo(), width, 128f, pad);
-		info.addPara(nexus.getPlanet() == null ? "planet: [none] // it has nothing to mine."
-				: "it is eating " + nexus.getPlanet().getName() + ", slowly, from the outside in.", pad);
+		if (nexus.getPlanet() == null) {
+			Texts.add(info, pad, "nexusIntel.noPlanet");
+		} else {
+			Texts.add(info, pad, "nexusIntel.planet", "planet", nexus.getPlanet().getName());
+		}
+		Texts.add(info, pad, nexus.hasAlphaCore() ? "nexusIntel.intact" : "nexusIntel.damaged",
+				"limit", "" + nexus.getGuardFleetLimit());
 
-		info.addPara("station: %s // mind: corrupted %s core // it keeps up to %s in its system.", pad, highlight,
-				nexus.hasAlphaCore() ? "intact" : "damaged", nexus.hasAlphaCore() ? "alpha" : "beta",
-				nexus.getGuardFleetLimit() + (nexus.getGuardFleetLimit() == 1 ? " guard fleet" : " guard fleets"));
-
-		info.addPara("output per month:", pad);
+		Texts.add(info, pad, "nexusIntel.output");
 		bullet(info);
 		for (Map.Entry<String, Integer> goods : NexusEconomy.getMonthlyGoods(nexus.getPlanet()).entrySet()) {
-			info.addPara("%s " + getCommodityName(goods.getKey()), 3f, highlight, "" + goods.getValue());
+			Texts.add(info, 3f, "nexusIntel.goods", "amount", "" + goods.getValue(),
+					"goods", getCommodityName(goods.getKey()));
 		}
-		info.addPara("%s", 3f, highlight, Misc.getDGSCredits(NexusEconomy.getIncomePerNexus()));
-		info.addPara("%s of production capacity", 3f, highlight,
-				Misc.getDGSCredits(NexusEconomy.getCapacityPerNexus()));
+		info.addPara("%s", 3f, Misc.getHighlightColor(), Misc.getDGSCredits(NexusEconomy.getIncomePerNexus()));
+		Texts.add(info, 3f, "nexusIntel.capacity", "capacity", Misc.getDGSCredits(NexusEconomy.getCapacityPerNexus()));
 		unindent(info);
 
-		info.addPara("in storage:", pad);
+		Texts.add(info, pad, "nexusIntel.storage");
 		bullet(info);
 		addDrones(info, Drones.MARINE_DRONE, NexusEconomy.getMarineDroneLimit());
 		addDrones(info, Drones.WORK_DRONE, NexusEconomy.getWorkDroneLimit());
-		info.addPara("%s ships", 3f, highlight,
-				"" + nexus.getStorage().getMothballedShips().getMembersListCopy().size());
+		Texts.add(info, 3f, "nexusIntel.ships",
+				"amount", "" + nexus.getStorage().getMothballedShips().getMembersListCopy().size());
 		unindent(info);
 	}
 
 	private void addDrones(TooltipMakerAPI info, String id, int limit) {
-		info.addPara("%s of %s " + getCommodityName(id) + "s", 3f, Misc.getHighlightColor(),
-				"" + (int) nexus.getStorage().getCommodityQuantity(id), "" + limit);
+		Texts.add(info, 3f, "nexusIntel.drones", "amount", "" + (int) nexus.getStorage().getCommodityQuantity(id),
+				"limit", "" + limit, "drones", getCommodityName(id));
 	}
 
 	static String getCommodityName(String id) {

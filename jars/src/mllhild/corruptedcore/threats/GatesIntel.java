@@ -9,6 +9,7 @@ import com.fs.starfarer.api.ui.SectorMapAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 
 import mllhild.corruptedcore.nexus.NexusIntel;
+import mllhild.corruptedcore.voice.Texts;
 
 /** Tells the player that they can use gates now, and how. Goes away after a while. */
 public class GatesIntel extends BaseIntelPlugin {
@@ -24,7 +25,7 @@ public class GatesIntel extends BaseIntelPlugin {
 
 	@Override
 	protected String getName() {
-		return "The gates are open";
+		return Texts.get("gates.title");
 	}
 
 	/** Not grayed out while it is shown. */
@@ -35,16 +36,14 @@ public class GatesIntel extends BaseIntelPlugin {
 
 	@Override
 	protected void addBulletPoints(TooltipMakerAPI info, ListInfoMode mode, boolean isUpdate, Color tc, float initPad) {
-		info.addPara("Scan two gates to travel between them", tc, initPad);
+		info.addPara(Texts.get("gates.short"), tc, initPad);
 	}
 
 	@Override
 	public void createSmallDescription(TooltipMakerAPI info, float width, float height) {
 		float pad = 10f;
 		info.addImage(getFactionForUIColors().getLogo(), width, 128f, pad);
-		info.addPara("the broken Omega ship is still humming. i know this song. query: how do i know this song? the gates know it "
-				+ "too. they are all awake now. they were only [waiting].", pad);
-		info.addPara("Fly to a gate and scan it. Once you have scanned two, you can travel between them.", pad);
+		Texts.add(info, pad, "gates");
 	}
 
 	@Override

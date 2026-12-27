@@ -1,22 +1,21 @@
 package mllhild.corruptedcore.threats;
 
 import mllhild.corruptedcore.nexus.Nexuses;
+import mllhild.corruptedcore.voice.Texts;
 
 /** How seriously Omega takes the player. Depends on the number of their Nexuses, and can go down again. */
 enum HuntTier {
 
-	SHARD("a single shard", 1, 0, 0),
-	SHARDS("a pair of shards", 2, 0, 0),
-	FACET("a facet and a shard", 1, 1, 0),
-	TESSERACT("a tesseract and its shards", 2, 0, 1);
+	SHARD(1, 0, 0),
+	SHARDS(2, 0, 0),
+	FACET(1, 1, 0),
+	TESSERACT(2, 0, 1);
 
-	private final String leaders;
 	final int shards;
 	final int facets;
 	final int tesseracts;
 
-	HuntTier(String leaders, int shards, int facets, int tesseracts) {
-		this.leaders = leaders;
+	HuntTier(int shards, int facets, int tesseracts) {
 		this.shards = shards;
 		this.facets = facets;
 		this.tesseracts = tesseracts;
@@ -40,7 +39,7 @@ enum HuntTier {
 
 	/** The Omega ships in a hunting fleet, in words. */
 	String getLeaders() {
-		return leaders;
+		return Texts.get("omegaHunt.leaders_" + getLevel());
 	}
 
 	/** Size of the Remnant fleet, without the Omega ships. */

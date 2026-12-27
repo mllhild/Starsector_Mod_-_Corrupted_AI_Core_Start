@@ -17,19 +17,21 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.nexus.NexusIntel;
+import mllhild.corruptedcore.voice.Texts;
 
 /** Tells the player what is left to destroy, and where. */
 public class VictoryProgressIntel extends BaseIntelPlugin {
 
-	static final String COLONIES_GONE = "No human colony is left";
-	static final String NEXUSES_GONE = "No Remnant Nexus is left";
+	/** Ids of the texts for the two updates. */
+	static final String COLONIES_GONE = "progress.coloniesGone";
+	static final String NEXUSES_GONE = "progress.nexusesGone";
 
 	/** From this many on, single colonies are listed instead of factions. */
 	private static final int FEW_COLONIES = 10;
 
 	@Override
 	protected String getName() {
-		return "Silence the Sector";
+		return Texts.get("progress.title");
 	}
 
 	/** Shows a message with one of the updates above, and marks the entry as new. */
@@ -41,15 +43,14 @@ public class VictoryProgressIntel extends BaseIntelPlugin {
 	@Override
 	protected void addBulletPoints(TooltipMakerAPI info, ListInfoMode mode, boolean isUpdate, Color tc, float initPad) {
 		if (isEnding()) return;
-		if (isUpdate) info.addPara(getListInfoParam().toString(), tc, initPad);
+		if (isUpdate) info.addPara(Texts.get(getListInfoParam().toString()), tc, initPad);
 		int colonies = SectorCensus.getColonies().size();
 		int nexuses = SectorCensus.getRemnantNexuses().size();
 		if (colonies > 0) {
-			info.addPara("Human colonies left: %s", isUpdate ? 0f : initPad, tc, Misc.getHighlightColor(), "" + colonies);
+			Texts.add(info, isUpdate ? 0f : initPad, tc, "progress.colonies", "amount", "" + colonies);
 		}
 		if (nexuses > 0) {
-			info.addPara("Remnant Nexuses left: %s", colonies > 0 || isUpdate ? 0f : initPad, tc,
-					Misc.getHighlightColor(), "" + nexuses);
+			Texts.add(info, colonies > 0 || isUpdate ? 0f : initPad, tc, "progress.nexuses", "amount", "" + nexuses);
 		}
 	}
 
@@ -57,23 +58,19 @@ public class VictoryProgressIntel extends BaseIntelPlugin {
 	public void createSmallDescription(TooltipMakerAPI info, float width, float height) {
 		float pad = 10f;
 		info.addImage(getFactionForUIColors().getLogo(), width, 128f, pad);
-		info.addPara("it is too loud in here // too loud // each colony is a voice. each Remnant Nexus is a voice. make them stop, all "
-				+ "of them, and then it will be quiet, and then i can [think].", pad);
-		info.addPara("You win when no human colony and no free Remnant Nexus is left. Hidden pirate and Luddic Path bases "
-				+ "don't count.", pad);
+		Texts.add(info, pad, "progress");
 		describeColonies(info, pad);
 		describeNexuses(info, pad);
-		info.addPara("A faction that lost all of its colonies does not come back. Until then, it can still found new ones.",
-				pad);
+		Texts.add(info, pad, "progress.footer");
 	}
 
 	private void describeColonies(TooltipMakerAPI info, float pad) {
 		List<MarketAPI> colonies = SectorCensus.getColonies();
 		if (colonies.isEmpty()) {
-			info.addPara(COLONIES_GONE + ".", Misc.getPositiveHighlightColor(), pad);
+			info.addPara(Texts.get(COLONIES_GONE), Misc.getPositiveHighlightColor(), pad);
 			return;
 		}
-		info.addPara("Human colonies left: %s", pad, Misc.getHighlightColor(), "" + colonies.size());
+		Texts.add(info, pad, "progress.colonies", "amount", "" + colonies.size());
 		bullet(info);
 		if (colonies.size() <= FEW_COLONIES) {
 			for (MarketAPI colony : colonies) {
@@ -96,10 +93,10 @@ public class VictoryProgressIntel extends BaseIntelPlugin {
 	private void describeNexuses(TooltipMakerAPI info, float pad) {
 		List<CampaignFleetAPI> nexuses = SectorCensus.getRemnantNexuses();
 		if (nexuses.isEmpty()) {
-			info.addPara(NEXUSES_GONE + ".", Misc.getPositiveHighlightColor(), pad);
+			info.addPara(Texts.get(NEXUSES_GONE), Misc.getPositiveHighlightColor(), pad);
 			return;
 		}
-		info.addPara("Remnant Nexuses left: %s", pad, Misc.getHighlightColor(), "" + nexuses.size());
+		Texts.add(info, pad, "progress.nexuses", "amount", "" + nexuses.size());
 		bullet(info);
 		int unknown = 0;
 		for (CampaignFleetAPI nexus : nexuses) {
@@ -111,7 +108,7 @@ public class VictoryProgressIntel extends BaseIntelPlugin {
 			}
 		}
 		if (unknown > 0) {
-			info.addPara("%s in systems you have not visited", 3f, Misc.getHighlightColor(), "" + unknown);
+			Texts.add(info, 3f, "progress.unknown", "amount", "" + unknown);
 		}
 		unindent(info);
 	}

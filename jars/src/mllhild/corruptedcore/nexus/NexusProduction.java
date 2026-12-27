@@ -20,6 +20,7 @@ import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.CorruptedHulls;
 import mllhild.corruptedcore.skills.NexusSkills;
+import mllhild.corruptedcore.voice.Texts;
 
 /**
  * Orders on the game's own production screen: the corrupted ship line, Remnant weapons and fighters, and every
@@ -87,8 +88,7 @@ class NexusProduction extends BaseCustomProductionPickerDelegateImpl {
 		Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(cost);
 		Nexuses.addCapacity(-cost);
 		deliver(production);
-		dialog.getTextPanel().addPara("order accepted // cost: %s // it was finished before you asked. it waits in storage.",
-				Misc.getHighlightColor(), Misc.getDGSCredits(cost));
+		Texts.add(dialog.getTextPanel(), "nexusMenu.ordered", "credits", Misc.getDGSCredits(cost));
 		onOrdered.run();
 	}
 

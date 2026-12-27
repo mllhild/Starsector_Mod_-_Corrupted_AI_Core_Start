@@ -15,6 +15,7 @@ import com.fs.starfarer.api.util.Misc;
 import mllhild.corruptedcore.nexus.CorruptedNexus;
 import mllhild.corruptedcore.nexus.NexusIntel;
 import mllhild.corruptedcore.nexus.Nexuses;
+import mllhild.corruptedcore.voice.Texts;
 
 /** One attack by a human faction on a Nexus, from its preparation until the fleets are home again. */
 public class NexusAttackIntel extends GenericRaidFGI {
@@ -60,24 +61,25 @@ public class NexusAttackIntel extends GenericRaidFGI {
 
 	@Override
 	public String getBaseName() {
-		return Misc.ucFirst(getFaction().getPersonNamePrefix()) + " Attack on a Nexus";
+		return Texts.get("attack.title", "faction", Misc.ucFirst(getFaction().getPersonNamePrefix()));
 	}
 
 	@Override
 	protected void addBasicDescription(TooltipMakerAPI info, float width, float height, float opad) {
 		info.addImage(getFaction().getLogo(), width, 128f, opad);
-		LabelAPI label = info.addPara(Misc.ucFirst(getFaction().getPersonNamePrefixAOrAn()) + " "
-				+ getFaction().getPersonNamePrefix() + " attack on your Corrupted Nexus in the "
-				+ getTargetSystem().getNameWithLowercaseTypeShort() + ".", opad);
-		label.setHighlight(getFaction().getPersonNamePrefix(), "Corrupted Nexus");
-		label.setHighlightColors(getFaction().getBaseUIColor(), raidAction.getSystemNameHighlightColor());
-		info.addPara("they are bringing fire to the Nexus // it asks: will it hurt? // reply: [calculating]", opad);
+		String faction = getFaction().getPersonNamePrefix();
+		for (String paragraph : Texts.get("attack", "a", Misc.ucFirst(getFaction().getPersonNamePrefixAOrAn()),
+				"faction", faction, "name", getTargetSystem().getNameWithLowercaseTypeShort()).split("\n\n+")) {
+			LabelAPI label = info.addPara(paragraph, opad);
+			label.setHighlight(faction, "Corrupted Nexus");
+			label.setHighlightColors(getFaction().getBaseUIColor(), raidAction.getSystemNameHighlightColor());
+		}
 	}
 
 	@Override
 	protected void addAssessmentSection(TooltipMakerAPI info, float width, float height, float opad) {
 		if (isEnding() || isSucceeded() || isFailed() || !Nexuses.exists(getNexus())) return;
-		info.addSectionHeading("Assessment", getFaction().getBaseUIColor(), getFaction().getDarkUIColor(),
+		info.addSectionHeading(Texts.get("attack.heading"), getFaction().getBaseUIColor(), getFaction().getDarkUIColor(),
 				Alignment.MID, opad);
 
 		float strength = getStrength();
@@ -85,19 +87,19 @@ public class NexusAttackIntel extends GenericRaidFGI {
 		String outcome;
 		Color color;
 		if (strength < defense * CLEARLY_WEAKER) {
-			outcome = "should hold without your help";
+			outcome = Texts.get("attack.safe");
 			color = Misc.getPositiveHighlightColor();
 		} else if (strength < defense * CLEARLY_STRONGER) {
-			outcome = "may fall without your help";
+			outcome = Texts.get("attack.risky");
 			color = Misc.getHighlightColor();
 		} else {
-			outcome = "will fall without your help";
+			outcome = Texts.get("attack.lost");
 			color = Misc.getNegativeHighlightColor();
 		}
-		int fleets = getApproximateNumberOfFleets();
-		LabelAPI label = info.addPara("The attacking forces are %s, probably " + fleets
-				+ (fleets == 1 ? " fleet" : " fleets") + ". The Nexus and its guards %s.", opad, Misc.getHighlightColor(),
-				Misc.getStrengthDesc(strength), outcome);
+		String attackers = Misc.getStrengthDesc(strength);
+		LabelAPI label = info.addPara(Texts.get("attack.assessment", "strength", attackers,
+				"fleets", "" + getApproximateNumberOfFleets(), "outcome", outcome), opad);
+		label.setHighlight(attackers, outcome);
 		label.setHighlightColors(Misc.getHighlightColor(), color);
 	}
 

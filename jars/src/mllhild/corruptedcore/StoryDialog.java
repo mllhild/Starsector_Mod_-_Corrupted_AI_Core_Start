@@ -4,12 +4,15 @@ import java.util.Map;
 
 import org.lwjgl.input.Keyboard;
 
+import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogPlugin;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.combat.EngagementResultAPI;
 import com.fs.starfarer.api.util.Misc;
+
+import mllhild.corruptedcore.voice.Texts;
 
 /**
  * A dialog that only tells the player something and has no combat or rules behind it. The core speaks in lower case, like
@@ -34,15 +37,20 @@ public abstract class StoryDialog implements InteractionDialogPlugin {
 
 	protected abstract void showFirstPage();
 
+	/** Opens this dialog as soon as no other screen is open. Several of them follow each other. */
+	public final void showWhenFree() {
+		Global.getSector().addTransientScript(new Opener(this));
+	}
+
 	/** Shows one of the pictures from data/config/settings.json. They have to be 480 by 300 pixels. */
 	public final void showPicture(String id) {
 		dialog.getVisualPanel().showImagePortion("illustrations", id, PICTURE_WIDTH, PICTURE_HEIGHT, 0f, 0f,
 				PICTURE_WIDTH, PICTURE_HEIGHT);
 	}
 
-	/** Adds a paragraph that the core says or thinks. */
-	public final void say(String text) {
-		dialog.getTextPanel().addPara(text);
+	/** Adds a text from data/strings/cacs_events.md. See Texts for the values. */
+	public final void say(String id, String... values) {
+		Texts.add(dialog.getTextPanel(), id, values);
 	}
 
 	/** Adds a small line about what has changed for the player. */
@@ -83,5 +91,33 @@ public abstract class StoryDialog implements InteractionDialogPlugin {
 	@Override
 	public Map<String, MemoryAPI> getMemoryMap() {
 		return null;
+	}
+
+	private static class Opener implements EveryFrameScript {
+
+		private final StoryDialog dialog;
+		private boolean done;
+
+		Opener(StoryDialog dialog) {
+			this.dialog = dialog;
+		}
+
+		@Override
+		public void advance(float amount) {
+			if (done || Global.getSector().getCampaignUI().isShowingDialog()
+					|| Global.getSector().getCampaignUI().isShowingMenu()) return;
+			done = Global.getSector().getCampaignUI().showInteractionDialog(dialog,
+					Global.getSector().getPlayerFleet());
+		}
+
+		@Override
+		public boolean isDone() {
+			return done;
+		}
+
+		@Override
+		public boolean runWhilePaused() {
+			return true;
+		}
 	}
 }

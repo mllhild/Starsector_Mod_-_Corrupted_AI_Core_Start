@@ -5,7 +5,7 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 
 /**
  * What the core has something to say about. Every deed is counted, and the more often the core does it, the less sane
- * its monologue is. The monologues are in data/strings/strings.json, and the pictures in data/config/settings.json.
+ * its monologue is. The monologues are in data/strings/cacs_events.md, and the pictures in data/config/settings.json.
  */
 public enum Deed {
 
@@ -17,8 +17,6 @@ public enum Deed {
 	DAMAGED_NEXUS("damagedNexus", 3, 1),
 	/** The player put an alpha core into a Nexus. */
 	INTACT_NEXUS("intactNexus", 3, 1);
-
-	private static final String CATEGORY = "cacs_monologues";
 
 	private final String id;
 	private final int monologues;
@@ -52,8 +50,7 @@ public enum Deed {
 
 	/** The first monologue has number 1. This does not count as a deed. */
 	public Monologue getMonologue(int number, String place) {
-		String text = Global.getSettings().getString(CATEGORY, id + "_" + number);
-		return new Monologue("cacs_" + id + "_" + number, text.replace("$name", place));
+		return new Monologue(id + "_" + number, place);
 	}
 
 	private int pickMonologue(int count) {

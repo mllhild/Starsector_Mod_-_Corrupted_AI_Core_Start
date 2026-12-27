@@ -20,6 +20,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import mllhild.corruptedcore.voice.Deed;
 import mllhild.corruptedcore.voice.MonologueDialog;
 import mllhild.corruptedcore.voice.Notice;
+import mllhild.corruptedcore.voice.Texts;
 
 /** Turns every Remnant Nexus the player destroys into a corrupted one, and notices when the player loses one. */
 class NexusBattleListener extends BaseCampaignEventListener {
@@ -67,16 +68,14 @@ class NexusBattleListener extends BaseCampaignEventListener {
 			String system = location.getNameWithNoType();
 			String outcome;
 			if (Nexuses.isOrbited(planet)) {
-				outcome = "The broken Nexus is lost. " + planet.getName()
-						+ " already has a Corrupted Nexus, and one is all it can hold.";
+				outcome = Texts.get("remnantNexus.lost", "planet", planet.getName());
 			} else {
 				Nexuses.found(location, position, orbit);
-				outcome = "The broken Nexus in " + system + " is yours now. It is damaged until you give it a corrupted "
-						+ "alpha core.";
+				outcome = Texts.get("remnantNexus.taken", "name", system);
 			}
-			Notice.send("Remnant Nexus in " + system + " // arm offline // voice [replaced]", outcome);
+			Notice.send(Texts.get("remnantNexus.notice", "name", system), outcome);
 			MonologueDialog.showWhenFree(Deed.REMNANT_NEXUS.commit(system), Collections.singletonList(outcome),
-					"Listen to what is left of it");
+					Texts.get("remnantNexus.leave"));
 		}
 
 		@Override

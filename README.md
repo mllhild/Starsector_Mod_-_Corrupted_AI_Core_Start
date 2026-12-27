@@ -2,7 +2,7 @@
 
 A [Starsector](https://fractalsoftworks.com/) mod that adds a custom start to Nexerelin. You are not a captain. You are an AI core that a dying Remnant Nexus built wrong, and everyone wants you gone.
 
-Version 0.10.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
+Version 0.12.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
 
 ## Installing
 
@@ -29,6 +29,8 @@ Other starts and saves are not affected by the mod. Don't remove it from a save 
 
 **Corrupt ships and cores.** Remnant ships and old derelict drones that you recover become corrupted by themselves. Crewed ships need the Corrupted Conversion hullmod, which costs 10, 20, 40 or 80 ordnance points by hull size. Only you and cores you corrupted in the Core Interface can command them.
 
+You start without blueprints for human ships. Your Nexuses can build the corrupted Remnant ships, and any other ship once you have learned its blueprint.
+
 **Take Nexuses.** A Corrupted Nexus gives you storage, a hangar, ship production, credits, drones, goods and guard fleets. You get one by:
 
 - destroying a Remnant Nexus, which costs nothing
@@ -40,6 +42,8 @@ The last two need a corrupted beta or alpha core. The planet's deposits decide w
 **Conquer colonies.** Marine drones fight Nexerelin's ground battles. A colony you win is destroyed, and its station is left for you to convert. The core has something to say about every colony and every Nexus, and it gets worse each time.
 
 **Expect visitors.** Omega starts to hunt you when you destroy a Remnant Nexus or capital ship, meet Omega or stranger things, or reach level 10. The Hegemony, Tri-Tachyon and the Knights of Ludd attack your Nexuses near the core worlds. Destroying an Omega ship opens the gates for you.
+
+**Visit the Aurorans.** With the United Aurora Federation mod, you can also consume and corrupt its Neuko cores. They keep their Neuko skills, which you choose in the Core Interface. They command ships, but they can't run a Nexus. Conquer Lunamun, and somebody there will want to talk to you. The mod is optional.
 
 **Win** by leaving no human colony and no free Remnant Nexus in the Sector. The intel tab "Corrupted" shows your Nexuses, your enemies and what is left to destroy.
 
@@ -55,13 +59,13 @@ All numbers are in `data/config/settings.json`, with a comment for each group. C
 
 ## Changing texts and pictures
 
-The core's monologues are in `data/strings/strings.json`. Each has its own picture in `graphics/cacs/illustrations/` with the same name, for example `colony_3.png`. To use another picture, replace the file with one of 480 by 300 pixels.
+[cacs_events.md](data/strings/cacs_events.md) shows every event of the mod with its text and picture. The mod reads the texts straight from that file, so you change an event by editing it there. It also explains how to replace the pictures, which are in `graphics/cacs/illustrations/`.
 
 ## For testers
 
 With Console Commands installed, `corrupted <command>` jumps to the situation you want to test. `help corrupted` lists the commands.
 
-The play tests of each build step are in `Planning/`. The newest are [Voice-tests.md](Planning/Voice-tests.md) and [Release-tests.md](Planning/Release-tests.md).
+The play tests of each build step are in `Planning/`. The newest are [UAF-tests.md](Planning/UAF-tests.md) and [Release-tests.md](Planning/Release-tests.md).
 
 ## Building
 

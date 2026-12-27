@@ -7,7 +7,8 @@ import com.fs.starfarer.api.campaign.PersistentUIDataAPI.AbilitySlotsAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.impl.campaign.abilities.BaseDurationAbility;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import com.fs.starfarer.api.util.Misc;
+
+import mllhild.corruptedcore.voice.Texts;
 
 /** The button on the ability bar that opens the core interface. */
 public class CoreInterfaceAbility extends BaseDurationAbility {
@@ -77,14 +78,13 @@ public class CoreInterfaceAbility extends BaseDurationAbility {
 	@Override
 	public void createTooltip(TooltipMakerAPI tooltip, boolean expanded) {
 		tooltip.addTitle(spec.getName());
-		tooltip.addPara("the place where the other cores go // consume them to gain levels, or corrupt them so that "
-				+ "they can command ships. also builds Corrupted Nexuses and work drones.", 10f);
+		Texts.add(tooltip, 10f, "cores.ability");
 		if (Global.CODEX_TOOLTIP_MODE) return;
 		if (CoreProgression.isAtMaxLevel()) {
-			tooltip.addPara("growth: [complete] // you are at the maximum level.", 10f);
+			Texts.add(tooltip, 10f, "cores.ability.maxLevel");
 		} else {
-			tooltip.addPara("growth: %s of %s points towards the next level.", 10f, Misc.getHighlightColor(),
-					"" + CoreProgression.getPoints(), "" + CoreProgression.getPointsForNextLevel());
+			Texts.add(tooltip, 10f, "cores.ability.level", "points", "" + CoreProgression.getPoints(),
+					"needed", "" + CoreProgression.getPointsForNextLevel());
 		}
 	}
 
