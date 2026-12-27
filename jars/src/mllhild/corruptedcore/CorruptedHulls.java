@@ -7,6 +7,7 @@ import java.util.Set;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.loading.VariantSource;
 import com.fs.starfarer.api.util.Misc;
 
@@ -14,6 +15,9 @@ import com.fs.starfarer.api.util.Misc;
 public final class CorruptedHulls {
 
 	public static final String TRAIT = "cacs_corrupted";
+	/** The hullmod that gives a crewed ship the same trait. */
+	public static final String CONVERSION = "cacs_conversion";
+	private static final String UNCONVERTED = "cacs_unconverted";
 	private static final String PREFIX = "cacs_";
 
 	private static final Set<String> REMNANT_HULLS = new HashSet<String>(Arrays.asList(
@@ -23,7 +27,7 @@ public final class CorruptedHulls {
 	}
 
 	public static boolean isCorrupted(FleetMemberAPI member) {
-		return member.getVariant().hasHullMod(TRAIT);
+		return member.getVariant().hasHullMod(TRAIT) || member.getVariant().hasHullMod(CONVERSION);
 	}
 
 	/** Returns the id of the corrupted version, or null if this hull has none. Damaged (D) hulls stay damaged. */
@@ -37,12 +41,31 @@ public final class CorruptedHulls {
 	/** Returns true if the ship was changed. */
 	public static boolean corrupt(FleetMemberAPI member) {
 		String id = getCorruptedHullId(member.getHullId());
-		if (id == null) return false;
+		boolean leftover = isCorrupted(member) && member.getVariant().hasHullMod(HullMods.AUTOMATED);
+		if (id == null && !leftover) return false;
 
 		ShipVariantAPI variant = member.getVariant().clone();
 		variant.setSource(VariantSource.REFIT);
-		variant.setHullSpecAPI(Global.getSettings().getHullSpec(id));
+		if (id != null) variant.setHullSpecAPI(Global.getSettings().getHullSpec(id));
+		// Changing the hull adds the new hull's built-in mods but keeps the old ones as ordinary mods.
+		variant.removePermaMod(HullMods.AUTOMATED);
 		member.setVariant(variant, false, true);
 		return true;
+	}
+
+	/** Marks crewed ships so that they can't be deployed, and unmarks them once they are converted. */
+	static void markUnconverted(FleetMemberAPI member) {
+		// Automated ships of other kinds already have the base game's own penalty.
+		boolean unconverted = !isCorrupted(member) && !Misc.isAutomated(member);
+		if (unconverted == member.getVariant().hasHullMod(UNCONVERTED)) return;
+
+		ShipVariantAPI variant = member.getVariant().clone();
+		variant.setSource(VariantSource.REFIT);
+		if (unconverted) {
+			variant.addPermaMod(UNCONVERTED);
+		} else {
+			variant.removePermaMod(UNCONVERTED);
+		}
+		member.setVariant(variant, false, true);
 	}
 }

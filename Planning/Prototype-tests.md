@@ -1,5 +1,7 @@
 # Prototype tests (version 0.1.1)
 
+Done on 2026-12-27: tests 2 to 5 passed. In test 1 the ship kept the old automated hullmod and refused a captain. Version 0.2.0 fixes that. For the current tests see [Start-tests.md](Start-tests.md).
+
 Use a throwaway save. Once the mod is in a save, that save needs it to load.
 
 ## Install

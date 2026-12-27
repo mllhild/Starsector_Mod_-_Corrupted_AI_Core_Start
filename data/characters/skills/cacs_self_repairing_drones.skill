@@ -1,0 +1,22 @@
+{
+	"id": "cacs_self_repairing_drones",
+	"governingAptitude": "cacs_scavenger",
+	"compressHullmods": false,
+	"scope": "FLEET",
+	"effectGroups": [
+		{
+			"requiredSkillLevel": 1,
+			"effectBasedOnLevel": false,
+			"effects": [
+				{
+					"type": "FLEET",
+					"script": "mllhild.corruptedcore.skills.ScavengerSkills$FewerSalvageLosses"
+				},
+				{
+					"type": "FLEET",
+					"script": "mllhild.corruptedcore.skills.ScavengerSkills$FewerRaidLosses"
+				}
+			]
+		}
+	]
+}

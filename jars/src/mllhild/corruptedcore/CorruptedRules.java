@@ -1,6 +1,7 @@
 package mllhild.corruptedcore;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -11,17 +12,20 @@ import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.characters.SkillSpecAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Skills;
 
+import mllhild.corruptedcore.progression.CoreInterfaceAbility;
+
 /**
  * Turns the corrupted core rules on and off. Whether they are on is stored in the save, but the settings
  * and skill tags they change are global, so they are undone before another save is used.
  */
 public final class CorruptedRules {
 
-	public static final String CORRUPTION_APTITUDE = "cacs_aptitude_corruption";
-
 	private static final String ACTIVE_KEY = "$cacs_active";
 	private static final String OFFICER_LIMIT_ID = "cacs_core_officers";
 	private static final float EXTRA_OFFICERS = 20f;
+
+	private static final List<String> CORRUPTED_APTITUDES = Arrays.asList(
+			"cacs_aptitude_direct_control", "cacs_aptitude_swarm_protocols", "cacs_aptitude_scavenger");
 
 	private static final Map<String, Float> originalSettings = new HashMap<String, Float>();
 	private static final List<SkillSpecAPI> hiddenAptitudes = new ArrayList<SkillSpecAPI>();
@@ -30,7 +34,7 @@ public final class CorruptedRules {
 	}
 
 	public static boolean isActive() {
-		return Global.getSector().getMemoryWithoutUpdate().getBoolean(ACTIVE_KEY);
+		return Global.getSector() != null && Global.getSector().getMemoryWithoutUpdate().getBoolean(ACTIVE_KEY);
 	}
 
 	public static void activate() {
@@ -38,23 +42,23 @@ public final class CorruptedRules {
 		apply();
 	}
 
-	public static void deactivate() {
-		Global.getSector().getMemoryWithoutUpdate().unset(ACTIVE_KEY);
-		Global.getSector().getPlayerStats().getOfficerNumber().unmodify(OFFICER_LIMIT_ID);
-		restoreGlobals();
-	}
-
 	static void apply() {
 		MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
 		stats.getOfficerNumber().modifyFlat(OFFICER_LIMIT_ID, EXTRA_OFFICERS, "Corrupted cores");
 
 		override("xpGainMult", 0f);
-		// XP from other sources is taken back by CorruptedFleetScript, but must not cause a level-up first.
-		override("playerMaxLevel", (float) stats.getLevel());
+		lockLevel(stats.getLevel());
 		override("officerSalaryBase", 0f);
 		override("officerSalaryPerLevel", 0f);
 
+		Global.getSector().getCharacterData().addHullMod(CorruptedHulls.CONVERSION);
+		CoreInterfaceAbility.grant(Global.getSector().getPlayerFleet());
 		hideOtherAptitudes();
+	}
+
+	/** XP is taken back by CorruptedFleetScript, but must not cause a level-up before that. */
+	public static void lockLevel(int level) {
+		override("playerMaxLevel", (float) level);
 	}
 
 	static void restoreGlobals() {
@@ -67,7 +71,9 @@ public final class CorruptedRules {
 			aptitude.getTags().remove(Skills.TAG_NPC_ONLY);
 		}
 		hiddenAptitudes.clear();
-		Global.getSettings().getSkillSpec(CORRUPTION_APTITUDE).addTag(Skills.TAG_NPC_ONLY);
+		for (String id : CORRUPTED_APTITUDES) {
+			Global.getSettings().getSkillSpec(id).addTag(Skills.TAG_NPC_ONLY);
+		}
 	}
 
 	private static void override(String key, float value) {
@@ -83,7 +89,7 @@ public final class CorruptedRules {
 		for (String id : Global.getSettings().getSkillIds()) {
 			SkillSpecAPI spec = Global.getSettings().getSkillSpec(id);
 			if (!spec.isAptitudeEffect()) continue;
-			if (CORRUPTION_APTITUDE.equals(id)) {
+			if (CORRUPTED_APTITUDES.contains(id)) {
 				spec.getTags().remove(Skills.TAG_NPC_ONLY);
 			} else if (!spec.hasTag(Skills.TAG_NPC_ONLY)) {
 				spec.addTag(Skills.TAG_NPC_ONLY);

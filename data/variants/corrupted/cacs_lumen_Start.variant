@@ -1,0 +1,26 @@
+{
+	"displayName":"Damaged",
+	"fluxCapacitors":0,
+	"fluxVents":5,
+	"goalVariant":false,
+	"hullId":"cacs_lumen",
+	"hullMods":[],
+	"permaMods":[],
+	"sMods":[],
+	"variantId":"cacs_lumen_Start",
+	"weaponGroups":[
+		{
+			"autofire":false,
+			"mode":"LINKED",
+			"weapons":{"WS 009":"swarmer"}
+		},
+		{
+			"autofire":true,
+			"mode":"LINKED",
+			"weapons":{
+				"WS 006":"irpulse",
+				"WS 007":"ioncannon"
+			}
+		}
+	]
+}
