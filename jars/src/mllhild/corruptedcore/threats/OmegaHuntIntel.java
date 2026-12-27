@@ -1,5 +1,6 @@
 package mllhild.corruptedcore.threats;
 
+import java.awt.Color;
 import java.util.Set;
 
 import com.fs.starfarer.api.Global;
@@ -16,9 +17,37 @@ import mllhild.corruptedcore.nexus.NexusIntel;
 /** Tells the player that Omega hunts them, why, and what to expect. */
 public class OmegaHuntIntel extends BaseIntelPlugin {
 
+	private static final Object HUNTERS_SENT = new Object();
+
 	@Override
 	protected String getName() {
-		return "Omega hunts you";
+		return isSendingUpdate() ? "Omega sends a fleet after you" : "Omega hunts you";
+	}
+
+	/** Shows a message about the new fleet, and marks the entry as new. */
+	void announceHunters() {
+		setNew(true);
+		sendUpdateIfPlayerHasIntel(HUNTERS_SENT, false);
+	}
+
+	@Override
+	protected void addBulletPoints(TooltipMakerAPI info, ListInfoMode mode, boolean isUpdate, Color tc, float initPad) {
+		if (!isUpdate && !OmegaHunt.get().isFleetHunting()) {
+			info.addPara(OmegaHunt.get().getReason(), tc, initPad);
+			return;
+		}
+		if (!isUpdate) {
+			info.addPara("A fleet is hunting you now", Misc.getNegativeHighlightColor(), initPad);
+			return;
+		}
+		info.addPara("A Remnant fleet led by %s is closing in", initPad, tc, Misc.getNegativeHighlightColor(),
+				HuntTier.getCurrent().getLeaders());
+	}
+
+	/** The loud one, because the player has to react. */
+	@Override
+	public String getCommMessageSound() {
+		return getSoundMajorPosting();
 	}
 
 	@Override

@@ -119,7 +119,18 @@ public enum NexusConstruction {
 		if (!entity.isAlive() || entity.hasTag(Tags.NON_CLICKABLE)) return false;
 		if (entity.getMemoryWithoutUpdate().getBoolean("$abandonedStation")) return true;
 		// Pirate bases use the same entity types, but they have a market.
-		return entity.getMarket() == null && DERELICT_STATIONS.contains(entity.getCustomEntityType());
+		return entity.getMarket() == null
+				&& (isStoryWreck(entity) || DERELICT_STATIONS.contains(entity.getCustomEntityType()));
+	}
+
+	/**
+	 * A few stations in the core worlds, such as Telepylus Station at Penelope's Star, are only scenery to the game: they
+	 * have the look of a colony's station, but nothing marks them as abandoned.
+	 */
+	public static boolean isStoryWreck(SectorEntityToken entity) {
+		return entity.isAlive() && !entity.hasTag(Tags.NON_CLICKABLE) && entity.getMarket() == null
+				&& entity.hasTag(Tags.STATION) && !entity.hasTag(Tags.SALVAGEABLE)
+				&& entity.getFaction().isNeutralFaction();
 	}
 
 	/** Commodity ids and amounts. The corrupted core comes on top. */

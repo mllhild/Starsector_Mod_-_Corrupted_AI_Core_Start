@@ -45,6 +45,7 @@ import mllhild.corruptedcore.threats.Gates;
 import mllhild.corruptedcore.threats.NexusAttacks;
 import mllhild.corruptedcore.threats.OmegaHunt;
 import mllhild.corruptedcore.threats.OmegaHunters;
+import mllhild.corruptedcore.victory.Victory;
 
 /** Test tools. See data/console/commands.csv for the help text. */
 public class CorruptedCommand implements BaseCommand {
@@ -71,6 +72,7 @@ public class CorruptedCommand implements BaseCommand {
 		if ("shard".equals(parts[0])) return shard();
 		if ("hunt".equals(parts[0])) return hunt();
 		if ("attack".equals(parts[0])) return attack();
+		if ("endgame".equals(parts[0])) return endgame();
 		if ("status".equals(parts[0])) return status();
 		return CommandResult.BAD_SYNTAX;
 	}
@@ -229,6 +231,14 @@ public class CorruptedCommand implements BaseCommand {
 		return CommandResult.SUCCESS;
 	}
 
+	private CommandResult endgame() {
+		if (!CorruptedRules.isActive()) return rulesAreOff();
+		Victory.skipToEnd();
+		Console.showMessage("Destroyed everything except the colony and the Remnant Nexus closest to you. The intel entry "
+				+ "\"Silence the Sector\" shows where the colony is.");
+		return CommandResult.SUCCESS;
+	}
+
 	private CommandResult status() {
 		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
 		MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
@@ -275,6 +285,7 @@ public class CorruptedCommand implements BaseCommand {
 
 		out.append("\n\nOmega hunt: ").append(OmegaHunt.describe());
 		out.append("\nAttacks on Nexuses: ").append(NexusAttacks.describe());
+		out.append("\nVictory: ").append(Victory.describe());
 		out.append("\nGates open: ").append(Gates.areOpen());
 
 		out.append("\n\nOfficers (limit ").append(stats.getOfficerNumber().getModifiedInt()).append("):");

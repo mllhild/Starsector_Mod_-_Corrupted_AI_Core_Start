@@ -58,7 +58,7 @@ public class CorruptedCustomStart extends CustomStart {
 		StartingFleet.restoreReadiness(preview);
 		preview.forceSync();
 
-		for (Map.Entry<String, Integer> entry : StartingFleet.CARGO.entrySet()) {
+		for (Map.Entry<String, Integer> entry : StartingFleet.getCargo().entrySet()) {
 			data.getStartingCargo().addItems(CargoItemType.RESOURCES, entry.getKey(), entry.getValue());
 			AddRemoveCommodity.addCommodityGainText(entry.getKey(), entry.getValue(), dialog.getTextPanel());
 		}

@@ -131,8 +131,8 @@ public final class NexusAttacks {
 		params.forcesNoun = "attacking forces";
 		params.memoryKey = ATTACK_KEY;
 
-		int size = Threats.getSetting("cacs_attackBaseSize")
-				+ Nexuses.getCount() * Threats.getSetting("cacs_attackSizePerNexus");
+		int size = Math.min(Threats.getSetting("cacs_attackMaxSize"), Threats.getSetting("cacs_attackBaseSize")
+				+ Nexuses.getCount() * Threats.getSetting("cacs_attackSizePerNexus"));
 		int fleets = (size + LARGEST_FLEET - 1) / LARGEST_FLEET;
 		for (int i = 0; i < fleets; i++) {
 			// Spreads the size evenly.

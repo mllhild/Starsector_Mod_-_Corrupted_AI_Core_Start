@@ -25,4 +25,9 @@ SetShortcut defaultLeave ""ESCAPE""","Your $shipOrFleet approaches the abandoned
 
 Anything stored here would be picked clean by scavengers. The structure itself is still of use to you.","cacs_convertStation:Convert the station into a Corrupted Nexus
 defaultLeave:Leave",
+cacs_convertOptionStoryWreck,OpenInteractionDialog,"$global.cacs_active
+CacsStation isStoryWreck","ShowDefaultVisual
+PrintDescription 3
+SetShortcut defaultLeave ""ESCAPE""",,"cacs_convertStation:Convert the station into a Corrupted Nexus
+defaultLeave:Leave",
 cacs_convertSelected,DialogOptionSelected,$option == cacs_convertStation,CacsStation convert,,,

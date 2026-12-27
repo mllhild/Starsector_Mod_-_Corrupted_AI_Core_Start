@@ -1,4 +1,9 @@
 {
+	# What the fleet carries at the start, and again after a total loss
+	"cacs_startingWorkDrones":40,
+	"cacs_startingSupplies":60,
+	"cacs_startingFuel":120,
+
 	# Levels. A core gives its value in points, and going from level N to N+1 costs N points.
 	"cacs_maxLevel":20,
 	"cacs_storyPointsPerLevel":2,
@@ -97,9 +102,11 @@
 	"cacs_attackDaysMax":90,
 	# Days the fleets prepare before they leave. The player knows about the attack during that time.
 	"cacs_attackWarningDays":15,
-	# Total size of the attacking fleets. 1 is a small patrol, and 10 is the largest fleet of a faction.
-	"cacs_attackBaseSize":6,
-	"cacs_attackSizePerNexus":2,
+	# Total size of the attacking fleets. 1 is a small patrol, and 10 is the largest fleet of a faction. While the player
+	# is away, a Nexus with a beta core holds against a size of about 6, and one with an alpha core against about 8.
+	"cacs_attackBaseSize":5,
+	"cacs_attackSizePerNexus":1,
+	"cacs_attackMaxSize":14,
 
 	# Nexus Dominion skills
 	"cacs_rapidAssemblyPercent":25,

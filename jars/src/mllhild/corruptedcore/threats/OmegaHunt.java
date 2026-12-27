@@ -60,8 +60,8 @@ public final class OmegaHunt {
 			daysUntilNext = RETRY_DAYS;
 			return false;
 		}
-		Global.getSector().getCampaignUI().addMessage("Something vast has noticed you. A Remnant fleet led by Omega is "
-				+ "closing in.");
+		OmegaHuntIntel intel = (OmegaHuntIntel) Global.getSector().getIntelManager().getFirstIntel(OmegaHuntIntel.class);
+		if (intel != null) intel.announceHunters();
 		return true;
 	}
 
