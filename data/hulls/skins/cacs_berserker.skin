@@ -1,0 +1,10 @@
+{
+	"baseHullId":"berserker",
+	"skinHullId":"cacs_berserker",
+	"hullName":"Corrupted Berserker",
+	"descriptionId":"berserker",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cacs_corrupted"]
+}

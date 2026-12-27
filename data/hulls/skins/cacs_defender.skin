@@ -1,0 +1,10 @@
+{
+	"baseHullId":"defender",
+	"skinHullId":"cacs_defender",
+	"hullName":"Corrupted Defender",
+	"descriptionId":"defender",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cacs_corrupted"]
+}

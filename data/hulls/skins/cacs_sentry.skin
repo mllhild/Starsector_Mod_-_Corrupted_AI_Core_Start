@@ -1,0 +1,10 @@
+{
+	"baseHullId":"sentry",
+	"skinHullId":"cacs_sentry",
+	"hullName":"Corrupted Sentry",
+	"descriptionId":"sentry",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cacs_corrupted"]
+}

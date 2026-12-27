@@ -50,7 +50,7 @@ import mllhild.corruptedcore.victory.Victory;
 /** Test tools. See data/console/commands.csv for the help text. */
 public class CorruptedCommand implements BaseCommand {
 
-	private static final String[] TEST_SHIPS = {"radiant_Standard", "hammerhead_Balanced"};
+	private static final String[] TEST_SHIPS = {"radiant_Standard", "rampart_Standard", "hammerhead_Balanced"};
 
 	@Override
 	public CommandResult runCommand(String args, CommandContext context) {
@@ -95,7 +95,8 @@ public class CorruptedCommand implements BaseCommand {
 			member.getRepairTracker().setCR(0.7f);
 		}
 		fleet.getCargo().addCommodity(Commodities.SUPPLIES, 100);
-		Console.showMessage("Added a Radiant, which is corrupted, a crewed Hammerhead, which is not, and 100 supplies.");
+		Console.showMessage("Added a Radiant and a Rampart, which are corrupted, a crewed Hammerhead, which is not, and "
+				+ "100 supplies.");
 		return CommandResult.SUCCESS;
 	}
 

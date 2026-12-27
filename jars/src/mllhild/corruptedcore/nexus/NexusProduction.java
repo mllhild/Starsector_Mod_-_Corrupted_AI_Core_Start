@@ -41,7 +41,7 @@ class NexusProduction extends BaseCustomProductionPickerDelegateImpl {
 
 	@Override
 	public Set<String> getAvailableShipHulls() {
-		Set<String> hulls = new TreeSet<String>(CorruptedHulls.getCorruptedHullIds());
+		Set<String> hulls = new TreeSet<String>(CorruptedHulls.getProductionHullIds());
 		hulls.addAll(Global.getSector().getPlayerFaction().getKnownShips());
 		return hulls;
 	}

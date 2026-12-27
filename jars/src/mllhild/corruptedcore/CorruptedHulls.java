@@ -13,7 +13,7 @@ import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.loading.VariantSource;
 import com.fs.starfarer.api.util.Misc;
 
-/** Swaps Remnant hulls for their corrupted versions, which are defined in data/hulls/skins. */
+/** Swaps Remnant and derelict drone hulls for their corrupted versions, which are defined in data/hulls/skins. */
 public final class CorruptedHulls {
 
 	public static final String TRAIT = "cacs_corrupted";
@@ -24,6 +24,9 @@ public final class CorruptedHulls {
 
 	private static final Set<String> REMNANT_HULLS = new HashSet<String>(Arrays.asList(
 			"lumen", "glimmer", "fulgent", "scintilla", "brilliant", "apex", "nova", "radiant"));
+	/** The old Domain drones that guard probes and survey ships. Nobody builds them any more. */
+	private static final Set<String> DERELICT_HULLS = new HashSet<String>(Arrays.asList(
+			"picket", "sentry", "defender", "warden", "berserker", "bastillon", "rampart"));
 
 	private CorruptedHulls() {
 	}
@@ -32,8 +35,8 @@ public final class CorruptedHulls {
 		return member.getVariant().hasHullMod(TRAIT) || member.getVariant().hasHullMod(CONVERSION);
 	}
 
-	/** The undamaged corrupted hulls. */
-	public static List<String> getCorruptedHullIds() {
+	/** The undamaged corrupted hulls that a Nexus can build. */
+	public static List<String> getProductionHullIds() {
 		List<String> ids = new ArrayList<String>();
 		for (String hull : REMNANT_HULLS) {
 			ids.add(PREFIX + hull);
@@ -45,7 +48,7 @@ public final class CorruptedHulls {
 	static String getCorruptedHullId(String hullId) {
 		boolean damaged = hullId.endsWith(Misc.D_HULL_SUFFIX);
 		String base = damaged ? hullId.substring(0, hullId.length() - Misc.D_HULL_SUFFIX.length()) : hullId;
-		if (!REMNANT_HULLS.contains(base)) return null;
+		if (!REMNANT_HULLS.contains(base) && !DERELICT_HULLS.contains(base)) return null;
 		return PREFIX + base + (damaged ? Misc.D_HULL_SUFFIX : "");
 	}
 

@@ -1,0 +1,10 @@
+{
+	"baseHullId":"picket",
+	"skinHullId":"cacs_picket",
+	"hullName":"Corrupted Picket",
+	"descriptionId":"picket",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cacs_corrupted"]
+}
