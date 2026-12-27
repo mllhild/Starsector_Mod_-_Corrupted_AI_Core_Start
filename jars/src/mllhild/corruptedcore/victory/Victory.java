@@ -1,5 +1,6 @@
 package mllhild.corruptedcore.victory;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -10,6 +11,7 @@ import com.fs.starfarer.api.campaign.CampaignEventListener.FleetDespawnReason;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
+import com.fs.starfarer.api.campaign.comm.IntelManagerAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.impl.campaign.intel.deciv.DecivTracker;
 import com.fs.starfarer.api.util.Misc;
@@ -51,10 +53,11 @@ public final class Victory {
 		disableNexVictory();
 		// A faction without colonies stays gone, or the player's work would be undone.
 		SectorManager.setAllowRespawnFactions(false, false);
-		for (IntelInfoPlugin scoreboard : Global.getSector().getIntelManager().getIntel(VictoryScoreboardIntel.class)) {
-			Global.getSector().getIntelManager().removeIntel(scoreboard);
+		// The game returns its own list, which shrinks with every removal.
+		IntelManagerAPI intel = Global.getSector().getIntelManager();
+		for (IntelInfoPlugin scoreboard : new ArrayList<IntelInfoPlugin>(intel.getIntel(VictoryScoreboardIntel.class))) {
+			intel.removeIntel(scoreboard);
 		}
-		if (!get().won && getIntel() == null) Global.getSector().getIntelManager().addIntel(new VictoryProgressIntel());
 	}
 
 	/** Nexerelin would otherwise announce a winner as soon as few enough factions are left. */
@@ -82,6 +85,8 @@ public final class Victory {
 
 	private void checkProgress() {
 		if (won) return;
+		// Added here and not while the game loads, so that the player sees its message.
+		if (getIntel() == null) Global.getSector().getIntelManager().addIntel(new VictoryProgressIntel());
 		boolean coloniesGone = SectorCensus.getColonies().isEmpty();
 		boolean nexusesGone = SectorCensus.getRemnantNexuses().isEmpty();
 		if (coloniesGone && nexusesGone) {
