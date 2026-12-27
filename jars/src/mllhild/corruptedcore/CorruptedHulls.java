@@ -7,6 +7,7 @@ import java.util.Set;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.loading.VariantSource;
 import com.fs.starfarer.api.util.Misc;
 
@@ -37,11 +38,14 @@ public final class CorruptedHulls {
 	/** Returns true if the ship was changed. */
 	public static boolean corrupt(FleetMemberAPI member) {
 		String id = getCorruptedHullId(member.getHullId());
-		if (id == null) return false;
+		boolean leftover = isCorrupted(member) && member.getVariant().hasHullMod(HullMods.AUTOMATED);
+		if (id == null && !leftover) return false;
 
 		ShipVariantAPI variant = member.getVariant().clone();
 		variant.setSource(VariantSource.REFIT);
-		variant.setHullSpecAPI(Global.getSettings().getHullSpec(id));
+		if (id != null) variant.setHullSpecAPI(Global.getSettings().getHullSpec(id));
+		// Changing the hull adds the new hull's built-in mods but keeps the old ones as ordinary mods.
+		variant.removePermaMod(HullMods.AUTOMATED);
 		member.setVariant(variant, false, true);
 		return true;
 	}

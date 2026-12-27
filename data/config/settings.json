@@ -1,9 +1,13 @@
 {
 	"graphics":{
 		"cacs_portraits":{
+			"player":"graphics/cacs/portraits/player.png",
 			"alpha":"graphics/cacs/portraits/alpha.png",
 			"beta":"graphics/cacs/portraits/beta.png",
 			"gamma":"graphics/cacs/portraits/gamma.png"
+		},
+		"illustrations":{
+			"cacs_birth":"graphics/cacs/illustrations/birth.png"
 		}
 	}
 }

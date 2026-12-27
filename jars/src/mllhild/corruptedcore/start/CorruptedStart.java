@@ -1,0 +1,172 @@
+package mllhild.corruptedcore.start;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.log4j.Logger;
+import org.lwjgl.util.vector.Vector2f;
+
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.campaign.CampaignUIAPI;
+import com.fs.starfarer.api.campaign.CargoAPI;
+import com.fs.starfarer.api.campaign.CargoAPI.CargoItemType;
+import com.fs.starfarer.api.campaign.FactionAPI;
+import com.fs.starfarer.api.campaign.RepLevel;
+import com.fs.starfarer.api.campaign.SpecialItemData;
+import com.fs.starfarer.api.campaign.StarSystemAPI;
+import com.fs.starfarer.api.campaign.rules.MemoryAPI;
+import com.fs.starfarer.api.characters.AbilityPlugin;
+import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.GateEntityPlugin;
+import com.fs.starfarer.api.impl.campaign.ids.Abilities;
+import com.fs.starfarer.api.impl.campaign.ids.Factions;
+import com.fs.starfarer.api.impl.campaign.ids.Items;
+import com.fs.starfarer.api.impl.campaign.tutorial.GalatianAcademyStipend;
+import com.fs.starfarer.api.util.Misc;
+
+import mllhild.corruptedcore.CorruptedHulls;
+import mllhild.corruptedcore.CorruptedRules;
+import mllhild.corruptedcore.RemnantHunters;
+
+/** Everything that is specific to a save made with the corrupted core start. */
+public final class CorruptedStart {
+
+	private static final Logger log = Global.getLogger(CorruptedStart.class);
+
+	private static final String START_KEY = "$cacs_start";
+	private static final String INTRO_KEY = "$cacs_showIntro";
+
+	private static final float DISTANCE_FROM_NEXUS = 1000f;
+	private static final float CLEAR_DISTANCE = 2000f;
+	private static final float HUNTER_DISTANCE = 2500f;
+	private static final float HUNTER_POINTS = 15f;
+	static final float SAFE_SECONDS = 3f;
+
+	private CorruptedStart() {
+	}
+
+	/** Called while the new sector is being made. */
+	static void markNewSave() {
+		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
+		memory.set(START_KEY, true);
+		memory.set(INTRO_KEY, true);
+	}
+
+	public static boolean isActive() {
+		return Global.getSector().getMemoryWithoutUpdate().getBoolean(START_KEY);
+	}
+
+	/** Runs once, after every mod has finished setting up the new game. Nexerelin has placed the fleet by then. */
+	public static void begin() {
+		CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+		MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
+		stats.setPoints(1);
+
+		CorruptedRules.activate();
+		makeEveryoneHostile();
+		closeGalatiaQuests();
+		closeGates(player.getCargo());
+		StartingFleet.restoreReadiness(player);
+
+		CampaignFleetAPI nexus = HomeNexus.findOrCreate();
+		if (nexus == null) {
+			log.error("Found no star system for the starting Nexus, so the fleet stays where Nexerelin put it");
+			return;
+		}
+		placeBeside(player, nexus);
+		log.info("Started beside a damaged Nexus in " + nexus.getContainingLocation().getName());
+	}
+
+	private static void placeBeside(CampaignFleetAPI player, CampaignFleetAPI nexus) {
+		// A Nexus that was only just added is not on its orbit until this runs.
+		if (nexus.getOrbit() != null) nexus.getOrbit().updateLocation();
+
+		StarSystemAPI system = (StarSystemAPI) nexus.getContainingLocation();
+		player.getContainingLocation().removeEntity(player);
+		system.addEntity(player);
+		Global.getSector().setCurrentLocation(system);
+		system.setEnteredByPlayer(true);
+
+		// On the far side of the Nexus from the star.
+		Vector2f outward = Misc.getUnitVectorAtDegreeAngle(
+				Misc.getAngleInDegrees(new Vector2f(), nexus.getLocation()));
+		player.setLocation(nexus.getLocation().x + outward.x * DISTANCE_FROM_NEXUS,
+				nexus.getLocation().y + outward.y * DISTANCE_FROM_NEXUS);
+		player.setVelocity(0f, 0f);
+
+		AbilityPlugin transponder = player.getAbility(Abilities.TRANSPONDER);
+		if (transponder != null) transponder.deactivate();
+
+		Misc.clearAreaAroundPlayer(CLEAR_DISTANCE);
+		CampaignFleetAPI hunters = RemnantHunters.spawn(player, HUNTER_POINTS,
+				-outward.y * HUNTER_DISTANCE, outward.x * HUNTER_DISTANCE, nexus);
+		if (hunters == null) log.warn("Could not create the first hunter fleet");
+		player.setNoEngaging(SAFE_SECONDS);
+	}
+
+	/** Nexerelin's diplomacy can improve relations, so CorruptedFleetScript repeats this every day. */
+	public static void makeEveryoneHostile() {
+		for (FactionAPI faction : Global.getSector().getAllFactions()) {
+			if (faction.isPlayerFaction() || faction.isNeutralFaction()) continue;
+			faction.ensureAtBest(Factions.PLAYER, RepLevel.HOSTILE);
+		}
+	}
+
+	/** Names of factions that are not hostile to the player. Should be empty in this start. */
+	public static List<String> getFactionsNotHostile() {
+		List<String> names = new ArrayList<String>();
+		for (FactionAPI faction : Global.getSector().getAllFactions()) {
+			if (faction.isPlayerFaction() || faction.isNeutralFaction()) continue;
+			if (!faction.isHostileTo(Factions.PLAYER)) names.add(faction.getDisplayName());
+		}
+		return names;
+	}
+
+	/** Marks the invitations to the Galatia Academy quests as already used, and ends the Academy's monthly payment. */
+	private static void closeGalatiaQuests() {
+		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
+		memory.set("$interactedWithGABarEvent", true);
+		memory.set("$gaIntro2found", true);
+		memory.set("$gaDHO_didInvite", true);
+
+		for (GalatianAcademyStipend stipend : new ArrayList<GalatianAcademyStipend>(
+				Global.getSector().getListenerManager().getListeners(GalatianAcademyStipend.class))) {
+			Global.getSector().getListenerManager().removeListener(stipend);
+		}
+		memory.unset("$playerReceivingGAStipend");
+	}
+
+	/** Nexerelin opens the gates in random sectors and when "At the Gates" is skipped. */
+	private static void closeGates(CargoAPI cargo) {
+		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
+		memory.unset(GateEntityPlugin.CAN_SCAN_GATES);
+		memory.unset(GateEntityPlugin.GATES_ACTIVE);
+
+		SpecialItemData janus = new SpecialItemData(Items.JANUS, null);
+		cargo.removeItems(CargoItemType.SPECIAL, janus, cargo.getQuantity(CargoItemType.SPECIAL, janus));
+	}
+
+	public static void showIntroIfNeeded() {
+		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
+		if (!memory.getBoolean(INTRO_KEY)) return;
+
+		CampaignUIAPI ui = Global.getSector().getCampaignUI();
+		if (ui.isShowingDialog() || ui.isShowingMenu()) return;
+		if (ui.showInteractionDialog(new IntroDialog(), Global.getSector().getPlayerFleet())) {
+			memory.unset(INTRO_KEY);
+		}
+	}
+
+	/** After a total loss the game hands out a crewed human ship. Swaps it for the starting fleet. */
+	public static void replaceHumanRespawn(CampaignFleetAPI fleet) {
+		for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
+			if (CorruptedHulls.isCorrupted(member)) return;
+		}
+		StartingFleet.replace(fleet);
+		log.info("Replaced the respawn fleet with the starting fleet");
+		Global.getSector().getCampaignUI().addMessage(
+				"Your core drifted until three stray droneships answered it.");
+	}
+}

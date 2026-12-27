@@ -1,0 +1,28 @@
+{
+	"displayName":"Damaged",
+	"fluxCapacitors":0,
+	"fluxVents":5,
+	"goalVariant":false,
+	"hullId":"cacs_glimmer",
+	"hullMods":[],
+	"permaMods":[],
+	"sMods":[],
+	"variantId":"cacs_glimmer_Start",
+	"weaponGroups":[
+		{
+			"autofire":false,
+			"mode":"LINKED",
+			"weapons":{"WS 001":"ionpulser"}
+		},
+		{
+			"autofire":true,
+			"mode":"LINKED",
+			"weapons":{
+				"WS 002":"irpulse",
+				"WS 003":"irpulse",
+				"WS 004":"irpulse",
+				"WS 005":"irpulse"
+			}
+		}
+	]
+}

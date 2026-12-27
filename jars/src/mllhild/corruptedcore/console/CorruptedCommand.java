@@ -9,20 +9,15 @@ import org.lazywizard.console.Console;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.CargoAPI;
-import com.fs.starfarer.api.campaign.FleetAssignment;
 import com.fs.starfarer.api.campaign.LocationAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.characters.OfficerDataAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import com.fs.starfarer.api.impl.campaign.fleets.FleetFactoryV3;
-import com.fs.starfarer.api.impl.campaign.fleets.FleetParamsV3;
 import com.fs.starfarer.api.impl.campaign.ids.Commodities;
 import com.fs.starfarer.api.impl.campaign.ids.Entities;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
-import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
-import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.procgen.themes.BaseThemeGenerator;
 import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.DebrisFieldParams;
 import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.DebrisFieldSource;
@@ -33,6 +28,8 @@ import mllhild.corruptedcore.CoreOfficers;
 import mllhild.corruptedcore.CorruptedHulls;
 import mllhild.corruptedcore.CorruptedRules;
 import mllhild.corruptedcore.Drones;
+import mllhild.corruptedcore.RemnantHunters;
+import mllhild.corruptedcore.start.CorruptedStart;
 
 /** Test tools for the prototype. See data/console/commands.csv for the help text. */
 public class CorruptedCommand implements BaseCommand {
@@ -129,19 +126,11 @@ public class CorruptedCommand implements BaseCommand {
 		CampaignFleetAPI player = Global.getSector().getPlayerFleet();
 		if (player.isInHyperspace()) return enterASystem();
 
-		FleetParamsV3 params = new FleetParamsV3(player.getLocationInHyperspace(), Factions.REMNANTS, 1f,
-				FleetTypes.PATROL_SMALL, 15f, 0f, 0f, 0f, 0f, 0f, 0f);
-		CampaignFleetAPI fleet = FleetFactoryV3.createFleet(params);
-		if (fleet == null || fleet.isEmpty()) {
+		CampaignFleetAPI fleet = RemnantHunters.spawn(player, 15f, 0f, 800f, null);
+		if (fleet == null) {
 			Console.showMessage("The game could not create a Remnant fleet.");
 			return CommandResult.ERROR;
 		}
-		player.getContainingLocation().addEntity(fleet);
-		fleet.setLocation(player.getLocation().x, player.getLocation().y + 800f);
-		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE, true);
-		Misc.makeHostile(fleet);
-		fleet.addAssignment(FleetAssignment.INTERCEPT, player, 30f);
-
 		Console.showMessage("Spawned a Remnant fleet with " + fleet.getFleetData().getNumMembers() + " ships above you.");
 		return CommandResult.SUCCESS;
 	}
@@ -152,6 +141,9 @@ public class CorruptedCommand implements BaseCommand {
 		StringBuilder out = new StringBuilder();
 		out.append("Game ").append(Global.getSettings().getVersionString());
 		out.append("\nRules on: ").append(CorruptedRules.isActive());
+		out.append("\nCorrupted core start: ").append(CorruptedStart.isActive())
+				.append(", location: ").append(fleet.getContainingLocation().getName())
+				.append(", factions not hostile: ").append(CorruptedStart.getFactionsNotHostile());
 
 		out.append("\n\nShips:");
 		for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {

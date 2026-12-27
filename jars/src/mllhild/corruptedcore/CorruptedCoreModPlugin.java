@@ -3,6 +3,8 @@ package mllhild.corruptedcore;
 import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
 
+import mllhild.corruptedcore.start.CorruptedStart;
+
 public class CorruptedCoreModPlugin extends BaseModPlugin {
 
 	@Override
@@ -15,7 +17,9 @@ public class CorruptedCoreModPlugin extends BaseModPlugin {
 	public void onGameLoad(boolean newGame) {
 		// Settings and skill tags outlive a save, so always undo the previous save's changes first.
 		CorruptedRules.restoreGlobals();
-		if (CorruptedRules.isActive()) {
+		if (newGame && CorruptedStart.isActive()) {
+			CorruptedStart.begin();
+		} else if (CorruptedRules.isActive()) {
 			CorruptedRules.apply();
 		}
 		Global.getSector().addTransientScript(new CorruptedFleetScript());

@@ -7,6 +7,9 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.util.IntervalUtil;
+
+import mllhild.corruptedcore.start.CorruptedStart;
 
 /** Keeps the player fleet and XP within the rules while they are on. Added on every game load. */
 public class CorruptedFleetScript implements EveryFrameScript {
@@ -15,6 +18,8 @@ public class CorruptedFleetScript implements EveryFrameScript {
 
 	/** XP to hold the player at, or -1 while the rules are off. */
 	private long allowedXP = -1;
+	private CampaignFleetAPI lastFleet;
+	private final IntervalUtil relationsInterval = new IntervalUtil(1f, 1f);
 
 	@Override
 	public boolean isDone() {
@@ -35,10 +40,23 @@ public class CorruptedFleetScript implements EveryFrameScript {
 		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
 		if (fleet == null) return;
 
+		if (CorruptedStart.isActive()) enforceStart(fleet, amount);
 		holdXP();
 		for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
 			enforceShipRules(member);
 		}
+	}
+
+	private void enforceStart(CampaignFleetAPI fleet, float amount) {
+		CorruptedStart.showIntroIfNeeded();
+
+		// The game makes a new fleet object only when the player respawns.
+		if (lastFleet != null && lastFleet != fleet) CorruptedStart.replaceHumanRespawn(fleet);
+		lastFleet = fleet;
+
+		if (Global.getSector().isPaused()) return;
+		relationsInterval.advance(Global.getSector().getClock().convertToDays(amount));
+		if (relationsInterval.intervalElapsed()) CorruptedStart.makeEveryoneHostile();
 	}
 
 	private void holdXP() {
