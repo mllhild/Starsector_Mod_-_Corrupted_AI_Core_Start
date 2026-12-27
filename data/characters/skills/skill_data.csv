@@ -2,5 +2,5 @@ id,name,order,tier,reqPoints,reqPointsPerExtraSkill,description,author,combat of
 cacs_aptitude_corruption,,0,,,,,,,,,npc_only,graphics/icons/skills/category_technology.png,
 cacs_direct_control,Direct Control,7000,1,0,,Placeholder skill for the prototype.,,TRUE,,,player_only,graphics/icons/skills/helmsmanship.png,
 cacs_hardened_shell,Hardened Shell,7010,1,0,,Placeholder skill for the prototype.,,TRUE,,,player_only,graphics/icons/skills/impact_mitigation.png,
-cacs_swarm_protocols,Swarm Protocols,7020,2,0,,Placeholder skill for the prototype.,,,,,player_only,graphics/icons/skills/tactical_drills.png,
+cacs_swarm_protocols,Swarm Protocols,7020,2,0,,Placeholder skill for the prototype.,,,,,player_only,graphics/icons/skills/automated_ships.png,
 cacs_deep_scan,Deep Scan,7030,2,0,,Placeholder skill for the prototype.,,,,,player_only,graphics/icons/skills/sensors.png,

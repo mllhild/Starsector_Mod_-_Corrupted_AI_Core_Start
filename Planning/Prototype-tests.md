@@ -1,4 +1,4 @@
-# Prototype tests (version 0.1.0)
+# Prototype tests (version 0.1.1)
 
 Use a throwaway save. Once the mod is in a save, that save needs it to load.
 

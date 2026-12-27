@@ -4,7 +4,7 @@ A custom scenario for Nexrelin where you start as an corrupted AI core.
 
 ## Status
 
-Version 0.1.0 is a prototype that tests the riskiest parts of the plan. See [Planning/Prototype-tests.md](Planning/Prototype-tests.md).
+Version 0.1.1 is a prototype that tests the riskiest parts of the plan. See [Planning/Prototype-tests.md](Planning/Prototype-tests.md).
 
 ## Building
 
