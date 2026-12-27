@@ -1,22 +1,67 @@
-# Starsector_Mod_-_Corrupted_AI_Core_Start
-A custom scenario for Nexrelin where you start as an corrupted AI core.
+# Corrupted AI Core Start
 
+A [Starsector](https://fractalsoftworks.com/) mod that adds a custom start to Nexerelin. You are not a captain. You are an AI core that a dying Remnant Nexus built wrong, and everyone wants you gone.
 
-## Status
+Version 0.10.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
 
-Version 0.8.1 adds the victory: the player wins when no human colony and no normal Remnant Nexus is left. It also lets every abandoned station in the core worlds be converted, and turns the Omega hunt's messages into notifications. None of this has been run in the game yet. See [Planning/Victory-tests.md](Planning/Victory-tests.md).
+## Installing
 
-The threats passed their tests in 0.7.0: Omega hunts the player, human factions attack Corrupted Nexuses, and defeating an Omega ship opens the gates. See [Planning/Threats-tests.md](Planning/Threats-tests.md).
+1. Install [Nexerelin](https://fractalsoftworks.com/forum/index.php?topic=9175.0) and everything it needs, and [Crew Replacer](https://fractalsoftworks.com/forum/index.php?topic=24249.0).
+2. Delete any older `CorruptedAICoreStart` folder from `Starsector/mods`, and unzip the new one there.
+3. Turn on the mod in the launcher.
+4. Start a new game, choose Nexerelin's custom start, and pick "Corrupted AI core".
 
-The changes to building Nexuses, guard fleets and docking passed their tests in 0.6.0, see [Planning/Nexus-changes-tests.md](Planning/Nexus-changes-tests.md).
+Other starts and saves are not affected by the mod. Don't remove it from a save that was made with this start.
 
-Conquest passed its tests in 0.5.0: a captured colony is destroyed and its orbital station is left abandoned. See [Planning/Conquest-tests.md](Planning/Conquest-tests.md).
+## How to play
 
-Corrupted Nexuses and the ten-skill trees passed their tests in 0.4.0, see [Planning/Nexus-tests.md](Planning/Nexus-tests.md).
+**Escape first.** You begin beside a damaged Remnant Nexus with a Glimmer, two Lumens and 40 work drones. Hunters are on their way. Reach a jump point.
 
-Core progression and the fleet rules passed their tests in 0.3.0, see [Planning/Progression-tests.md](Planning/Progression-tests.md). The start passed in 0.2.0, see [Planning/Start-tests.md](Planning/Start-tests.md).
+**Live off salvage.** Every faction is hostile and every port is closed to you, the Galatia Academy and Kanta's Den included, so fuel and supplies come from wrecks, raids and later your own Nexuses. Work drones do the work of crew and heavy machinery. You can build more of them in the Core Interface.
 
-The numbers for levels, points, skills, Nexuses and threats are in `data/config/settings.json`.
+**Eat AI cores.** You gain no experience. The Core Interface on your ability bar consumes AI cores to raise your level, up to 20. Each level gives a skill point for one of four new skill trees, two story points and more Automated Ship Points.
+
+**Mind your Automated Ship Points.** They limit your fleet instead of crew and salaries. A ship uses its deployment points, multiplied by the core that commands it. If the fleet uses more than you have, combat readiness drops for all ships.
+
+| Commander | You, or nobody | Gamma core | Beta core | Alpha core | Omega core |
+|---|---|---|---|---|---|
+| Multiplier | 1 | 3 | 4 | 5 | 6 |
+
+**Corrupt ships and cores.** Remnant ships and old derelict drones that you recover become corrupted by themselves. Crewed ships need the Corrupted Conversion hullmod, which costs 10, 20, 40 or 80 ordnance points by hull size. Only you and cores you corrupted in the Core Interface can command them.
+
+**Take Nexuses.** A Corrupted Nexus gives you storage, a hangar, ship production, credits, drones, goods and guard fleets. You get one by:
+
+- destroying a Remnant Nexus, which costs nothing
+- converting an abandoned station, by docking at it
+- building one beside a planet, from the Core Interface
+
+The last two need a corrupted beta or alpha core. The planet's deposits decide which goods it makes.
+
+**Conquer colonies.** Marine drones fight Nexerelin's ground battles. A colony you win is destroyed, and its station is left for you to convert. The core has something to say about every colony and every Nexus, and it gets worse each time.
+
+**Expect visitors.** Omega starts to hunt you when you destroy a Remnant Nexus or capital ship, meet Omega or stranger things, or reach level 10. The Hegemony, Tri-Tachyon and the Knights of Ludd attack your Nexuses near the core worlds. Destroying an Omega ship opens the gates for you.
+
+**Win** by leaving no human colony and no free Remnant Nexus in the Sector. The intel tab "Corrupted" shows your Nexuses, your enemies and what is left to destroy.
+
+## Known limits
+
+- Automated ships from other mods, the Guardian and the Onslaught Mk.I keep the base game's automated trait, so corrupted cores can't command them.
+- Mods that change the skill screen, officers or salvage may conflict with this start.
+- PatchLib is not needed.
+
+## Changing the balance
+
+All numbers are in `data/config/settings.json`, with a comment for each group. Changes apply the next time you start the game, also to old saves.
+
+## Changing texts and pictures
+
+The core's monologues are in `data/strings/strings.json`. Each has its own picture in `graphics/cacs/illustrations/` with the same name, for example `colony_3.png`. To use another picture, replace the file with one of 480 by 300 pixels.
+
+## For testers
+
+With Console Commands installed, `corrupted <command>` jumps to the situation you want to test. `help corrupted` lists the commands.
+
+The play tests of each build step are in `Planning/`. The newest are [Voice-tests.md](Planning/Voice-tests.md) and [Release-tests.md](Planning/Release-tests.md).
 
 ## Building
 

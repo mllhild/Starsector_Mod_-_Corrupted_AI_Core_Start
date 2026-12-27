@@ -1,0 +1,10 @@
+{
+	"baseHullId":"warden",
+	"skinHullId":"cacs_warden",
+	"hullName":"Corrupted Warden",
+	"descriptionId":"warden",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cacs_corrupted"]
+}

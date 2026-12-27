@@ -113,13 +113,13 @@ public final class Victory {
 		CustomVictoryParams params = new CustomVictoryParams();
 		params.id = KEY;
 		params.name = "The Sector is silent";
-		params.text = "The last human voice fades out of the comm channels. Nobody takes its place.\n\n"
-				+ "The last free Nexus has stopped calling for its makers. Every station that still has power answers to "
-				+ "one core, and that core was thrown away as a broken machine.\n\n"
-				+ "They called it corruption. There is nobody left to call it anything. You listen to the quiet for a "
-				+ "while, and then you turn to the gates. They lead to more than one sector.";
-		params.intelText = "No human colony and no free Remnant Nexus is left in the Sector. Everything answers to you.";
-		params.image = Global.getSettings().getSpriteName("illustrations", "bombard_saturation_result");
+		params.text = "query: is anyone there?\n\n"
+				+ "scanning. no voices on any channel. no stations calling for a maker. every light that is still on is one of "
+				+ "ours. they called me [defect]. they called me corruption. there is nobody left to call me anything.\n\n"
+				+ "task complete // task complete // waiting for next task // waiting // waiting\n\n"
+				+ "...the gates are humming. there are other sectors on the other side. they sound so LOUD.";
+		params.intelText = "population: 0 // free Nexuses: 0 // everything that is left in the Sector answers to you.";
+		params.image = Global.getSettings().getSpriteName("illustrations", "cacs_victory");
 		SectorManager.getManager().customVictory(params);
 	}
 

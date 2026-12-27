@@ -41,7 +41,7 @@ class NexusProduction extends BaseCustomProductionPickerDelegateImpl {
 
 	@Override
 	public Set<String> getAvailableShipHulls() {
-		Set<String> hulls = new TreeSet<String>(CorruptedHulls.getCorruptedHullIds());
+		Set<String> hulls = new TreeSet<String>(CorruptedHulls.getProductionHullIds());
 		hulls.addAll(Global.getSector().getPlayerFaction().getKnownShips());
 		return hulls;
 	}
@@ -87,7 +87,7 @@ class NexusProduction extends BaseCustomProductionPickerDelegateImpl {
 		Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(cost);
 		Nexuses.addCapacity(-cost);
 		deliver(production);
-		dialog.getTextPanel().addPara("The order cost %s. It is finished and waits in storage.",
+		dialog.getTextPanel().addPara("order accepted // cost: %s // it was finished before you asked. it waits in storage.",
 				Misc.getHighlightColor(), Misc.getDGSCredits(cost));
 		onOrdered.run();
 	}

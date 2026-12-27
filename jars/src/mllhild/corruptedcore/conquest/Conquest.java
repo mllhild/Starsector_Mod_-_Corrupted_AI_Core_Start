@@ -15,7 +15,6 @@ import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.SpecialItemData;
 import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
-import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.CargoPodsEntityPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Entities;
@@ -25,13 +24,16 @@ import com.fs.starfarer.api.impl.campaign.intel.deciv.DecivTracker;
 import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.nexus.Nexuses;
+import mllhild.corruptedcore.voice.Deed;
+import mllhild.corruptedcore.voice.Monologue;
+import mllhild.corruptedcore.voice.MonologueDialog;
+import mllhild.corruptedcore.voice.Notice;
 
 /** A corrupted core never keeps a human colony: every colony that becomes the player's is destroyed at once. */
 public final class Conquest {
 
 	private static final Logger log = Global.getLogger(Conquest.class);
 
-	private static final String STORY_SHOWN_KEY = "$cacs_conquestStoryShown";
 	private static final String STATION_TYPE = "station_side05";
 	private static final String STATION_DESCRIPTION = "cacs_silent_station";
 	private static final float PODS_ORBIT_HEIGHT = 100f;
@@ -51,6 +53,11 @@ public final class Conquest {
 	}
 
 	private Conquest() {
+	}
+
+	/** Called on every load, because the listener is not saved. */
+	public static void register() {
+		Global.getSector().getListenerManager().addListener(new BombardmentListener(), true);
 	}
 
 	/** Call when no screen is open, because the colony's own menus don't expect it to disappear. */
@@ -141,7 +148,7 @@ public final class Conquest {
 	private static void abandon(SectorEntityToken station, MarketAPI formerMarket) {
 		station.setFaction(Factions.NEUTRAL);
 		station.setCustomDescriptionId(STATION_DESCRIPTION);
-		station.setInteractionImage("illustrations", "abandoned_station2");
+		station.setInteractionImage("illustrations", "cacs_silentStation");
 		Misc.setAbandonedStationMarket(formerMarket.getId() + "_" + station.getId(), station);
 	}
 
@@ -159,15 +166,21 @@ public final class Conquest {
 
 	private static void tell(MarketAPI market, LocationAPI location, List<SectorEntityToken> stations,
 			boolean podsLeft) {
-		StringBuilder message = new StringBuilder(market.getName()).append(" has been cleansed.");
-		if (!stations.isEmpty()) message.append(" Its station is abandoned and can be converted into a Nexus.");
-		if (podsLeft) message.append(" The spoils are in cargo pods in orbit.");
-		Global.getSector().getCampaignUI().addMessage(message.toString());
+		List<String> outcomes = new ArrayList<String>();
+		outcomes.add(market.getName() + " is destroyed.");
+		if (!stations.isEmpty()) {
+			outcomes.add("Its station is abandoned. Dock there to turn it into a Corrupted Nexus.");
+		}
+		if (podsLeft) outcomes.add("Everything worth taking is in cargo pods in orbit.");
+		tell(market.getName(), location, outcomes);
+	}
 
-		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
-		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
-		if (memory.getBoolean(STORY_SHOWN_KEY) || fleet.getContainingLocation() != location) return;
-		ConquestDialog story = new ConquestDialog(market.getName(), !stations.isEmpty(), podsLeft);
-		if (Global.getSector().getCampaignUI().showInteractionDialog(story, fleet)) memory.set(STORY_SHOWN_KEY, true);
+	/** The core only talks about it while it is there to see it. */
+	static void tell(String colony, LocationAPI location, List<String> outcomes) {
+		Monologue monologue = Deed.COLONY.commit(colony);
+		Notice.send(colony + " // population: 0", outcomes.toArray(new String[0]));
+		if (Global.getSector().getPlayerFleet().getContainingLocation() == location) {
+			MonologueDialog.showWhenFree(monologue, outcomes, "Leave the silence behind");
+		}
 	}
 }

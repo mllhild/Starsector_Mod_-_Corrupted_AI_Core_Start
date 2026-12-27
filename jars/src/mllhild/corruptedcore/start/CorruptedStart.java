@@ -16,6 +16,7 @@ import com.fs.starfarer.api.campaign.InteractionDialogPlugin;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.SpecialItemData;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
+import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.AbilityPlugin;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
@@ -24,6 +25,7 @@ import com.fs.starfarer.api.impl.campaign.GateEntityPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Abilities;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.Items;
+import com.fs.starfarer.api.impl.campaign.missions.academy.GABaseMission;
 import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.DebrisFieldParams;
 import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.DebrisFieldSource;
 import com.fs.starfarer.api.impl.campaign.tutorial.GalatianAcademyStipend;
@@ -144,7 +146,7 @@ public final class CorruptedStart {
 		return names;
 	}
 
-	/** Marks the invitations to the Galatia Academy quests as already used, and ends the Academy's monthly payment. */
+	/** Marks the invitations to the Galatia Academy quests as already used, and ends its missions and monthly payment. */
 	private static void closeGalatiaQuests() {
 		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
 		memory.set("$interactedWithGABarEvent", true);
@@ -156,6 +158,14 @@ public final class CorruptedStart {
 			Global.getSector().getListenerManager().removeListener(stipend);
 		}
 		memory.unset("$playerReceivingGAStipend");
+
+		// Skipping only one of the two middle quests in Nexerelin starts the other one.
+		for (IntelInfoPlugin intel : new ArrayList<IntelInfoPlugin>(
+				Global.getSector().getIntelManager().getIntel())) {
+			if (!(intel instanceof GABaseMission)) continue;
+			((GABaseMission) intel).abort();
+			((GABaseMission) intel).endImmediately();
+		}
 	}
 
 	/** Nexerelin opens the gates in random sectors and when "At the Gates" is skipped. */

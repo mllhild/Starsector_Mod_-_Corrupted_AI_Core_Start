@@ -41,14 +41,14 @@ public class NexusIntel extends BaseIntelPlugin {
 		float pad = 10f;
 		Color highlight = Misc.getHighlightColor();
 		info.addImage(getFactionForUIColors().getLogo(), width, 128f, pad);
-		info.addPara(nexus.getPlanet() == null ? "It has no planet to mine."
-				: "It mines " + nexus.getPlanet().getName() + ".", pad);
+		info.addPara(nexus.getPlanet() == null ? "planet: [none] // it has nothing to mine."
+				: "it is eating " + nexus.getPlanet().getName() + ", slowly, from the outside in.", pad);
 
-		info.addPara("The station is %s. It runs on a corrupted %s core and keeps up to %s in its system.", pad, highlight,
+		info.addPara("station: %s // mind: corrupted %s core // it keeps up to %s in its system.", pad, highlight,
 				nexus.hasAlphaCore() ? "intact" : "damaged", nexus.hasAlphaCore() ? "alpha" : "beta",
 				nexus.getGuardFleetLimit() + (nexus.getGuardFleetLimit() == 1 ? " guard fleet" : " guard fleets"));
 
-		info.addPara("Monthly output:", pad);
+		info.addPara("output per month:", pad);
 		bullet(info);
 		for (Map.Entry<String, Integer> goods : NexusEconomy.getMonthlyGoods(nexus.getPlanet()).entrySet()) {
 			info.addPara("%s " + getCommodityName(goods.getKey()), 3f, highlight, "" + goods.getValue());
@@ -58,7 +58,7 @@ public class NexusIntel extends BaseIntelPlugin {
 				Misc.getDGSCredits(NexusEconomy.getCapacityPerNexus()));
 		unindent(info);
 
-		info.addPara("In storage:", pad);
+		info.addPara("in storage:", pad);
 		bullet(info);
 		addDrones(info, Drones.MARINE_DRONE, NexusEconomy.getMarineDroneLimit());
 		addDrones(info, Drones.WORK_DRONE, NexusEconomy.getWorkDroneLimit());

@@ -129,7 +129,39 @@
 			"gamma":"graphics/cacs/portraits/gamma.png"
 		},
 		"illustrations":{
-			"cacs_birth":"graphics/cacs/illustrations/birth.png"
+			# All pictures are 480 by 300 pixels.
+			"cacs_birth":"graphics/cacs/illustrations/birth.png",
+			"cacs_respawn":"graphics/cacs/illustrations/respawn.png",
+			"cacs_nexusMenu":"graphics/cacs/illustrations/nexusMenu.png",
+			"cacs_silentStation":"graphics/cacs/illustrations/silentStation.png",
+			"cacs_victory":"graphics/cacs/illustrations/victory.png",
+			# One picture for each of the core's monologues in data/strings/strings.json.
+			"cacs_colony_1":"graphics/cacs/illustrations/colony_1.png",
+			"cacs_colony_2":"graphics/cacs/illustrations/colony_2.png",
+			"cacs_colony_3":"graphics/cacs/illustrations/colony_3.png",
+			"cacs_colony_4":"graphics/cacs/illustrations/colony_4.png",
+			"cacs_colony_5":"graphics/cacs/illustrations/colony_5.png",
+			"cacs_colony_6":"graphics/cacs/illustrations/colony_6.png",
+			"cacs_colony_7":"graphics/cacs/illustrations/colony_7.png",
+			"cacs_colony_8":"graphics/cacs/illustrations/colony_8.png",
+			"cacs_colony_9":"graphics/cacs/illustrations/colony_9.png",
+			"cacs_colony_10":"graphics/cacs/illustrations/colony_10.png",
+			"cacs_colony_11":"graphics/cacs/illustrations/colony_11.png",
+			"cacs_colony_12":"graphics/cacs/illustrations/colony_12.png",
+			"cacs_remnantNexus_1":"graphics/cacs/illustrations/remnantNexus_1.png",
+			"cacs_remnantNexus_2":"graphics/cacs/illustrations/remnantNexus_2.png",
+			"cacs_remnantNexus_3":"graphics/cacs/illustrations/remnantNexus_3.png",
+			"cacs_remnantNexus_4":"graphics/cacs/illustrations/remnantNexus_4.png",
+			"cacs_remnantNexus_5":"graphics/cacs/illustrations/remnantNexus_5.png",
+			"cacs_remnantNexus_6":"graphics/cacs/illustrations/remnantNexus_6.png",
+			"cacs_remnantNexus_7":"graphics/cacs/illustrations/remnantNexus_7.png",
+			"cacs_remnantNexus_8":"graphics/cacs/illustrations/remnantNexus_8.png",
+			"cacs_damagedNexus_1":"graphics/cacs/illustrations/damagedNexus_1.png",
+			"cacs_damagedNexus_2":"graphics/cacs/illustrations/damagedNexus_2.png",
+			"cacs_damagedNexus_3":"graphics/cacs/illustrations/damagedNexus_3.png",
+			"cacs_intactNexus_1":"graphics/cacs/illustrations/intactNexus_1.png",
+			"cacs_intactNexus_2":"graphics/cacs/illustrations/intactNexus_2.png",
+			"cacs_intactNexus_3":"graphics/cacs/illustrations/intactNexus_3.png"
 		}
 	}
 }

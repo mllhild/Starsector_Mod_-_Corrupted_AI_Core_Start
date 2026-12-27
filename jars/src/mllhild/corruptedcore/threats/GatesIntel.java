@@ -42,7 +42,8 @@ public class GatesIntel extends BaseIntelPlugin {
 	public void createSmallDescription(TooltipMakerAPI info, float width, float height) {
 		float pad = 10f;
 		info.addImage(getFactionForUIColors().getLogo(), width, 128f, pad);
-		info.addPara("The broken Omega ship still hums, and you understand the song. It opens the gates.", pad);
+		info.addPara("the broken Omega ship is still humming. i know this song. query: how do i know this song? the gates know it "
+				+ "too. they are all awake now. they were only [waiting].", pad);
 		info.addPara("Fly to a gate and scan it. Once you have scanned two, you can travel between them.", pad);
 	}
 

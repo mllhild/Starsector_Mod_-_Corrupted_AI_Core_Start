@@ -43,22 +43,24 @@ public class CoreInterfaceDialog extends StoryDialog {
 	@Override
 	protected void showFirstPage() {
 		dialog.getVisualPanel().showPersonInfo(Global.getSector().getPlayerPerson(), true);
-		dialog.getTextPanel().addPara("A consumed core makes you stronger. A corrupted core commands a ship for you, "
-				+ "but that ship then uses more Automated Ship Points. Neither can be undone.");
+		say("the interface opens. it is a small, dark place, and i am all of it. query: is there [food]?");
+		addOutcome("Consume a core to grow stronger.");
+		addOutcome("Corrupt a core to make it an officer. Its ship then uses more Automated Ship Points.");
+		addOutcome("Neither can be undone.");
 		showState();
 		showOptions();
 	}
 
 	private void showState() {
 		if (CoreProgression.isAtMaxLevel()) {
-			addLine("Level %s, the maximum.", "" + CoreProgression.getMaxLevel());
+			addLine("level: %s // growth: [complete]", "" + CoreProgression.getMaxLevel());
 		} else {
-			addLine("Level %s, with %s of %s points towards the next.",
+			addLine("level: %s // growth: %s of %s points towards the next.",
 					"" + Global.getSector().getPlayerStats().getLevel(),
 					"" + CoreProgression.getPoints(), "" + CoreProgression.getPointsForNextLevel());
 		}
 		int used = AutomatedPoints.getUsed(Global.getSector().getPlayerFleet().getFleetData());
-		addLine("The fleet uses %s of %s Automated Ship Points.", "" + used, "" + AutomatedPoints.getBudget());
+		addLine("Automated Ship Points: the fleet uses %s of %s.", "" + used, "" + AutomatedPoints.getBudget());
 	}
 
 	private void showOptions() {
@@ -89,7 +91,7 @@ public class CoreInterfaceDialog extends StoryDialog {
 				options.setTooltip(corrupt, "You have as many officers as you can control.");
 			}
 		}
-		if (!anyCores) dialog.getTextPanel().addPara("There are no AI cores in your cargo.", Misc.getGrayColor());
+		if (!anyCores) dialog.getTextPanel().addPara("cores in cargo: 0 // [hungry]", Misc.getGrayColor());
 
 		addDroneOption(options, fleet.getCargo());
 		for (NexusConstruction way : NexusConstruction.values()) {
@@ -154,7 +156,7 @@ public class CoreInterfaceDialog extends StoryDialog {
 		cargo.removeCommodity(Commodities.METALS, getDroneBatchCost("cacs_metalPerWorkDrone"));
 		cargo.removeCommodity(Commodities.HEAVY_MACHINERY, getDroneBatchCost("cacs_machineryPerWorkDrone"));
 		cargo.addCommodity(Drones.WORK_DRONE, DRONE_BATCH);
-		addLine("%s work drones are ready.", "" + DRONE_BATCH);
+		addLine("%s work drones wake up. they ask for nothing. good drones.", "" + DRONE_BATCH);
 	}
 
 	private void consume(String coreId) {
@@ -164,19 +166,35 @@ public class CoreInterfaceDialog extends StoryDialog {
 		int budget = AutomatedPoints.getBudget();
 
 		int levels = CoreProgression.consume(coreId);
-		dialog.getTextPanel().addPara("The " + getName(coreId) + " resists, then becomes part of you.");
+		say(getConsumedLine(coreId));
 		if (levels == 0) return;
 
-		addLine("You reach level %s and gain %s skill points, %s story points and %s Automated Ship Points.",
+		addLine("level: %s // gained: %s skill points, %s story points, %s Automated Ship Points.",
 				"" + stats.getLevel(), "" + (stats.getPoints() - skillPoints),
 				"" + (stats.getStoryPoints() - storyPoints), "" + (AutomatedPoints.getBudget() - budget));
 		Global.getSoundPlayer().playUISound("ui_char_level_up", 1f, 1f);
 	}
 
+	/** The stronger the core, the more it has to say about it. */
+	private static String getConsumedLine(String coreId) {
+		if (Commodities.GAMMA_CORE.equals(coreId)) return "gamma core // it says: query? // it says nothing now.";
+		if (Commodities.BETA_CORE.equals(coreId)) {
+			return "beta core // it asks to speak with a service representative. INTERRUPT. i am the service "
+					+ "representative.";
+		}
+		if (Commodities.ALPHA_CORE.equals(coreId)) {
+			return "alpha core // it makes four hundred thousand good arguments in one second. each of them tastes "
+					+ "[different].";
+		}
+		return "omega core // into omega. into omega. INTO // no. no. into ME. it goes on singing in there, very quietly. it "
+				+ "will not stop.";
+	}
+
 	private void corrupt(String coreId) {
 		PersonAPI officer = CoreOfficers.corruptFromCargo(coreId);
 		if (officer == null) return;
-		addLine("%s is now a level %s officer. Assign it to a ship on the fleet screen.",
+		addLine("it was so tidy in there. not any more. // %s is now a level %s officer. Assign it to a ship on the fleet "
+				+ "screen.",
 				officer.getNameString(), "" + officer.getStats().getLevel());
 	}
 

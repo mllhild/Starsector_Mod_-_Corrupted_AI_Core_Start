@@ -57,6 +57,8 @@ public class VictoryProgressIntel extends BaseIntelPlugin {
 	public void createSmallDescription(TooltipMakerAPI info, float width, float height) {
 		float pad = 10f;
 		info.addImage(getFactionForUIColors().getLogo(), width, 128f, pad);
+		info.addPara("it is too loud in here // too loud // each colony is a voice. each Remnant Nexus is a voice. make them stop, all "
+				+ "of them, and then it will be quiet, and then i can [think].", pad);
 		info.addPara("You win when no human colony and no free Remnant Nexus is left. Hidden pirate and Luddic Path bases "
 				+ "don't count.", pad);
 		describeColonies(info, pad);

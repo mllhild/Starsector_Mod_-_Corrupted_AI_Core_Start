@@ -12,16 +12,15 @@ import com.fs.starfarer.api.campaign.OptionPanelAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Commodities;
-import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.CoreOfficers;
 import mllhild.corruptedcore.StoryDialog;
+import mllhild.corruptedcore.voice.Deed;
 
 /** Asks which corrupted core should run a new Nexus. Opened from the Core Interface and from abandoned stations. */
 public class NexusFoundingDialog extends StoryDialog {
 
 	private static final String BACK = "back";
-	private static final String LEAVE = "leave";
 
 	private final NexusConstruction way;
 	private final SectorEntityToken target;
@@ -42,7 +41,7 @@ public class NexusFoundingDialog extends StoryDialog {
 
 	@Override
 	protected void showFirstPage() {
-		dialog.getVisualPanel().showImagePortion("illustrations", "orbital_construction", 480, 300, 0, 0, 480, 300);
+		showPicture("cacs_nexusMenu");
 		OptionPanelAPI options = dialog.getOptionPanel();
 		options.clearOptions();
 
@@ -50,9 +49,11 @@ public class NexusFoundingDialog extends StoryDialog {
 		if (obstacle != null) {
 			dialog.getTextPanel().addPara(obstacle);
 		} else {
-			dialog.getTextPanel().addPara("A Nexus needs a mind. The corrupted core you put into " + target.getName()
-					+ " leaves your officers and stays there. A beta core can only run a damaged Nexus, without shields. "
-					+ "An alpha core runs an intact one and keeps one more guard fleet.");
+			say("scanning " + target.getName() + " // frame: [acceptable] // power: [acceptable] // mind: not found");
+			say("a Nexus without a mind is only metal. one of us has to go in and stay in. there is no way back out.");
+			addOutcome("The corrupted core you use leaves your officers for good.");
+			addOutcome("Beta core: a damaged Nexus, without shields.");
+			addOutcome("Alpha core: an intact Nexus with one more guard fleet.");
 			showMaterials();
 			addCoreOption(options, Commodities.BETA_CORE);
 			addCoreOption(options, Commodities.ALPHA_CORE);
@@ -63,7 +64,7 @@ public class NexusFoundingDialog extends StoryDialog {
 
 	private void showMaterials() {
 		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
-		StringBuilder text = new StringBuilder("It also takes");
+		StringBuilder text = new StringBuilder("Materials:");
 		String separator = " ";
 		for (Map.Entry<String, Integer> item : way.getMaterials().entrySet()) {
 			text.append(separator).append(item.getValue()).append(" ").append(NexusIntel.getCommodityName(item.getKey()))
@@ -93,23 +94,25 @@ public class NexusFoundingDialog extends StoryDialog {
 
 	@Override
 	public void optionSelected(String optionText, Object optionData) {
-		if (LEAVE.equals(optionData)) {
-			leave();
-		} else if (BACK.equals(optionData)) {
+		if (BACK.equals(optionData)) {
 			dialog.setPlugin(previous);
 			dialog.getOptionPanel().clearOptions();
 			previous.init(dialog);
-		} else {
+		} else if (Commodities.BETA_CORE.equals(optionData) || Commodities.ALPHA_CORE.equals(optionData)) {
 			found((String) optionData);
+		} else {
+			leave();
 		}
 	}
 
 	private void found(String coreId) {
 		CorruptedNexus nexus = way.pay(Global.getSector().getPlayerFleet(), target, coreId);
-		dialog.getTextPanel().addPara("The core unfolds into the frame. A Corrupted Nexus now holds %s.",
-				Misc.getHighlightColor(), nexus.getSystemName());
+		Deed deed = nexus.hasAlphaCore() ? Deed.INTACT_NEXUS : Deed.DAMAGED_NEXUS;
+		deed.commit(nexus.getSystemName()).show(this);
+		addOutcome(nexus.hasAlphaCore() ? "You have a new Corrupted Nexus in " + nexus.getSystemName() + "."
+				: "You have a new damaged Corrupted Nexus in " + nexus.getSystemName()
+						+ ". A corrupted alpha core would repair it.");
 		dialog.getOptionPanel().clearOptions();
-		dialog.getOptionPanel().addOption("Leave", LEAVE);
-		dialog.getOptionPanel().setShortcut(LEAVE, Keyboard.KEY_ESCAPE, false, false, false, true);
+		addLeaveOption("Leave it to its thoughts");
 	}
 }

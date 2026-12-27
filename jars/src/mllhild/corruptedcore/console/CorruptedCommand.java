@@ -1,5 +1,6 @@
 package mllhild.corruptedcore.console;
 
+import java.util.Collections;
 import java.util.Locale;
 import java.util.Map;
 
@@ -46,11 +47,13 @@ import mllhild.corruptedcore.threats.NexusAttacks;
 import mllhild.corruptedcore.threats.OmegaHunt;
 import mllhild.corruptedcore.threats.OmegaHunters;
 import mllhild.corruptedcore.victory.Victory;
+import mllhild.corruptedcore.voice.Deed;
+import mllhild.corruptedcore.voice.MonologueDialog;
 
 /** Test tools. See data/console/commands.csv for the help text. */
 public class CorruptedCommand implements BaseCommand {
 
-	private static final String[] TEST_SHIPS = {"radiant_Standard", "hammerhead_Balanced"};
+	private static final String[] TEST_SHIPS = {"radiant_Standard", "rampart_Standard", "hammerhead_Balanced"};
 
 	@Override
 	public CommandResult runCommand(String args, CommandContext context) {
@@ -73,6 +76,7 @@ public class CorruptedCommand implements BaseCommand {
 		if ("hunt".equals(parts[0])) return hunt();
 		if ("attack".equals(parts[0])) return attack();
 		if ("endgame".equals(parts[0])) return endgame();
+		if ("voice".equals(parts[0])) return voice();
 		if ("status".equals(parts[0])) return status();
 		return CommandResult.BAD_SYNTAX;
 	}
@@ -95,7 +99,8 @@ public class CorruptedCommand implements BaseCommand {
 			member.getRepairTracker().setCR(0.7f);
 		}
 		fleet.getCargo().addCommodity(Commodities.SUPPLIES, 100);
-		Console.showMessage("Added a Radiant, which is corrupted, a crewed Hammerhead, which is not, and 100 supplies.");
+		Console.showMessage("Added a Radiant and a Rampart, which are corrupted, a crewed Hammerhead, which is not, and "
+				+ "100 supplies.");
 		return CommandResult.SUCCESS;
 	}
 
@@ -236,6 +241,19 @@ public class CorruptedCommand implements BaseCommand {
 		Victory.skipToEnd();
 		Console.showMessage("Destroyed everything except the colony and the Remnant Nexus closest to you. The intel entry "
 				+ "\"Silence the Sector\" shows where the colony is.");
+		return CommandResult.SUCCESS;
+	}
+
+	private CommandResult voice() {
+		int screens = 0;
+		for (Deed deed : Deed.values()) {
+			for (int number = 1; number <= deed.getMonologues(); number++) {
+				MonologueDialog.showWhenFree(deed.getMonologue(number, "Testbed"),
+						Collections.singletonList(deed + ", monologue " + number + " of " + deed.getMonologues()), "Next");
+				screens++;
+			}
+		}
+		Console.showMessage("Close the console to see all " + screens + " monologues, one after the other.");
 		return CommandResult.SUCCESS;
 	}
 
