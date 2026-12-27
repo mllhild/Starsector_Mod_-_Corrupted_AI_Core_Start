@@ -12,7 +12,8 @@ import com.fs.starfarer.api.campaign.CampaignUIAPI;
 import com.fs.starfarer.api.campaign.CargoAPI;
 import com.fs.starfarer.api.campaign.CargoAPI.CargoItemType;
 import com.fs.starfarer.api.campaign.FactionAPI;
-import com.fs.starfarer.api.campaign.RepLevel;
+import com.fs.starfarer.api.campaign.InteractionDialogPlugin;
+import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.SpecialItemData;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
@@ -23,6 +24,8 @@ import com.fs.starfarer.api.impl.campaign.GateEntityPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Abilities;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.Items;
+import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.DebrisFieldParams;
+import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin.DebrisFieldSource;
 import com.fs.starfarer.api.impl.campaign.tutorial.GalatianAcademyStipend;
 import com.fs.starfarer.api.util.Misc;
 
@@ -37,12 +40,18 @@ public final class CorruptedStart {
 
 	private static final String START_KEY = "$cacs_start";
 	private static final String INTRO_KEY = "$cacs_showIntro";
+	private static final String RESPAWN_KEY = "$cacs_showRespawn";
+
+	/** Well below the -0.5 where hostility ends, so one jump in relations cannot make a faction friendly. */
+	private static final float BEST_RELATIONSHIP = -0.75f;
 
 	private static final float DISTANCE_FROM_NEXUS = 1000f;
 	private static final float CLEAR_DISTANCE = 2000f;
 	private static final float HUNTER_DISTANCE = 2500f;
 	private static final float HUNTER_POINTS = 15f;
-	static final float SAFE_SECONDS = 3f;
+
+	private static final float WRECK_RADIUS = 150f;
+	private static final float WRECK_DAYS = 60f;
 
 	private CorruptedStart() {
 	}
@@ -96,21 +105,26 @@ public final class CorruptedStart {
 				nexus.getLocation().y + outward.y * DISTANCE_FROM_NEXUS);
 		player.setVelocity(0f, 0f);
 
-		AbilityPlugin transponder = player.getAbility(Abilities.TRANSPONDER);
-		if (transponder != null) transponder.deactivate();
+		turnOffTransponder(player);
 
 		Misc.clearAreaAroundPlayer(CLEAR_DISTANCE);
 		CampaignFleetAPI hunters = RemnantHunters.spawn(player, HUNTER_POINTS,
 				-outward.y * HUNTER_DISTANCE, outward.x * HUNTER_DISTANCE, nexus);
 		if (hunters == null) log.warn("Could not create the first hunter fleet");
-		player.setNoEngaging(SAFE_SECONDS);
+	}
+
+	private static void turnOffTransponder(CampaignFleetAPI player) {
+		AbilityPlugin transponder = player.getAbility(Abilities.TRANSPONDER);
+		if (transponder != null) transponder.deactivate();
 	}
 
 	/** Nexerelin's diplomacy can improve relations, so CorruptedFleetScript repeats this every day. */
 	public static void makeEveryoneHostile() {
 		for (FactionAPI faction : Global.getSector().getAllFactions()) {
 			if (faction.isPlayerFaction() || faction.isNeutralFaction()) continue;
-			faction.ensureAtBest(Factions.PLAYER, RepLevel.HOSTILE);
+			if (faction.getRelationship(Factions.PLAYER) > BEST_RELATIONSHIP) {
+				faction.setRelationship(Factions.PLAYER, BEST_RELATIONSHIP);
+			}
 		}
 	}
 
@@ -148,25 +162,43 @@ public final class CorruptedStart {
 		cargo.removeItems(CargoItemType.SPECIAL, janus, cargo.getQuantity(CargoItemType.SPECIAL, janus));
 	}
 
-	public static void showIntroIfNeeded() {
+	/** Shows the intro or respawn story once the game can open a dialog. */
+	public static void showPendingStory() {
 		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
-		if (!memory.getBoolean(INTRO_KEY)) return;
-
-		CampaignUIAPI ui = Global.getSector().getCampaignUI();
-		if (ui.isShowingDialog() || ui.isShowingMenu()) return;
-		if (ui.showInteractionDialog(new IntroDialog(), Global.getSector().getPlayerFleet())) {
-			memory.unset(INTRO_KEY);
+		if (memory.getBoolean(INTRO_KEY)) {
+			show(new IntroDialog(), INTRO_KEY);
+		} else if (memory.getBoolean(RESPAWN_KEY)) {
+			show(new RespawnDialog(), RESPAWN_KEY);
 		}
 	}
 
-	/** After a total loss the game hands out a crewed human ship. Swaps it for the starting fleet. */
+	private static void show(InteractionDialogPlugin story, String pendingKey) {
+		CampaignUIAPI ui = Global.getSector().getCampaignUI();
+		if (ui.isShowingDialog() || ui.isShowingMenu()) return;
+		if (ui.showInteractionDialog(story, Global.getSector().getPlayerFleet())) {
+			Global.getSector().getMemoryWithoutUpdate().unset(pendingKey);
+		}
+	}
+
+	/** After a total loss the game hands out a crewed human ship near a port. Swaps it for the starting fleet. */
 	public static void replaceHumanRespawn(CampaignFleetAPI fleet) {
 		for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
 			if (CorruptedHulls.isCorrupted(member)) return;
 		}
 		StartingFleet.replace(fleet);
+		turnOffTransponder(fleet);
+		if (!fleet.isInHyperspace()) addSalvagerWreck(fleet);
+		Global.getSector().getMemoryWithoutUpdate().set(RESPAWN_KEY, true);
 		log.info("Replaced the respawn fleet with the starting fleet");
-		Global.getSector().getCampaignUI().addMessage(
-				"Your core drifted until three stray droneships answered it.");
+	}
+
+	private static void addSalvagerWreck(CampaignFleetAPI fleet) {
+		DebrisFieldParams params = new DebrisFieldParams(WRECK_RADIUS, 1f, WRECK_DAYS, WRECK_DAYS / 2f);
+		params.source = DebrisFieldSource.BATTLE;
+		SectorEntityToken debris = Misc.addDebrisField(fleet.getContainingLocation(), params, null);
+		debris.setLocation(fleet.getLocation().x, fleet.getLocation().y);
+		// Already in plain sight, so there is nothing to discover.
+		debris.setDiscoverable(null);
+		debris.setSensorProfile(null);
 	}
 }

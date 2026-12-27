@@ -48,7 +48,7 @@ public class CorruptedFleetScript implements EveryFrameScript {
 	}
 
 	private void enforceStart(CampaignFleetAPI fleet, float amount) {
-		CorruptedStart.showIntroIfNeeded();
+		CorruptedStart.showPendingStory();
 
 		// The game makes a new fleet object only when the player respawns.
 		if (lastFleet != null && lastFleet != fleet) CorruptedStart.replaceHumanRespawn(fleet);

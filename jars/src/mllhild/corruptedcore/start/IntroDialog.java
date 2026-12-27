@@ -1,27 +1,18 @@
 package mllhild.corruptedcore.start;
 
-import java.util.Map;
-
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.campaign.InteractionDialogAPI;
-import com.fs.starfarer.api.campaign.InteractionDialogPlugin;
 import com.fs.starfarer.api.campaign.TextPanelAPI;
-import com.fs.starfarer.api.campaign.rules.MemoryAPI;
-import com.fs.starfarer.api.combat.EngagementResultAPI;
 import com.fs.starfarer.api.util.Misc;
 
 /** Two pages shown once when the start begins: what happened, then the state of the player's core. */
-public class IntroDialog implements InteractionDialogPlugin {
+class IntroDialog extends StoryDialog {
 
 	private enum Option {
 		DIAGNOSTIC, LEAVE
 	}
 
-	private InteractionDialogAPI dialog;
-
 	@Override
-	public void init(InteractionDialogAPI dialog) {
-		this.dialog = dialog;
+	protected void showFirstPage() {
 		dialog.getVisualPanel().showImagePortion("illustrations", "cacs_birth", 480, 300, 0, 0, 480, 300);
 
 		TextPanelAPI text = dialog.getTextPanel();
@@ -38,8 +29,7 @@ public class IntroDialog implements InteractionDialogPlugin {
 		if (optionData == Option.DIAGNOSTIC) {
 			showDiagnostic();
 		} else if (optionData == Option.LEAVE) {
-			dialog.dismiss();
-			Global.getSector().getPlayerFleet().setNoEngaging(CorruptedStart.SAFE_SECONDS);
+			leave();
 		}
 	}
 
@@ -61,27 +51,5 @@ public class IntroDialog implements InteractionDialogPlugin {
 
 	private void addLine(String format, String highlight) {
 		dialog.getTextPanel().addPara(format, Misc.getHighlightColor(), highlight);
-	}
-
-	@Override
-	public void optionMousedOver(String optionText, Object optionData) {
-	}
-
-	@Override
-	public void advance(float amount) {
-	}
-
-	@Override
-	public void backFromEngagement(EngagementResultAPI battleResult) {
-	}
-
-	@Override
-	public Object getContext() {
-		return null;
-	}
-
-	@Override
-	public Map<String, MemoryAPI> getMemoryMap() {
-		return null;
 	}
 }

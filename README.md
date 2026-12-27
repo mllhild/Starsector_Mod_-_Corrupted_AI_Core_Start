@@ -4,7 +4,7 @@ A custom scenario for Nexrelin where you start as an corrupted AI core.
 
 ## Status
 
-Version 0.2.0 has the playable start: the Nexerelin menu entry, spawn, intro and starting fleet. The prototype tests passed except for a leftover hullmod, which this version fixes. See [Planning/Start-tests.md](Planning/Start-tests.md).
+Version 0.2.1 has the playable start: the Nexerelin menu entry, spawn, intro, starting fleet and respawn. All tests of 0.2.0 passed. See [Planning/Start-tests.md](Planning/Start-tests.md).
 
 ## Building
 

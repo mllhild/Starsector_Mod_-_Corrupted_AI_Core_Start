@@ -1,5 +1,10 @@
 # Playable start tests (version 0.2.0)
 
+All six passed on 2026-12-27. Version 0.2.1 then changed two things, which still need a look:
+
+- **Hostility:** every faction is at -75 or lower, also in an existing save after one day.
+- **Total loss:** after respawning, a screen tells how a salvager towed you to port, and a small debris field surrounds you. Your transponder is off.
+
 ## Install
 
 1. Delete the old `CorruptedAICoreStart` folder from `Starsector/mods`, then unzip the new one there.
