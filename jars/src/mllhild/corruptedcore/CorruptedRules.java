@@ -12,6 +12,7 @@ import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.characters.SkillSpecAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Skills;
 
+import mllhild.corruptedcore.nexus.Nexuses;
 import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 
 /**
@@ -21,11 +22,14 @@ import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 public final class CorruptedRules {
 
 	private static final String ACTIVE_KEY = "$cacs_active";
+	/** Set by the base game once the player has named their faction. */
+	private static final String FACTION_NAMED_KEY = "$shownFactionConfigDialog";
 	private static final String OFFICER_LIMIT_ID = "cacs_core_officers";
 	private static final float EXTRA_OFFICERS = 20f;
 
 	private static final List<String> CORRUPTED_APTITUDES = Arrays.asList(
-			"cacs_aptitude_direct_control", "cacs_aptitude_swarm_protocols", "cacs_aptitude_scavenger");
+			"cacs_aptitude_direct_control", "cacs_aptitude_swarm_protocols", "cacs_aptitude_nexus_dominion",
+			"cacs_aptitude_scavenger");
 
 	private static final Map<String, Float> originalSettings = new HashMap<String, Float>();
 	private static final List<SkillSpecAPI> hiddenAptitudes = new ArrayList<SkillSpecAPI>();
@@ -39,6 +43,7 @@ public final class CorruptedRules {
 
 	public static void activate() {
 		Global.getSector().getMemoryWithoutUpdate().set(ACTIVE_KEY, true);
+		CoreInterfaceAbility.requestSlot();
 		apply();
 	}
 
@@ -53,7 +58,10 @@ public final class CorruptedRules {
 
 		Global.getSector().getCharacterData().addHullMod(CorruptedHulls.CONVERSION);
 		CoreInterfaceAbility.grant(Global.getSector().getPlayerFleet());
+		// The player never keeps a colony, so the game should not ask them to name a faction after the first one.
+		Global.getSector().getMemoryWithoutUpdate().set(FACTION_NAMED_KEY, true);
 		hideOtherAptitudes();
+		Nexuses.register();
 	}
 
 	/** XP is taken back by CorruptedFleetScript, but must not cause a level-up before that. */

@@ -1,0 +1,18 @@
+{
+	"id": "cacs_parasitic_construction",
+	"governingAptitude": "cacs_nexus_dominion",
+	"compressHullmods": false,
+	"scope": "FLEET",
+	"effectGroups": [
+		{
+			"requiredSkillLevel": 1,
+			"effectBasedOnLevel": false,
+			"effects": [
+				{
+					"type": "CHARACTER_STATS",
+					"script": "mllhild.corruptedcore.skills.NexusSkills$ParasiticConstruction"
+				}
+			]
+		}
+	]
+}

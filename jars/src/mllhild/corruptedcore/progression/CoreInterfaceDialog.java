@@ -1,22 +1,32 @@
 package mllhild.corruptedcore.progression;
 
+import java.util.Map;
+
 import org.lwjgl.input.Keyboard;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.campaign.CargoAPI;
 import com.fs.starfarer.api.campaign.OptionPanelAPI;
+import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Commodities;
 import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.AutomatedPoints;
 import mllhild.corruptedcore.CoreOfficers;
+import mllhild.corruptedcore.Drones;
 import mllhild.corruptedcore.StoryDialog;
+import mllhild.corruptedcore.nexus.CorruptedNexus;
+import mllhild.corruptedcore.nexus.NexusConstruction;
 
-/** Lets the player consume the AI cores in their cargo, or turn them into officers. */
-class CoreInterfaceDialog extends StoryDialog {
+/** Lets the player consume AI cores, turn them into officers, and build Nexuses and work drones. */
+public class CoreInterfaceDialog extends StoryDialog {
 
 	private static final String LEAVE = "leave";
+	private static final String BUILD_DRONES = "buildDrones";
+	private static final int DRONE_BATCH = 10;
 
 	private enum Action {
 		CONSUME, CORRUPT
@@ -83,24 +93,84 @@ class CoreInterfaceDialog extends StoryDialog {
 		}
 		if (!anyCores) dialog.getTextPanel().addPara("There are no AI cores in your cargo.", Misc.getGrayColor());
 
+		addDroneOption(options, fleet.getCargo());
+		for (NexusConstruction way : NexusConstruction.values()) {
+			addNexusOption(options, way, fleet);
+		}
+
 		options.addOption("Close the interface", LEAVE);
 		options.setShortcut(LEAVE, Keyboard.KEY_ESCAPE, false, false, false, true);
 	}
 
+	private void addDroneOption(OptionPanelAPI options, CargoAPI cargo) {
+		int metal = getDroneBatchCost("cacs_metalPerWorkDrone");
+		int machinery = getDroneBatchCost("cacs_machineryPerWorkDrone");
+		options.addOption("Build " + DRONE_BATCH + " work drones (" + metal + " metal, " + machinery
+				+ " heavy machinery)", BUILD_DRONES);
+		options.setEnabled(BUILD_DRONES, cargo.getCommodityQuantity(Commodities.METALS) >= metal
+				&& cargo.getCommodityQuantity(Commodities.HEAVY_MACHINERY) >= machinery);
+	}
+
+	private static int getDroneBatchCost(String settingPerDrone) {
+		return DRONE_BATCH * Global.getSettings().getInt(settingPerDrone);
+	}
+
+	private void addNexusOption(OptionPanelAPI options, NexusConstruction way, CampaignFleetAPI fleet) {
+		SectorEntityToken target = way.findTarget(fleet);
+		boolean build = way == NexusConstruction.BUILD;
+		String kind = build ? "a planet without a Nexus" : "an abandoned station";
+		String place = target == null ? kind : target.getName();
+		options.addOption(build ? "Build a Corrupted Nexus beside " + place
+				: "Convert " + place + " into a Corrupted Nexus", way);
+
+		StringBuilder tooltip = new StringBuilder();
+		for (Map.Entry<String, Integer> item : way.getCost().entrySet()) {
+			tooltip.append(tooltip.length() == 0 ? "Takes " : ", ");
+			tooltip.append(item.getValue()).append(" ").append(getName(item.getKey()));
+		}
+		tooltip.append(".");
+		if (target == null) {
+			tooltip.append(" Move closer to ").append(kind).append(" first.");
+		} else if (!way.canAfford(fleet.getCargo())) {
+			tooltip.append(" You don't have all of it.");
+		}
+		options.setEnabled(way, target != null && way.canAfford(fleet.getCargo()));
+		options.setTooltip(way, tooltip.toString());
+	}
+
 	@Override
 	public void optionSelected(String optionText, Object optionData) {
-		if (!(optionData instanceof Choice)) {
+		if (optionData instanceof Choice) {
+			Choice choice = (Choice) optionData;
+			if (choice.action == Action.CONSUME) {
+				consume(choice.coreId);
+			} else {
+				corrupt(choice.coreId);
+			}
+		} else if (optionData instanceof NexusConstruction) {
+			foundNexus((NexusConstruction) optionData);
+		} else if (BUILD_DRONES.equals(optionData)) {
+			buildDrones();
+		} else {
 			dialog.dismiss();
 			return;
 		}
-		Choice choice = (Choice) optionData;
-		if (choice.action == Action.CONSUME) {
-			consume(choice.coreId);
-		} else {
-			corrupt(choice.coreId);
-		}
 		showState();
 		showOptions();
+	}
+
+	private void foundNexus(NexusConstruction way) {
+		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
+		CorruptedNexus nexus = way.pay(fleet, way.findTarget(fleet));
+		addLine("The beta core unfolds into the frame. A Corrupted Nexus now holds %s.", nexus.getSystemName());
+	}
+
+	private void buildDrones() {
+		CargoAPI cargo = Global.getSector().getPlayerFleet().getCargo();
+		cargo.removeCommodity(Commodities.METALS, getDroneBatchCost("cacs_metalPerWorkDrone"));
+		cargo.removeCommodity(Commodities.HEAVY_MACHINERY, getDroneBatchCost("cacs_machineryPerWorkDrone"));
+		cargo.addCommodity(Drones.WORK_DRONE, DRONE_BATCH);
+		addLine("%s work drones are ready.", "" + DRONE_BATCH);
 	}
 
 	private void consume(String coreId) {

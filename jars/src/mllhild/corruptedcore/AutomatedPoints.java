@@ -6,7 +6,9 @@ import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
-/** The points that limit how many corrupted ships the player can keep at full combat readiness. */
+import mllhild.corruptedcore.nexus.Nexuses;
+
+/** The points that limit how many corrupted ships the player can keep at normal combat readiness. */
 public final class AutomatedPoints {
 
 	/** Dynamic stat that skills use to raise the budget. */
@@ -14,7 +16,7 @@ public final class AutomatedPoints {
 	/** Dynamic stat that skills use to lower the multiplier of installed cores. */
 	public static final String CORE_MULTIPLIER_MOD = "cacs_core_multiplier";
 
-	private static final String CACHE_KEY = "cacs_max_readiness";
+	private static final String CACHE_KEY = "cacs_readiness_share";
 
 	private AutomatedPoints() {
 	}
@@ -22,7 +24,8 @@ public final class AutomatedPoints {
 	public static int getBudget() {
 		MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
 		float base = Global.getSettings().getFloat("cacs_startingShipPoints")
-				+ (stats.getLevel() - 1) * Global.getSettings().getFloat("cacs_shipPointsPerLevel");
+				+ (stats.getLevel() - 1) * Global.getSettings().getFloat("cacs_shipPointsPerLevel")
+				+ Nexuses.getShipPoints();
 		return Math.round(stats.getDynamic().getMod(BUDGET_MOD).computeEffective(base));
 	}
 
@@ -49,14 +52,17 @@ public final class AutomatedPoints {
 		return used;
 	}
 
-	/** Budget divided by use, from 0 to 1. The cache is cleared whenever the game updates the fleet. */
-	public static float getMaxReadiness(FleetDataAPI fleet) {
+	/**
+	 * The part of normal combat readiness that ships can reach: budget divided by use, from 0 to 1. The cache is
+	 * cleared whenever the game updates the fleet.
+	 */
+	public static float getReadinessShare(FleetDataAPI fleet) {
 		Float cached = (Float) fleet.getCacheClearedOnSync().get(CACHE_KEY);
 		if (cached != null) return cached;
 
 		int used = getUsed(fleet);
-		float readiness = used <= 0 ? 1f : Math.min(1f, (float) getBudget() / used);
-		fleet.getCacheClearedOnSync().put(CACHE_KEY, readiness);
-		return readiness;
+		float share = used <= 0 ? 1f : Math.min(1f, (float) getBudget() / used);
+		fleet.getCacheClearedOnSync().put(CACHE_KEY, share);
+		return share;
 	}
 }

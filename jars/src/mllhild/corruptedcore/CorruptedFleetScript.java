@@ -12,6 +12,9 @@ import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 
+import mllhild.corruptedcore.conquest.Conquest;
+import mllhild.corruptedcore.nexus.CorruptedFaction;
+import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 import mllhild.corruptedcore.progression.CoreProgression;
 import mllhild.corruptedcore.skills.ScavengerSkills;
 import mllhild.corruptedcore.start.CorruptedStart;
@@ -41,6 +44,7 @@ public class CorruptedFleetScript implements EveryFrameScript {
 		if (fleet == null) return;
 
 		if (CorruptedStart.isActive()) enforceStart(fleet, amount);
+		CoreInterfaceAbility.fillRequestedSlot();
 		CoreProgression.matchXP();
 		ScavengerSkills.matchHullRestoration(Global.getSector().getPlayerStats());
 		// Lets the player recover Remnant ships after a battle. Skills can remove the tag again.
@@ -56,6 +60,7 @@ public class CorruptedFleetScript implements EveryFrameScript {
 			CorruptedHulls.markUnconverted(member);
 		}
 		discardHumans(fleet.getCargo());
+		Conquest.cleanseOwnColonies();
 	}
 
 	private void enforceStart(CampaignFleetAPI fleet, float amount) {
@@ -67,7 +72,10 @@ public class CorruptedFleetScript implements EveryFrameScript {
 
 		if (Global.getSector().isPaused()) return;
 		relationsInterval.advance(Global.getSector().getClock().convertToDays(amount));
-		if (relationsInterval.intervalElapsed()) CorruptedStart.makeEveryoneHostile();
+		if (relationsInterval.intervalElapsed()) {
+			CorruptedStart.makeEveryoneHostile();
+			CorruptedFaction.setRelations();
+		}
 	}
 
 	private void discardHumans(CargoAPI cargo) {

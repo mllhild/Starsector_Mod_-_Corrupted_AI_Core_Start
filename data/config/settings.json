@@ -17,6 +17,53 @@
 	"cacs_droneLossReductionPercent":75,
 	"cacs_raidStrengthPercent":50,
 
+	# Building work drones in the Core Interface
+	"cacs_metalPerWorkDrone":5,
+	"cacs_machineryPerWorkDrone":1,
+
+	# Materials for a Corrupted Nexus. A beta core is always needed as well.
+	"cacs_build_metals":4000,
+	"cacs_build_rare_metals":300,
+	"cacs_build_heavy_machinery":300,
+	"cacs_build_hand_weapons":300,
+	"cacs_convert_metals":0,
+	"cacs_convert_rare_metals":50,
+	"cacs_convert_heavy_machinery":50,
+	"cacs_convert_hand_weapons":150,
+
+	# What one Corrupted Nexus gives
+	"cacs_shipPointsPerNexus":20,
+	"cacs_creditsPerNexus":40000,
+	"cacs_productionPerNexus":50000,
+	"cacs_productionMonthsStored":10,
+	"cacs_marineDronesPerMonth":40,
+	"cacs_workDronesPerMonth":20,
+	"cacs_workDronesStored":200,
+
+	# Goods per month: a base amount, plus an amount for each deposit level (1 for the poorest, up to 4 or 5)
+	"cacs_nexusBaseSupplies":60,
+	"cacs_nexusBaseFuel":60,
+	"cacs_suppliesPerOrganics":40,
+	"cacs_fuelPerVolatiles":60,
+	"cacs_metalPerOre":100,
+	"cacs_transplutonicsPerRareOre":20,
+
+	# Fleets that guard a Nexus. Sizes are in the base game's fleet points.
+	"cacs_guardFleetsPerNexus":3,
+	"cacs_guardFleetMinPoints":60,
+	"cacs_guardFleetMaxPoints":130,
+
+	# Nexus Dominion skills
+	"cacs_rapidAssemblyPercent":25,
+	"cacs_deepExtractionPercent":25,
+	"cacs_droneFoundryStoragePercent":50,
+	"cacs_endlessLaborStoragePercent":50,
+	"cacs_rootedDefensesPercent":25,
+	"cacs_falseLedgersPercent":25,
+	"cacs_parasiticConstructionPercent":50,
+	"cacs_perfectReplicationPercent":20,
+	"cacs_chorusPointsPerNexus":30,
+
 	"graphics":{
 		"cacs_portraits":{
 			"player":"graphics/cacs/portraits/player.png",
