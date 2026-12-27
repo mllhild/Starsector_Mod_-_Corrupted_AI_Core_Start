@@ -14,9 +14,11 @@ import com.fs.starfarer.api.impl.campaign.ids.Conditions;
 import com.fs.starfarer.api.impl.campaign.shared.SharedData;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI.TooltipCreator;
+import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.Drones;
 import mllhild.corruptedcore.skills.NexusSkills;
+import mllhild.corruptedcore.voice.Notice;
 
 /** What the Nexuses make each month. */
 public class NexusEconomy implements EconomyTickListener, TooltipCreator {
@@ -50,8 +52,9 @@ public class NexusEconomy implements EconomyTickListener, TooltipCreator {
 	public void reportEconomyMonthEnd() {
 		if (Nexuses.getCount() == 0) return;
 		runMonth();
-		Global.getSector().getCampaignUI().addMessage("Your Corrupted Nexuses finished a month of production. "
-				+ "Ships and weapons worth " + String.format("%,d", Nexuses.getCapacity()) + " credits can be ordered.");
+		Notice.send("production cycle complete // begin again // begin again",
+				"Your Corrupted Nexuses have delivered this month's goods and drones to their storage.",
+				"You can order ships and weapons worth " + Misc.getDGSCredits(Nexuses.getCapacity()) + ".");
 	}
 
 	/** Everything a month brings except the credits, which the game pays out through the monthly report. */

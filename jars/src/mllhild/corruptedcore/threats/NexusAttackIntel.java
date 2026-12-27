@@ -71,6 +71,7 @@ public class NexusAttackIntel extends GenericRaidFGI {
 				+ getTargetSystem().getNameWithLowercaseTypeShort() + ".", opad);
 		label.setHighlight(getFaction().getPersonNamePrefix(), "Corrupted Nexus");
 		label.setHighlightColors(getFaction().getBaseUIColor(), raidAction.getSystemNameHighlightColor());
+		info.addPara("they are bringing fire to the Nexus // it asks: will it hurt? // reply: [calculating]", opad);
 	}
 
 	@Override

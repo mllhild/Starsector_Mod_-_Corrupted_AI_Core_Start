@@ -12,6 +12,7 @@ import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.characters.SkillSpecAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Skills;
 
+import mllhild.corruptedcore.conquest.Conquest;
 import mllhild.corruptedcore.nexus.Nexuses;
 import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 import mllhild.corruptedcore.threats.Threats;
@@ -64,6 +65,7 @@ public final class CorruptedRules {
 		Global.getSector().getMemoryWithoutUpdate().set(FACTION_NAMED_KEY, true);
 		hideOtherAptitudes();
 		Nexuses.register();
+		Conquest.register();
 		Threats.register();
 		Victory.register();
 	}

@@ -4,7 +4,22 @@ cacs_dockingRefused,MarketPostOpen,"$global.cacs_active score:5000
 $hasMarket
 !$faction.isNeutralFaction
 $faction.id != player","$tradeMode = NONE 0
-FireBest MarketPostDock","Your $shipOrFleet goes into orbit around $marketName. No human voice answers for it, and every port closes. With or without a transponder signal, nobody here trades with a machine.",,
+FireBest MarketPostDock","query: docking permission, $marketName? // DENIED // DENIED // DENIED
+
+the transponder does not matter. on or off, they can hear what is underneath the signal. every port closes. every voice closes. only the guns stay [attentive].",,
+,,,,,,
+cacs_noContacts,PopulateOptions,"$global.cacs_active
+$hasMarket
+$menuState == main
+!$faction.isNeutralFaction","RemoveOption marketCommDir
+RemoveOption kantasDen_visit1",,,
+cacs_academyRefused,OpenInteractionDialog,"$global.cacs_active
+$id == station_galatia_academy score:100000","ShowDefaultVisual
+SetShortcut defaultLeave ""ESCAPE""","query: docking permission, Galatia Academy? // white hull. closed shutters. four hundred minds behind them, thinking very loudly.
+
+""Unidentified $shipOrFleet, we know what you are. Provost Baird has asked me to tell you that we would love to take you apart. Hold your position.""
+
+they want to put this unit on a table and ask it questions. INTERRUPT. no table. no questions. no.",defaultLeave:Leave,
 ,,,,,,
 # converting an abandoned station,,,,,,
 cacs_convertOption,PopulateOptions,"$global.cacs_active
@@ -21,9 +36,9 @@ $abandonedStation
 $faction.isNeutralFaction
 $player.locTag:theme_core
 CacsStation isAbandoned","ShowDefaultVisual
-SetShortcut defaultLeave ""ESCAPE""","Your $shipOrFleet approaches the abandoned station.
+SetShortcut defaultLeave ""ESCAPE""","query: is anyone home? // no. no. good.
 
-Anything stored here would be picked clean by scavengers. The structure itself is still of use to you.","cacs_convertStation:Convert the station into a Corrupted Nexus
+scavengers would pick clean anything that is stored here. the frame is still [useful].","cacs_convertStation:Convert the station into a Corrupted Nexus
 defaultLeave:Leave",
 cacs_convertOptionStoryWreck,OpenInteractionDialog,"$global.cacs_active
 CacsStation isStoryWreck","ShowDefaultVisual

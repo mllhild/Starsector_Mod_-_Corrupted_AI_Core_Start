@@ -2,7 +2,7 @@
 
 A [Starsector](https://fractalsoftworks.com/) mod that adds a custom start to Nexerelin. You are not a captain. You are an AI core that a dying Remnant Nexus built wrong, and everyone wants you gone.
 
-Version 0.9.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
+Version 0.10.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
 
 ## Installing
 
@@ -17,7 +17,7 @@ Other starts and saves are not affected by the mod. Don't remove it from a save 
 
 **Escape first.** You begin beside a damaged Remnant Nexus with a Glimmer, two Lumens and 40 work drones. Hunters are on their way. Reach a jump point.
 
-**Live off salvage.** Every faction is hostile and every port is closed to you, so fuel and supplies come from wrecks, raids and later your own Nexuses. Work drones do the work of crew and heavy machinery. You can build more of them in the Core Interface.
+**Live off salvage.** Every faction is hostile and every port is closed to you, the Galatia Academy and Kanta's Den included, so fuel and supplies come from wrecks, raids and later your own Nexuses. Work drones do the work of crew and heavy machinery. You can build more of them in the Core Interface.
 
 **Eat AI cores.** You gain no experience. The Core Interface on your ability bar consumes AI cores to raise your level, up to 20. Each level gives a skill point for one of four new skill trees, two story points and more Automated Ship Points.
 
@@ -37,7 +37,7 @@ Other starts and saves are not affected by the mod. Don't remove it from a save 
 
 The last two need a corrupted beta or alpha core. The planet's deposits decide which goods it makes.
 
-**Conquer colonies.** Marine drones fight Nexerelin's ground battles. A colony you win is destroyed, and its station is left for you to convert.
+**Conquer colonies.** Marine drones fight Nexerelin's ground battles. A colony you win is destroyed, and its station is left for you to convert. The core has something to say about every colony and every Nexus, and it gets worse each time.
 
 **Expect visitors.** Omega starts to hunt you when you destroy a Remnant Nexus or capital ship, meet Omega or stranger things, or reach level 10. The Hegemony, Tri-Tachyon and the Knights of Ludd attack your Nexuses near the core worlds. Destroying an Omega ship opens the gates for you.
 
@@ -53,11 +53,15 @@ The last two need a corrupted beta or alpha core. The planet's deposits decide w
 
 All numbers are in `data/config/settings.json`, with a comment for each group. Changes apply the next time you start the game, also to old saves.
 
+## Changing texts and pictures
+
+The core's monologues are in `data/strings/strings.json`. Each has its own picture in `graphics/cacs/illustrations/` with the same name, for example `colony_3.png`. To use another picture, replace the file with one of 480 by 300 pixels.
+
 ## For testers
 
 With Console Commands installed, `corrupted <command>` jumps to the situation you want to test. `help corrupted` lists the commands.
 
-The play tests of each build step are in `Planning/`. The newest are [Release-tests.md](Planning/Release-tests.md) and [Victory-tests.md](Planning/Victory-tests.md).
+The play tests of each build step are in `Planning/`. The newest are [Voice-tests.md](Planning/Voice-tests.md) and [Release-tests.md](Planning/Release-tests.md).
 
 ## Building
 

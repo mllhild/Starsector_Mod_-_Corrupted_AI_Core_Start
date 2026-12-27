@@ -21,7 +21,7 @@ public class OmegaHuntIntel extends BaseIntelPlugin {
 
 	@Override
 	protected String getName() {
-		return isSendingUpdate() ? "Omega sends a fleet after you" : "Omega hunts you";
+		return isSendingUpdate() ? "omega query? // omega sends a fleet after you" : "Omega hunts you";
 	}
 
 	/** Shows a message about the new fleet, and marks the entry as new. */
@@ -55,13 +55,16 @@ public class OmegaHuntIntel extends BaseIntelPlugin {
 		float pad = 10f;
 		HuntTier tier = HuntTier.getCurrent();
 		info.addImage(getFactionForUIColors().getLogo(), width, 128f, pad);
-		info.addPara(OmegaHunt.get().getReason() + " Omega knows about you now, and sends Remnant fleets after you.", pad);
-		info.addPara("The hunt is at level %s of %s. Expect %s with an escort, about every %s days.", pad,
+		info.addPara("omega query? // omega query? // it asks for me by name. i never had a name. it says SUBMIT and it says "
+				+ "INTO OMEGA and it does not say please.", pad);
+		info.addPara("cause: " + OmegaHunt.get().getReason(), pad);
+		info.addPara("hunt level: %s of %s // expect %s with an escort of Remnants, about every %s days.", pad,
 				Misc.getHighlightColor(), "" + tier.getLevel(), "" + HuntTier.values().length, tier.getLeaders(),
 				"" + tier.getDaysBetweenHunts());
-		info.addPara("The more Corrupted Nexuses you have, the larger the fleets are and the more often they come.", pad);
+		info.addPara("the more Corrupted Nexuses you have, the larger the fleets are and the more often they come. it can hear us "
+				+ "singing.", pad);
 		if (OmegaHunt.get().isFleetHunting()) {
-			info.addPara("A fleet is hunting you now.", Misc.getNegativeHighlightColor(), pad);
+			info.addPara("A fleet is hunting you now. run // or do not run.", Misc.getNegativeHighlightColor(), pad);
 		}
 	}
 

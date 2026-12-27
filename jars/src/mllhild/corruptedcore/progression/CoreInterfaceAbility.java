@@ -77,13 +77,13 @@ public class CoreInterfaceAbility extends BaseDurationAbility {
 	@Override
 	public void createTooltip(TooltipMakerAPI tooltip, boolean expanded) {
 		tooltip.addTitle(spec.getName());
-		tooltip.addPara("Consume AI cores to gain levels, or corrupt them so they can command ships. Also builds "
-				+ "Corrupted Nexuses and work drones.", 10f);
+		tooltip.addPara("the place where the other cores go // consume them to gain levels, or corrupt them so that "
+				+ "they can command ships. also builds Corrupted Nexuses and work drones.", 10f);
 		if (Global.CODEX_TOOLTIP_MODE) return;
 		if (CoreProgression.isAtMaxLevel()) {
-			tooltip.addPara("You are at the maximum level.", 10f);
+			tooltip.addPara("growth: [complete] // you are at the maximum level.", 10f);
 		} else {
-			tooltip.addPara("%s of %s points towards the next level.", 10f, Misc.getHighlightColor(),
+			tooltip.addPara("growth: %s of %s points towards the next level.", 10f, Misc.getHighlightColor(),
 					"" + CoreProgression.getPoints(), "" + CoreProgression.getPointsForNextLevel());
 		}
 	}

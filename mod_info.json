@@ -2,7 +2,7 @@
 	"id":"mllhild_corruptedcore",
 	"name":"Corrupted AI Core Start",
 	"author":"mllhild",
-	"version":"0.9.0",
+	"version":"0.10.0",
 	"description":"Adds a Nexerelin custom start as a corrupted AI core. Eat other cores to grow, turn stations into Corrupted Nexuses, and silence a Sector where everyone is your enemy. Other starts are not affected.",
 	"gameVersion":"0.98.5a-RC9",
 	"jars":["jars/corruptedcore.jar"],

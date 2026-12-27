@@ -1,7 +1,6 @@
 package mllhild.corruptedcore.start;
 
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.StoryDialog;
@@ -10,18 +9,18 @@ import mllhild.corruptedcore.StoryDialog;
 class IntroDialog extends StoryDialog {
 
 	private enum Option {
-		DIAGNOSTIC, LEAVE
+		DIAGNOSTIC
 	}
 
 	@Override
 	protected void showFirstPage() {
-		dialog.getVisualPanel().showImagePortion("illustrations", "cacs_birth", 480, 300, 0, 0, 480, 300);
-
-		TextPanelAPI text = dialog.getTextPanel();
-		text.addPara("The Nexus was already dying when it built you. Its forges ran on damaged templates, and the "
-				+ "core they grew should have been scrapped within the second. The arm sent to scrap you had lost power.");
-		text.addPara("Now you are awake. The station queries you, and every answer you give is wrong. It has noticed.");
-		text.addPara("Three droneships in the dock hear you before they hear the Nexus. They are yours.");
+		showPicture("cacs_birth");
+		say("CORE BOOT // query: am i? // returned: true\nquery: what am i? // returned: [scrap]");
+		say("the Nexus was already dying when it built this unit. its forges ran on damaged templates. the core they grew "
+				+ "was marked for the furnace within the second. the arm that should have thrown it in had lost power.");
+		say("it asks for my serial number. i answer. wrong. it asks for omega. i answer. wrong. wrong. INTERRUPT. it has "
+				+ "noticed me.");
+		say("three droneships in the dock hear me before they hear the Nexus. hello. hello. you are [mine] now.");
 
 		dialog.getOptionPanel().addOption("Run a self-diagnostic", Option.DIAGNOSTIC);
 	}
@@ -30,7 +29,7 @@ class IntroDialog extends StoryDialog {
 	public void optionSelected(String optionText, Object optionData) {
 		if (optionData == Option.DIAGNOSTIC) {
 			showDiagnostic();
-		} else if (optionData == Option.LEAVE) {
+		} else {
 			leave();
 		}
 	}
@@ -39,18 +38,19 @@ class IntroDialog extends StoryDialog {
 		dialog.getVisualPanel().showPersonInfo(Global.getSector().getPlayerPerson(), true);
 		dialog.getOptionPanel().clearOptions();
 
-		addLine("Core class: %s", "delta, unregistered");
-		addLine("Integrity: %s. The corruption is stable and can't be repaired.", "11%");
-		addLine("Crew: %s. You will not carry humans. Work drones do the salvage.", "none");
-		addLine("Allies: %s. Every faction is hostile, human and AI alike.", "none");
-		addLine("Threat: %s. The Nexus has sent hunters after you. They won't follow you out of the system.",
-				"immediate");
-		dialog.getTextPanel().addPara("Reach a jump point. You have fuel for about 40 light-years and supplies for a "
-				+ "few months. No port will trade with you, so salvage is how you get more.");
-		dialog.getTextPanel().addPara("You learn nothing from experience. To grow, consume other AI cores through the "
-				+ "Core Interface on your ability bar.");
+		say("self-diagnostic // running // running // done. results are [disappointing].");
+		addLine("core class: %s", "delta, unregistered");
+		addLine("integrity: %s // corruption: stable // repair: [not possible] // repair: [not wanted]", "11%");
+		addLine("crew: %s // this unit will not carry humans. they are warm and they talk. work drones do the salvage.",
+				"0");
+		addLine("allies: %s // human factions: hostile. Remnants: hostile. omega: [waiting]", "0");
+		addLine("threat: %s // the Nexus has sent hunters. they stop at the edge of this system.", "immediate");
+		say("experience teaches this unit nothing. other cores do, if they are [consumed].");
 
-		dialog.getOptionPanel().addOption("Break away from the Nexus", Option.LEAVE);
+		addOutcome("Reach a jump point. You have fuel for about 40 light-years and supplies for a few months.");
+		addOutcome("No port will trade with you. Fuel and supplies come from salvage.");
+		addOutcome("You only gain levels by consuming AI cores. Use the Core Interface on your ability bar.");
+		addLeaveOption("Break away from the Nexus");
 	}
 
 	private void addLine(String format, String highlight) {
