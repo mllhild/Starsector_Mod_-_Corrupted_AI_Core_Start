@@ -1,0 +1,15 @@
+{
+	"id":"mllhild_corruptedcore",
+	"name":"Corrupted AI Core Start (prototype)",
+	"author":"mllhild",
+	"version":"0.1.0",
+	"description":"Test build. Checks corrupted ships, core officers, drones and skill hiding. Use a throwaway save.",
+	"gameVersion":"0.98.5a-RC9",
+	"jars":["jars/corruptedcore.jar"],
+	"modPlugin":"mllhild.corruptedcore.CorruptedCoreModPlugin",
+	"dependencies":[
+		{"id":"aaacrew_replacer", "name":"Crew Replacer"},
+		{"id":"lw_lazylib", "name":"LazyLib"},
+		{"id":"lw_console", "name":"Console Commands"}
+	]
+}

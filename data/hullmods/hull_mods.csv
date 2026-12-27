@@ -1,0 +1,2 @@
+name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hiddenEverywhere,cost_frigate,cost_dest,cost_cruiser,cost_capital,script,desc,short,sModDesc,sprite
+Corrupted,cacs_corrupted,,,,,,,,TRUE,,0,0,0,0,mllhild.corruptedcore.hullmods.CorruptedTrait,"This ship's control systems have been overwritten by a corrupted AI core. It does not require - and cannot take on - any human crew. Only the corrupted core itself, or another corrupted core, can command it.",Crewless. Commanded only by corrupted AI cores.,,graphics/hullmods/automated.png

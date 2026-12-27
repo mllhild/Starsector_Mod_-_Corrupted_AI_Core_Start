@@ -1,0 +1,14 @@
+{
+	"id":"cacs_swarm_protocols",
+	"governingAptitude":"cacs_corruption",
+	"scope":"ALL_COMBAT_SHIPS",
+	"effectGroups":[
+		{
+			"requiredSkillLevel":1,
+			"effectBasedOnLevel":false,
+			"effects":[
+				{"type":"ALL_SHIPS_IN_FLEET", "script":"com.fs.starfarer.api.impl.campaign.skills.TacticalDrills$Level1"}
+			]
+		}
+	]
+}

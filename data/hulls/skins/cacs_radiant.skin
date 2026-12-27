@@ -1,0 +1,10 @@
+{
+	"baseHullId":"radiant",
+	"skinHullId":"cacs_radiant",
+	"hullName":"Corrupted Radiant",
+	"descriptionId":"radiant",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cacs_corrupted"]
+}

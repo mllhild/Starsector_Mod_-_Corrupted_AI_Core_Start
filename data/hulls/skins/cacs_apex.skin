@@ -1,0 +1,10 @@
+{
+	"baseHullId":"apex",
+	"skinHullId":"cacs_apex",
+	"hullName":"Corrupted Apex",
+	"descriptionId":"apex",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cacs_corrupted"]
+}

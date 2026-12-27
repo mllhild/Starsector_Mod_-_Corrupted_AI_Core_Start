@@ -1,0 +1,48 @@
+package mllhild.corruptedcore;
+
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.ShipVariantAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.loading.VariantSource;
+import com.fs.starfarer.api.util.Misc;
+
+/** Swaps Remnant hulls for their corrupted versions, which are defined in data/hulls/skins. */
+public final class CorruptedHulls {
+
+	public static final String TRAIT = "cacs_corrupted";
+	private static final String PREFIX = "cacs_";
+
+	private static final Set<String> REMNANT_HULLS = new HashSet<String>(Arrays.asList(
+			"lumen", "glimmer", "fulgent", "scintilla", "brilliant", "apex", "nova", "radiant"));
+
+	private CorruptedHulls() {
+	}
+
+	public static boolean isCorrupted(FleetMemberAPI member) {
+		return member.getVariant().hasHullMod(TRAIT);
+	}
+
+	/** Returns the id of the corrupted version, or null if this hull has none. Damaged (D) hulls stay damaged. */
+	static String getCorruptedHullId(String hullId) {
+		boolean damaged = hullId.endsWith(Misc.D_HULL_SUFFIX);
+		String base = damaged ? hullId.substring(0, hullId.length() - Misc.D_HULL_SUFFIX.length()) : hullId;
+		if (!REMNANT_HULLS.contains(base)) return null;
+		return PREFIX + base + (damaged ? Misc.D_HULL_SUFFIX : "");
+	}
+
+	/** Returns true if the ship was changed. */
+	public static boolean corrupt(FleetMemberAPI member) {
+		String id = getCorruptedHullId(member.getHullId());
+		if (id == null) return false;
+
+		ShipVariantAPI variant = member.getVariant().clone();
+		variant.setSource(VariantSource.REFIT);
+		variant.setHullSpecAPI(Global.getSettings().getHullSpec(id));
+		member.setVariant(variant, false, true);
+		return true;
+	}
+}

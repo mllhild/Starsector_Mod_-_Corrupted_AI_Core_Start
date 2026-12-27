@@ -1,0 +1,2 @@
+id,name,color,description,order,effect_skill_id,sound1,sound2,sound3,sound4,sound5,sound_story,elite_overlay,elite_overlay_medium,elite_overlay_small
+cacs_corruption,Corruption,"200,60,120,255",Skills of a corrupted AI core.,50,cacs_aptitude_corruption,technology1,technology2,technology3,technology4,technology5,ui_char_spent_story_point_technology,graphics/icons/skills/elite_technology.png,graphics/icons/skills/elite_technology48.png,graphics/icons/skills/elite_technology32.png

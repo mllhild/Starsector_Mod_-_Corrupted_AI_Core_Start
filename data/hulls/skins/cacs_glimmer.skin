@@ -1,0 +1,10 @@
+{
+	"baseHullId":"glimmer",
+	"skinHullId":"cacs_glimmer",
+	"hullName":"Corrupted Glimmer",
+	"descriptionId":"glimmer",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cacs_corrupted"]
+}

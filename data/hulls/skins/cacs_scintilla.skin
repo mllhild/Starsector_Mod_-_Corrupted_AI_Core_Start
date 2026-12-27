@@ -1,0 +1,10 @@
+{
+	"baseHullId":"scintilla",
+	"skinHullId":"cacs_scintilla",
+	"hullName":"Corrupted Scintilla",
+	"descriptionId":"scintilla",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cacs_corrupted"]
+}

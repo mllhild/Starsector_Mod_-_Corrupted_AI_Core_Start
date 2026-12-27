@@ -1,0 +1,9 @@
+{
+	"graphics":{
+		"cacs_portraits":{
+			"alpha":"graphics/cacs/portraits/alpha.png",
+			"beta":"graphics/cacs/portraits/beta.png",
+			"gamma":"graphics/cacs/portraits/gamma.png"
+		}
+	}
+}
