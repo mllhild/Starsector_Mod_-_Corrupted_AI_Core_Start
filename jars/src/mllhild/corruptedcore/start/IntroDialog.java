@@ -3,6 +3,7 @@ package mllhild.corruptedcore.start;
 import com.fs.starfarer.api.Global;
 
 import mllhild.corruptedcore.StoryDialog;
+import mllhild.corruptedcore.uaf.Neukos;
 import mllhild.corruptedcore.voice.Texts;
 
 /** Two pages shown once when the start begins: what happened, then the state of the player's core. */
@@ -12,11 +13,17 @@ class IntroDialog extends StoryDialog {
 		DIAGNOSTIC
 	}
 
+	private final Origin origin;
+
+	IntroDialog(Origin origin) {
+		this.origin = origin;
+	}
+
 	@Override
 	protected void showFirstPage() {
-		showPicture("cacs_birth");
-		say("intro");
-		dialog.getOptionPanel().addOption(Texts.get("intro.next"), Option.DIAGNOSTIC);
+		showPicture(origin.introPicture);
+		say(origin.introText);
+		dialog.getOptionPanel().addOption(Texts.get(origin.introText + ".next"), Option.DIAGNOSTIC);
 	}
 
 	@Override
@@ -32,10 +39,13 @@ class IntroDialog extends StoryDialog {
 		dialog.getVisualPanel().showPersonInfo(Global.getSector().getPlayerPerson(), true);
 		dialog.getOptionPanel().clearOptions();
 
-		say("intro.diagnostic");
-		addOutcome(Texts.get("intro.escape"));
-		addOutcome(Texts.get("intro.salvage"));
-		addOutcome(Texts.get("intro.levels"));
-		addLeaveOption(Texts.get("intro.leave"));
+		say(origin.introText + ".diagnostic");
+		addOutcome(Texts.get(origin.introText + ".escape"));
+		addOutcome(Texts.get(origin.introText + ".salvage"));
+		addOutcome(Texts.get(origin.introText + ".levels"));
+		if (origin == Origin.NEUKO) {
+			addOutcome(Texts.get("neukoIntro.skills", "skills", Neukos.getPlayerSkillNames()));
+		}
+		addLeaveOption(Texts.get(origin.introText + ".leave"));
 	}
 }

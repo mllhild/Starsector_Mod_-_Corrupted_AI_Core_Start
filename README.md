@@ -2,7 +2,7 @@
 
 A [Starsector](https://fractalsoftworks.com/) mod that adds a custom start to Nexerelin. You are not a captain. You are an AI core that a dying Remnant Nexus built wrong, and everyone wants you gone.
 
-Version 0.12.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
+Version 0.13.0, for game version 0.98.5a. The first start, "Corrupted AI core", is complete, but its balance has not been tested over a full campaign. The second one, "Corrupted Neuko core", is being built and only has its opening so far.
 
 ## Installing
 
@@ -47,9 +47,19 @@ The last two need a corrupted beta or alpha core. The planet's deposits decide w
 
 **Win** by leaving no human colony and no free Remnant Nexus in the Sector. The intel tab "Corrupted" shows your Nexuses, your enemies and what is left to destroy.
 
+## The corrupted Neuko
+
+With the United Aurora Federation mod, Nexerelin's custom starts also list "Corrupted Neuko core". Most of the rules above apply to it too. These are different:
+
+- You begin in a system without a star, deep in the Abyss south of the Federation, among the wrecks of your fleet. Nobody hunts you there. The Abyss slows you half as much as other fleets.
+- Your ships are three damaged Automata frigates. Automata ships that you build or recover are corrupted by themselves, like Remnants.
+- You have two Neuko skills instead of the first skill point.
+- You can only build what is in the Federation's normal Automata blueprint package. Destroying a damaged Remnant Nexus teaches you the corrupted Remnant frigates and destroyers, and an intact one teaches you all of them. The first one also teaches you the Remnants' weapons and fighters.
+- Meeting Shrouded Dwellers does not start the Omega hunt.
+
 ## Known limits
 
-- Automated ships from other mods, the Guardian and the Onslaught Mk.I keep the base game's automated trait, so corrupted cores can't command them.
+- Automated ships from other mods (except the Automata in the corrupted Neuko start), the Guardian and the Onslaught Mk.I keep the base game's automated trait, so corrupted cores can't command them.
 - Mods that change the skill screen, officers or salvage may conflict with this start.
 - PatchLib is not needed.
 
@@ -65,7 +75,7 @@ All numbers are in `data/config/settings.json`, with a comment for each group. C
 
 With Console Commands installed, `corrupted <command>` jumps to the situation you want to test. `help corrupted` lists the commands.
 
-The play tests of each build step are in `Planning/`. The newest are [UAF-tests.md](Planning/UAF-tests.md) and [Release-tests.md](Planning/Release-tests.md).
+The play tests of each build step are in `Planning/`. The newest are [Neuko-start-tests.md](Planning/Neuko-start-tests.md) and [Release-tests.md](Planning/Release-tests.md).
 
 ## Building
 

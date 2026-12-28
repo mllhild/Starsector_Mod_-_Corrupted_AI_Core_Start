@@ -41,7 +41,9 @@ import mllhild.corruptedcore.nexus.NexusConstruction;
 import mllhild.corruptedcore.nexus.NexusEconomy;
 import mllhild.corruptedcore.nexus.Nexuses;
 import mllhild.corruptedcore.progression.CoreProgression;
+import mllhild.corruptedcore.start.Blueprints;
 import mllhild.corruptedcore.start.CorruptedStart;
+import mllhild.corruptedcore.start.Origin;
 import mllhild.corruptedcore.threats.Gates;
 import mllhild.corruptedcore.threats.NexusAttacks;
 import mllhild.corruptedcore.threats.OmegaHunt;
@@ -81,6 +83,7 @@ public class CorruptedCommand implements BaseCommand {
 		if ("hunt".equals(parts[0])) return hunt();
 		if ("attack".equals(parts[0])) return attack();
 		if ("endgame".equals(parts[0])) return endgame();
+		if ("blueprints".equals(parts[0])) return blueprints();
 		if ("voice".equals(parts[0])) return voice();
 		if ("status".equals(parts[0])) return status();
 		return CommandResult.BAD_SYNTAX;
@@ -272,6 +275,19 @@ public class CorruptedCommand implements BaseCommand {
 		return CommandResult.SUCCESS;
 	}
 
+	/** The first time like a destroyed damaged Nexus, the second time like an intact one. */
+	private CommandResult blueprints() {
+		if (!CorruptedRules.isActive()) return rulesAreOff();
+		if (Blueprints.learnFromNexus(true)) {
+			Console.showMessage("Learned what a destroyed damaged Remnant Nexus teaches. Use this again for an intact one.");
+		} else if (Blueprints.learnFromNexus(false)) {
+			Console.showMessage("Learned what a destroyed intact Remnant Nexus teaches.");
+		} else {
+			Console.showMessage("There is nothing left to learn from a Remnant Nexus in this save.");
+		}
+		return CommandResult.SUCCESS;
+	}
+
 	private CommandResult voice() {
 		if (!CorruptedStart.isActive()) return rulesAreOff();
 		Texts.load();
@@ -296,6 +312,7 @@ public class CorruptedCommand implements BaseCommand {
 		out.append("Game ").append(Global.getSettings().getVersionString());
 		out.append("\nRules on: ").append(CorruptedRules.isActive());
 		out.append("\nCorrupted core start: ").append(CorruptedStart.isActive())
+				.append(" (").append(CorruptedStart.getOrigin()).append(")")
 				.append(", location: ").append(fleet.getContainingLocation().getName())
 				.append(", factions not hostile: ").append(CorruptedStart.getFactionsNotHostile());
 
@@ -357,7 +374,13 @@ public class CorruptedCommand implements BaseCommand {
 				.append(", story points ").append(stats.getStoryPoints())
 				.append(", combat XP multiplier ").append(Global.getSettings().getFloat("xpGainMult"))
 				.append(", max level ").append(Global.getSettings().getInt("playerMaxLevel"));
+		if (CorruptedStart.getOrigin() == Origin.NEUKO) {
+			out.append("\nHas the Neuko skills ").append(Neukos.getPlayerSkillNames()).append(": ")
+					.append(Neukos.hasPlayerSkills(stats));
+		}
 		out.append("\nShip blueprints: ").append(Global.getSector().getPlayerFaction().getKnownShips());
+		out.append("\nWeapon blueprints: ").append(Global.getSector().getPlayerFaction().getKnownWeapons().size());
+		out.append(", fighter blueprints: ").append(Global.getSector().getPlayerFaction().getKnownFighters().size());
 		out.append("\nUAF turned on: ").append(Neukos.areAvailable());
 		out.append("\nVisible skill trees: ").append(CorruptedRules.getVisibleAptitudes());
 

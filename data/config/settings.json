@@ -4,6 +4,16 @@
 	"cacs_startingSupplies":60,
 	"cacs_startingFuel":120,
 
+	# The corrupted Neuko's start, only with the United Aurora Federation mod. X and Y are on the hyperspace map, whose
+	# southern edge is at -52000.
+	"cacs_neukoStartX":-48000,
+	"cacs_neukoStartY":-53000,
+	# The tanks of the three ships hold 85.
+	"cacs_neukoStartingFuel":85,
+	"cacs_neukoStartingDmods":2,
+	# How much of the Abyss's slowdown the Neuko feels. 100 is the same as for everyone else.
+	"cacs_neukoAbyssSlowdownPercent":50,
+
 	# Levels. A core gives its value in points, and going from level N to N+1 costs N points.
 	"cacs_maxLevel":20,
 	"cacs_storyPointsPerLevel":2,
@@ -147,6 +157,7 @@
 		"illustrations":{
 			# All pictures are 480 by 300 pixels.
 			"cacs_birth":"graphics/cacs/illustrations/birth.png",
+			"cacs_neukoBirth":"graphics/cacs/illustrations/neukoBirth.png",
 			"cacs_respawn":"graphics/cacs/illustrations/respawn.png",
 			"cacs_nexusMenu":"graphics/cacs/illustrations/nexusMenu.png",
 			"cacs_silentStation":"graphics/cacs/illustrations/silentStation.png",

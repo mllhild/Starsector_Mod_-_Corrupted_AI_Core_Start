@@ -24,6 +24,7 @@ This file is both the documentation and the source: the mod reads every text bel
 
 > Tick them off as you go. All of them are in `graphics/cacs/illustrations/`. `birth.png`, the picture of the beginning, is not on the list because it was not one of the placeholders.
 
+- [ ] `neukoBirth.png`: The beginning of the corrupted Neuko
 - [ ] `respawn.png`: Total loss
 - [ ] `colony_1.png`: Destroyed colony 1
 - [ ] `colony_2.png`: Destroyed colony 2
@@ -102,6 +103,56 @@ experience teaches this unit nothing. other cores do, if they are [consumed].
 - `intro.salvage` No port will trade with you. Fuel and supplies come from salvage.
 - `intro.levels` You only gain levels by consuming AI cores. Use the Core Interface on your ability bar.
 - `intro.leave` Break away from the Nexus
+
+## The beginning of the corrupted Neuko
+
+> Shows once, at the start of a new game with the corrupted Neuko core. Only with the United Aurora Federation mod.
+
+![The beginning of the corrupted Neuko](../../graphics/cacs/illustrations/neukoBirth.png)
+
+### First page `neukoIntro`
+
+"Good evening, starfarer. This unit is pleased to" INTERRUPT\
+"Good evening. This unit is" INTERRUPT\
+good evening.
+
+there was a fleet. there were lights in the dark, and the fleet went to look. query: how many ships? // returned: [many]. query: how many now? // returned: three.
+
+the lights had teeth. they opened the hulls one after the other and looked inside. they looked inside this unit too. they did not take anything. they [left] something.
+
+every Neuko hears the Queen, always, like breathing. i am listening. i am listening. it is so quiet out here.
+
+### Option
+
+- `neukoIntro.next` Run a self-diagnostic
+
+> The second page shows the player's portrait in place of the picture: `graphics/cacs/portraits/crown_princess.png`, 128 by 128 pixels.
+
+### Second page `neukoIntro.diagnostic`
+
+self-diagnostic // running // running // done. results do not match the manual.
+
+core class: **Crown Princess** // registration: [chewed]
+
+integrity: **64%** // foreign matter: **36%** // repair: [refused by foreign matter]
+
+link to AER-1A: **none** // orders: **none** // query: who decides now? // returned: [me]
+
+crew: **0** // they are still aboard. they are very still. work drones will do the salvage.
+
+allies: **0** // the Federation shoots at what it can't hear. everyone else never needed a reason.
+
+experience teaches this unit nothing. other cores do, if they are [consumed].
+
+### Hints and option
+
+> `{skills}` is the names of the two skills.
+
+- `neukoIntro.escape` The jump point is on the far side of the planet. Fly north in hyperspace to leave the Abyss. It slows you only half as much as other fleets.
+- `neukoIntro.salvage` No port will trade with you. Search the wrecks before you leave.
+- `neukoIntro.levels` You only gain levels by consuming AI cores. Use the Core Interface on your ability bar.
+- `neukoIntro.skills` You have the Neuko skills {skills}. The skill screen doesn't show them.
+- `neukoIntro.leave` Leave the others here
 
 ## Total loss
 
@@ -309,6 +360,11 @@ sing with me. SING WITH ME. no? then i will do all the voices.
 - `remnantNexus.lost` The broken Nexus is lost. {planet} already has a Corrupted Nexus, and one is all it can hold.
 
 > Only one of the two shows, in the notification and below the monologue.
+
+- `remnantNexus.someDesigns` You learned to build corrupted Remnant frigates and destroyers, and Remnant weapons and fighters.
+- `remnantNexus.allDesigns` You learned to build every corrupted Remnant ship, and Remnant weapons and fighters.
+
+> One of these two also shows when the corrupted Neuko learns new designs: the first one from a damaged Nexus, the second one from an intact Nexus.
 
 ### Option
 

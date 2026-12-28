@@ -7,5 +7,14 @@
 			"desc":"CORE BOOT // query: am i? // returned: true // query: what am i? // returned: [scrap]\n\nYou are not a captain. You are an AI core that a dying Remnant Nexus built wrong. Begin beside that Nexus with three weak droneships, a stock of work drones and no crew. Every faction is hostile, including the Remnants, so there is no port to trade in. Escape the system before the Remnants catch you.",
 			"className":"mllhild.corruptedcore.start.CorruptedCustomStart",
 		},
+		{
+			"id":"cacs_corruptedNeuko",
+			"name":"Corrupted Neuko core",
+			"difficulty":"Very hard",
+			"desc":"signal // signal // no signal // the Queen is [quiet]\n\nYou are not a captain. You are a Neuko core of the United Aurora Federation. Shrouded Dwellers destroyed your fleet in the Abyss, and something of them stayed in you. AER-1A can no longer reach you. Begin among the wrecks in a system without a star, with three damaged Automata frigates, a stock of work drones and no crew. Every faction is hostile, including the Federation. Find your way out of the Abyss.",
+			"className":"mllhild.corruptedcore.start.NeukoCustomStart",
+			"requiredModId":"uaf",
+			"randomSector":-1,
+		},
 	],
 }

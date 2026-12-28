@@ -17,6 +17,7 @@ import mllhild.corruptedcore.nexus.CorruptedFaction;
 import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 import mllhild.corruptedcore.progression.CoreProgression;
 import mllhild.corruptedcore.skills.ScavengerSkills;
+import mllhild.corruptedcore.start.AbyssTravel;
 import mllhild.corruptedcore.start.CorruptedStart;
 import mllhild.corruptedcore.threats.Threats;
 import mllhild.corruptedcore.victory.Victory;
@@ -77,9 +78,11 @@ public class CorruptedFleetScript implements EveryFrameScript {
 		lastFleet = fleet;
 
 		if (Global.getSector().isPaused()) return;
+		AbyssTravel.apply(fleet);
 		dailyInterval.advance(Global.getSector().getClock().convertToDays(amount));
 		if (dailyInterval.intervalElapsed()) {
 			CorruptedStart.makeEveryoneHostile();
+			CorruptedStart.keepNeukoSkills();
 			CorruptedFaction.setRelations();
 			Victory.check();
 		}

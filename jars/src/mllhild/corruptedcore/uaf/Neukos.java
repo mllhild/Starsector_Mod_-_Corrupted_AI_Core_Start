@@ -11,6 +11,7 @@ import com.fs.starfarer.api.characters.FullName.Gender;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.characters.OfficerDataAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.impl.campaign.ids.Commodities;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.Personalities;
@@ -26,9 +27,17 @@ public final class Neukos {
 
 	private static final String MOD = "uaf";
 
+	public static final String AUTOMATA_FACTION = "uaf_automata";
+	/** Every hull of the Automata starts with this. */
+	public static final String AUTOMATA_HULL_PREFIX = "uaf_ai_";
+	/** Tag of the ships, weapons and fighters in the UAF's normal Automata blueprint package. */
+	public static final String AUTOMATA_BLUEPRINT = "uaf_ai_ship_bp";
+	/** The hullmod that keeps the UAF from making an Automata ship automated. */
+	public static final String AUTOMATION_REMOVER = "uaf_adcs_automation_remover";
+
 	private static final String COURTESAN = "uaf_courtesan_core";
 	private static final String PRINCESS = "uaf_princess_core";
-	private static final String CROWN_PRINCESS = "uaf_crown_princess_core";
+	public static final String CROWN_PRINCESS = "uaf_crown_princess_core";
 
 	/** The Neuko cores that can be consumed or corrupted, weakest first. AER-1A is not one of them. */
 	public static final List<String> CORES = Collections.unmodifiableList(Arrays.asList(
@@ -47,6 +56,7 @@ public final class Neukos {
 	private static final int AER1A_LEVEL = 8;
 
 	private static final float ELITE = 2f;
+	private static final int PLAYER_SKILLS = 2;
 
 	private Neukos() {
 	}
@@ -97,6 +107,34 @@ public final class Neukos {
 		for (String skill : getChoosableSkills()) {
 			if (getChosenCount(officer) < officer.getStats().getLevel()) setSkill(officer, skill, true);
 		}
+	}
+
+	/** What the player has from the beginning as a corrupted Neuko. */
+	public static void installPlayerSkills(MutableCharacterStatsAPI stats) {
+		for (String skill : getPlayerSkills()) {
+			if (!stats.hasSkill(skill)) stats.setSkillLevel(skill, ELITE);
+		}
+	}
+
+	private static List<String> getPlayerSkills() {
+		return getChoosableSkills().subList(0, PLAYER_SKILLS);
+	}
+
+	/** The game's skill screen only shows skills that belong to a tree, so the player has to read about them elsewhere. */
+	public static String getPlayerSkillNames() {
+		List<String> names = new ArrayList<String>();
+		for (String skill : getPlayerSkills()) {
+			names.add(Global.getSettings().getSkillSpec(skill).getName());
+		}
+		return Misc.getAndJoined(names);
+	}
+
+	/** For the console. */
+	public static boolean hasPlayerSkills(MutableCharacterStatsAPI stats) {
+		for (String skill : getPlayerSkills()) {
+			if (!stats.hasSkill(skill)) return false;
+		}
+		return true;
 	}
 
 	/** Leaves out skills that the installed version of the UAF doesn't have. */

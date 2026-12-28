@@ -27,7 +27,7 @@ public class CorruptedCoreModPlugin extends BaseModPlugin {
 			CorruptedStart.begin();
 		} else if (CorruptedRules.isActive()) {
 			CorruptedRules.apply();
-			Blueprints.removeForgottenShips();
+			Blueprints.removeForgotten();
 			Aer1a.register();
 		}
 		Global.getSector().addTransientScript(new CorruptedFleetScript());
@@ -35,6 +35,6 @@ public class CorruptedCoreModPlugin extends BaseModPlugin {
 
 	@Override
 	public void beforeGameSave() {
-		Blueprints.keepLearnedShips();
+		Blueprints.keepLearned();
 	}
 }

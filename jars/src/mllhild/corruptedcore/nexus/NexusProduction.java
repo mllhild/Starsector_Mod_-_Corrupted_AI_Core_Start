@@ -7,24 +7,22 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.BaseCustomProductionPickerDelegateImpl;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.CargoAPI;
-import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.campaign.FactionProductionAPI;
 import com.fs.starfarer.api.campaign.FactionProductionAPI.ItemInProductionAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
-import com.fs.starfarer.api.combat.WeaponAPI.AIHints;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import com.fs.starfarer.api.impl.campaign.ids.Factions;
-import com.fs.starfarer.api.impl.campaign.ids.Tags;
-import com.fs.starfarer.api.loading.WeaponSpecAPI;
 import com.fs.starfarer.api.util.Misc;
 
 import mllhild.corruptedcore.CorruptedHulls;
 import mllhild.corruptedcore.skills.NexusSkills;
+import mllhild.corruptedcore.start.Blueprints;
+import mllhild.corruptedcore.start.CorruptedStart;
+import mllhild.corruptedcore.start.Origin;
 import mllhild.corruptedcore.voice.Texts;
 
 /**
- * Orders on the game's own production screen: the corrupted ship line, Remnant weapons and fighters, and every
- * blueprint the player knows. Orders are finished at once, because the production capacity already took time to build up.
+ * Orders on the game's own production screen: every blueprint the player knows, and in the first start always the
+ * corrupted ship line and Remnant weapons and fighters. Orders are finished at once, because the production capacity already took time to build up.
  */
 class NexusProduction extends BaseCustomProductionPickerDelegateImpl {
 
@@ -42,31 +40,28 @@ class NexusProduction extends BaseCustomProductionPickerDelegateImpl {
 
 	@Override
 	public Set<String> getAvailableShipHulls() {
-		Set<String> hulls = new TreeSet<String>(CorruptedHulls.getProductionHullIds());
-		hulls.addAll(Global.getSector().getPlayerFaction().getKnownShips());
+		Set<String> hulls = new TreeSet<String>(Global.getSector().getPlayerFaction().getKnownShips());
+		if (knowsRemnantDesigns()) hulls.addAll(CorruptedHulls.getProductionHullIds());
 		return hulls;
 	}
 
 	@Override
 	public Set<String> getAvailableFighters() {
-		Set<String> fighters = new TreeSet<String>(getRemnants().getKnownFighters());
-		fighters.addAll(Global.getSector().getPlayerFaction().getKnownFighters());
+		Set<String> fighters = new TreeSet<String>(Global.getSector().getPlayerFaction().getKnownFighters());
+		if (knowsRemnantDesigns()) fighters.addAll(Blueprints.getRemnantFighters());
 		return fighters;
 	}
 
 	@Override
 	public Set<String> getAvailableWeapons() {
-		Set<String> weapons = new TreeSet<String>();
-		for (String id : getRemnants().getKnownWeapons()) {
-			WeaponSpecAPI spec = Global.getSettings().getWeaponSpec(id);
-			if (!spec.hasTag(Tags.RESTRICTED) && !spec.getAIHints().contains(AIHints.SYSTEM)) weapons.add(id);
-		}
-		weapons.addAll(Global.getSector().getPlayerFaction().getKnownWeapons());
+		Set<String> weapons = new TreeSet<String>(Global.getSector().getPlayerFaction().getKnownWeapons());
+		if (knowsRemnantDesigns()) weapons.addAll(Blueprints.getRemnantWeapons());
 		return weapons;
 	}
 
-	private static FactionAPI getRemnants() {
-		return Global.getSector().getFaction(Factions.REMNANTS);
+	/** The Neuko only has what it learned from destroyed Nexuses, which is on the player's own lists. */
+	private static boolean knowsRemnantDesigns() {
+		return CorruptedStart.getOrigin() != Origin.NEUKO;
 	}
 
 	@Override
