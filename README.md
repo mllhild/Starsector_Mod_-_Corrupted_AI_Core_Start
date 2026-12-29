@@ -2,7 +2,9 @@
 
 A [Starsector](https://fractalsoftworks.com/) mod that adds a custom start to Nexerelin. You are not a captain. You are an AI core that a dying Remnant Nexus built wrong, and everyone wants you gone.
 
-Version 0.12.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
+Version 0.14.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
+
+The corrupted Neuko core, a start for the United Aurora Federation, is a mod of its own in the folder [CorruptedNeukoStart](CorruptedNeukoStart/README.md). Each of the two works without the other, and you can turn on both.
 
 ## Installing
 
@@ -12,6 +14,8 @@ Version 0.12.0, for game version 0.98.5a. This is the release candidate for 1.0.
 4. Start a new game, choose Nexerelin's custom start, and pick "Corrupted AI core".
 
 Other starts and saves are not affected by the mod. Don't remove it from a save that was made with this start.
+
+Versions 0.12.0 and 0.13.0 also had content for the United Aurora Federation. A save with AER-1A's core or corrupted Neuko officers, or one of the corrupted Neuko start, needs the version it was made with.
 
 ## How to play
 
@@ -43,8 +47,6 @@ The last two need a corrupted beta or alpha core. The planet's deposits decide w
 
 **Expect visitors.** Omega starts to hunt you when you destroy a Remnant Nexus or capital ship, meet Omega or stranger things, or reach level 10. The Hegemony, Tri-Tachyon and the Knights of Ludd attack your Nexuses near the core worlds. Destroying an Omega ship opens the gates for you.
 
-**Visit the Aurorans.** With the United Aurora Federation mod, you can also consume and corrupt its Neuko cores. They keep their Neuko skills, which you choose in the Core Interface. They command ships, but they can't run a Nexus. Conquer Lunamun, and somebody there will want to talk to you. The mod is optional.
-
 **Win** by leaving no human colony and no free Remnant Nexus in the Sector. The intel tab "Corrupted" shows your Nexuses, your enemies and what is left to destroy.
 
 ## Known limits
@@ -65,7 +67,7 @@ All numbers are in `data/config/settings.json`, with a comment for each group. C
 
 With Console Commands installed, `corrupted <command>` jumps to the situation you want to test. `help corrupted` lists the commands.
 
-The play tests of each build step are in `Planning/`. The newest are [UAF-tests.md](Planning/UAF-tests.md) and [Release-tests.md](Planning/Release-tests.md).
+The play tests of each build step are in `Planning/`. The newest are [Split-tests.md](Planning/Split-tests.md) and [Release-tests.md](Planning/Release-tests.md).
 
 ## Building
 

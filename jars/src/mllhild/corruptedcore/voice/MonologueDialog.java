@@ -2,6 +2,9 @@ package mllhild.corruptedcore.voice;
 
 import java.util.List;
 
+import com.fs.starfarer.api.EveryFrameScript;
+import com.fs.starfarer.api.Global;
+
 import mllhild.corruptedcore.StoryDialog;
 
 /** A screen with a monologue, followed by what the deed changed in plain words. */
@@ -19,7 +22,7 @@ public class MonologueDialog extends StoryDialog {
 
 	/** Shows the screen as soon as no other screen is open. Several screens follow each other. */
 	public static void showWhenFree(Monologue monologue, List<String> outcomes, String leaveText) {
-		new MonologueDialog(monologue, outcomes, leaveText).showWhenFree();
+		Global.getSector().addTransientScript(new Opener(new MonologueDialog(monologue, outcomes, leaveText)));
 	}
 
 	@Override
@@ -34,5 +37,33 @@ public class MonologueDialog extends StoryDialog {
 	@Override
 	public void optionSelected(String optionText, Object optionData) {
 		leave();
+	}
+
+	private static class Opener implements EveryFrameScript {
+
+		private final MonologueDialog dialog;
+		private boolean done;
+
+		Opener(MonologueDialog dialog) {
+			this.dialog = dialog;
+		}
+
+		@Override
+		public void advance(float amount) {
+			if (done || Global.getSector().getCampaignUI().isShowingDialog()
+					|| Global.getSector().getCampaignUI().isShowingMenu()) return;
+			done = Global.getSector().getCampaignUI().showInteractionDialog(dialog,
+					Global.getSector().getPlayerFleet());
+		}
+
+		@Override
+		public boolean isDone() {
+			return done;
+		}
+
+		@Override
+		public boolean runWhilePaused() {
+			return true;
+		}
 	}
 }

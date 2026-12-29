@@ -28,6 +28,7 @@ public class CorruptedFleetScript implements EveryFrameScript {
 
 	private static final Logger log = Global.getLogger(CorruptedFleetScript.class);
 
+	private boolean globalsChanged;
 	private CampaignFleetAPI lastFleet;
 	private final IntervalUtil dailyInterval = new IntervalUtil(1f, 1f);
 
@@ -44,6 +45,10 @@ public class CorruptedFleetScript implements EveryFrameScript {
 	@Override
 	public void advance(float amount) {
 		if (!CorruptedRules.isActive()) return;
+		if (!globalsChanged) {
+			CorruptedRules.changeGlobals();
+			globalsChanged = true;
+		}
 		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
 		if (fleet == null) return;
 

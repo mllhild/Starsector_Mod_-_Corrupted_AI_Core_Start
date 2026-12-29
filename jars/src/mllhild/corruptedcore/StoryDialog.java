@@ -4,7 +4,6 @@ import java.util.Map;
 
 import org.lwjgl.input.Keyboard;
 
-import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogPlugin;
@@ -36,11 +35,6 @@ public abstract class StoryDialog implements InteractionDialogPlugin {
 	}
 
 	protected abstract void showFirstPage();
-
-	/** Opens this dialog as soon as no other screen is open. Several of them follow each other. */
-	public final void showWhenFree() {
-		Global.getSector().addTransientScript(new Opener(this));
-	}
 
 	/** Shows one of the pictures from data/config/settings.json. They have to be 480 by 300 pixels. */
 	public final void showPicture(String id) {
@@ -91,33 +85,5 @@ public abstract class StoryDialog implements InteractionDialogPlugin {
 	@Override
 	public Map<String, MemoryAPI> getMemoryMap() {
 		return null;
-	}
-
-	private static class Opener implements EveryFrameScript {
-
-		private final StoryDialog dialog;
-		private boolean done;
-
-		Opener(StoryDialog dialog) {
-			this.dialog = dialog;
-		}
-
-		@Override
-		public void advance(float amount) {
-			if (done || Global.getSector().getCampaignUI().isShowingDialog()
-					|| Global.getSector().getCampaignUI().isShowingMenu()) return;
-			done = Global.getSector().getCampaignUI().showInteractionDialog(dialog,
-					Global.getSector().getPlayerFleet());
-		}
-
-		@Override
-		public boolean isDone() {
-			return done;
-		}
-
-		@Override
-		public boolean runWhilePaused() {
-			return true;
-		}
 	}
 }

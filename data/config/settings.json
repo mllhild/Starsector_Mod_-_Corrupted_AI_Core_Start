@@ -11,11 +11,6 @@
 	"cacs_corePoints_beta_core":3,
 	"cacs_corePoints_alpha_core":8,
 	"cacs_corePoints_omega_core":25,
-	# Neuko cores, only with the United Aurora Federation mod
-	"cacs_corePoints_uaf_courtesan_core":1,
-	"cacs_corePoints_uaf_princess_core":3,
-	"cacs_corePoints_uaf_crown_princess_core":8,
-	"cacs_corePoints_cacs_aer1a_core":25,
 
 	# Automated Ship Points
 	"cacs_startingShipPoints":60,
@@ -129,20 +124,9 @@
 	"graphics":{
 		"cacs_portraits":{
 			"player":"graphics/cacs/portraits/player.png",
-			# The others are named like the core they belong to.
-			"gamma_core":"graphics/cacs/portraits/gamma.png",
-			"beta_core":"graphics/cacs/portraits/beta.png",
-			"alpha_core":"graphics/cacs/portraits/alpha.png",
-			"uaf_courtesan_core":"graphics/cacs/portraits/courtesan.png",
-			"uaf_princess_core":"graphics/cacs/portraits/princess.png",
-			"uaf_crown_princess_core":"graphics/cacs/portraits/crown_princess.png",
-			"cacs_aer1a_core":"graphics/cacs/portraits/aer1a.png"
-		},
-		"cacs_cores":{
-			"uaf_courtesan_core":"graphics/cacs/cores/courtesan.png",
-			"uaf_princess_core":"graphics/cacs/cores/princess.png",
-			"uaf_crown_princess_core":"graphics/cacs/cores/crown_princess.png",
-			"cacs_aer1a_core":"graphics/cacs/cores/aer1a.png"
+			"alpha":"graphics/cacs/portraits/alpha.png",
+			"beta":"graphics/cacs/portraits/beta.png",
+			"gamma":"graphics/cacs/portraits/gamma.png"
 		},
 		"illustrations":{
 			# All pictures are 480 by 300 pixels.
@@ -151,7 +135,7 @@
 			"cacs_nexusMenu":"graphics/cacs/illustrations/nexusMenu.png",
 			"cacs_silentStation":"graphics/cacs/illustrations/silentStation.png",
 			"cacs_victory":"graphics/cacs/illustrations/victory.png",
-			# One picture for each of the core's monologues in data/strings/cacs_events.md.
+			# One picture for each of the core's monologues in data/strings/strings.json.
 			"cacs_colony_1":"graphics/cacs/illustrations/colony_1.png",
 			"cacs_colony_2":"graphics/cacs/illustrations/colony_2.png",
 			"cacs_colony_3":"graphics/cacs/illustrations/colony_3.png",

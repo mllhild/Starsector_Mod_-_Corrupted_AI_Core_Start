@@ -1,0 +1,43 @@
+id,trigger,conditions,script,text,options,notes
+# colonies refuse the player with the transponder on or off,,,,,,
+cncs_dockingRefused,MarketPostOpen,"$global.cncs_active score:5000
+$hasMarket
+!$faction.isNeutralFaction
+$faction.id != player","$tradeMode = NONE 0
+CncsText dockingRefused
+FireBest MarketPostDock",,,
+,,,,,,
+cncs_noContacts,PopulateOptions,"$global.cncs_active
+$hasMarket
+$menuState == main
+!$faction.isNeutralFaction","RemoveOption marketCommDir
+RemoveOption kantasDen_visit1",,,
+cncs_academyRefused,OpenInteractionDialog,"$global.cncs_active
+$id == station_galatia_academy score:100000","ShowDefaultVisual
+CncsText academyRefused
+SetShortcut defaultLeave ""ESCAPE""",,defaultLeave:Leave,
+,,,,,,
+# converting an abandoned station,,,,,,
+cncs_convertOption,PopulateOptions,"$global.cncs_active
+$hasMarket
+$menuState == main
+CncsStation isAbandoned",,,20:cncs_convertStation:Convert the station into a Corrupted Nexus,
+cncs_convertOptionBeforeSalvage,PopulateSalvageOptions1,"$global.cncs_active
+CncsStation isAbandoned",,,5:cncs_convertStation:Convert the station into a Corrupted Nexus,
+cncs_convertOptionSalvage,PopulateSalvageOptions2,"$global.cncs_active
+CncsStation isAbandoned",,,5:cncs_convertStation:Convert the station into a Corrupted Nexus,
+cncs_convertOptionCoreWorlds,OpenInteractionDialog,"$global.cncs_active score:200
+$global.extendedMode
+$abandonedStation
+$faction.isNeutralFaction
+$player.locTag:theme_core
+CncsStation isAbandoned","ShowDefaultVisual
+CncsText abandonedStation
+SetShortcut defaultLeave ""ESCAPE""",,"cncs_convertStation:Convert the station into a Corrupted Nexus
+defaultLeave:Leave",
+cncs_convertOptionStoryWreck,OpenInteractionDialog,"$global.cncs_active
+CncsStation isStoryWreck","ShowDefaultVisual
+PrintDescription 3
+SetShortcut defaultLeave ""ESCAPE""",,"cncs_convertStation:Convert the station into a Corrupted Nexus
+defaultLeave:Leave",
+cncs_convertSelected,DialogOptionSelected,$option == cncs_convertStation,CncsStation convert,,,

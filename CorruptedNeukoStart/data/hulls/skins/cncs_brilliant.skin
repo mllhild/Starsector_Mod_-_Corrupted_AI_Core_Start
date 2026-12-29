@@ -1,0 +1,10 @@
+{
+	"baseHullId":"brilliant",
+	"skinHullId":"cncs_brilliant",
+	"hullName":"Corrupted Brilliant",
+	"descriptionId":"brilliant",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cncs_corrupted"]
+}

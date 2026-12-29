@@ -46,8 +46,6 @@ import mllhild.corruptedcore.threats.Gates;
 import mllhild.corruptedcore.threats.NexusAttacks;
 import mllhild.corruptedcore.threats.OmegaHunt;
 import mllhild.corruptedcore.threats.OmegaHunters;
-import mllhild.corruptedcore.uaf.Aer1a;
-import mllhild.corruptedcore.uaf.Neukos;
 import mllhild.corruptedcore.victory.Victory;
 import mllhild.corruptedcore.voice.Deed;
 import mllhild.corruptedcore.voice.MonologueDialog;
@@ -67,8 +65,6 @@ public class CorruptedCommand implements BaseCommand {
 
 		String[] parts = args.trim().toLowerCase(Locale.ROOT).split("\\s+");
 		if ("cores".equals(parts[0])) return cores();
-		if ("neukos".equals(parts[0])) return neukos();
-		if ("aer1a".equals(parts[0])) return aer1a();
 		if ("ships".equals(parts[0])) return ships();
 		if ("salvage".equals(parts[0])) return salvage();
 		if ("remnants".equals(parts[0])) return remnants();
@@ -93,29 +89,6 @@ public class CorruptedCommand implements BaseCommand {
 		cargo.addCommodity(Commodities.ALPHA_CORE, 25);
 		Console.showMessage("Added 5 gamma, 5 beta and 25 alpha cores. That is enough for level 20.");
 		return CommandResult.SUCCESS;
-	}
-
-	private CommandResult neukos() {
-		if (!Neukos.areAvailable()) return uafIsOff();
-		for (String coreId : Neukos.CORES) {
-			Global.getSector().getPlayerFleet().getCargo().addCommodity(coreId, 3);
-		}
-		Console.showMessage("Added 3 Neuko cores of each type.");
-		return CommandResult.SUCCESS;
-	}
-
-	private CommandResult aer1a() {
-		if (!CorruptedRules.isActive()) return rulesAreOff();
-		if (!Neukos.areAvailable()) return uafIsOff();
-		Texts.load();
-		Console.showMessage(Aer1a.meet() ? "Close the console to talk to AER-1A, as if you had conquered Lunamun."
-				: "You have already talked to AER-1A in this save. Load an older one to see it again.");
-		return CommandResult.SUCCESS;
-	}
-
-	private CommandResult uafIsOff() {
-		Console.showMessage("The United Aurora Federation mod is not turned on.");
-		return CommandResult.ERROR;
 	}
 
 	private CommandResult ships() {
@@ -358,7 +331,6 @@ public class CorruptedCommand implements BaseCommand {
 				.append(", combat XP multiplier ").append(Global.getSettings().getFloat("xpGainMult"))
 				.append(", max level ").append(Global.getSettings().getInt("playerMaxLevel"));
 		out.append("\nShip blueprints: ").append(Global.getSector().getPlayerFaction().getKnownShips());
-		out.append("\nUAF turned on: ").append(Neukos.areAvailable());
 		out.append("\nVisible skill trees: ").append(CorruptedRules.getVisibleAptitudes());
 
 		Console.showMessage(out.toString());

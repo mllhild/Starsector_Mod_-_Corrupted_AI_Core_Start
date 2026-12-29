@@ -1,8 +1,6 @@
 package mllhild.corruptedcore.nexus;
 
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 
 import org.lwjgl.util.vector.Vector2f;
 

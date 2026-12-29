@@ -1,0 +1,10 @@
+{
+	"baseHullId":"nova",
+	"skinHullId":"cncs_nova",
+	"hullName":"Corrupted Nova",
+	"descriptionId":"nova",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cncs_corrupted"]
+}

@@ -15,9 +15,6 @@ import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.util.Misc;
 
-import mllhild.corruptedcore.uaf.Aer1a;
-import mllhild.corruptedcore.uaf.Neukos;
-
 /** Turns AI cores into officers that the game's own officer screen can assign to corrupted ships. */
 public final class CoreOfficers {
 
@@ -29,11 +26,6 @@ public final class CoreOfficers {
 
 	public static boolean isCorruptedCore(PersonAPI person) {
 		return person != null && person.getMemoryWithoutUpdate().contains(CORE_KEY);
-	}
-
-	/** Returns the commodity id of the core this officer was made from, or null if they are no corrupted core. */
-	public static String getCoreId(PersonAPI person) {
-		return isCorruptedCore(person) ? person.getMemoryWithoutUpdate().getString(CORE_KEY) : null;
 	}
 
 	public static boolean canCommandCorruptedShip(PersonAPI person) {
@@ -63,7 +55,7 @@ public final class CoreOfficers {
 		PersonAPI found = null;
 		for (OfficerDataAPI data : Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy()) {
 			PersonAPI person = data.getPerson();
-			if (!coreId.equals(getCoreId(person))) continue;
+			if (!isCorruptedCore(person) || !coreId.equals(person.getMemoryWithoutUpdate().getString(CORE_KEY))) continue;
 			if (getShip(person) == null) return person;
 			if (found == null) found = person;
 		}
@@ -84,19 +76,6 @@ public final class CoreOfficers {
 	}
 
 	private static PersonAPI create(String coreId) {
-		PersonAPI person = Aer1a.CORE.equals(coreId) ? Neukos.createAer1a() : createOrdinary(coreId);
-		if (person == null) return null;
-
-		person.getMemoryWithoutUpdate().set(CORE_KEY, coreId);
-		person.getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_LEVEL, person.getStats().getLevel());
-		if (Neukos.isNeuko(coreId)) Neukos.installFirstSkills(person);
-		if (!Commodities.OMEGA_CORE.equals(coreId)) {
-			person.setPortraitSprite(Global.getSettings().getSpriteName("cacs_portraits", coreId));
-		}
-		return person;
-	}
-
-	private static PersonAPI createOrdinary(String coreId) {
 		AICoreOfficerPlugin plugin = Misc.getAICoreOfficerPlugin(coreId);
 		if (plugin == null) return null;
 
@@ -104,9 +83,23 @@ public final class CoreOfficers {
 		// The officer screen moves anyone with an AI core id back to cargo as an item when they are
 		// unassigned, which would duplicate the core. Without the id they behave like any officer.
 		person.setAICoreId(null);
+		person.getMemoryWithoutUpdate().set(CORE_KEY, coreId);
+		person.getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_LEVEL, person.getStats().getLevel());
+
 		String coreName = Global.getSettings().getCommoditySpec(coreId).getName();
 		person.setName(new FullName("Corrupted", coreName, Gender.ANY));
+		String portrait = getPortraitKey(coreId);
+		if (portrait != null) {
+			person.setPortraitSprite(Global.getSettings().getSpriteName("cacs_portraits", portrait));
+		}
 		return person;
+	}
+
+	private static String getPortraitKey(String coreId) {
+		if (Commodities.ALPHA_CORE.equals(coreId)) return "alpha";
+		if (Commodities.BETA_CORE.equals(coreId)) return "beta";
+		if (Commodities.GAMMA_CORE.equals(coreId)) return "gamma";
+		return null;
 	}
 
 	/** Removes a captain who may not command this ship. An ordinary AI core goes back to cargo. */

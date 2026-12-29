@@ -1,0 +1,13 @@
+{
+	# CorruptedFaction.java sets the relations, so Nexerelin must not change them.
+	"playableFaction":false,
+	"startingFaction":false,
+	"corvusCompatible":true,
+	"dropPrisoners":false,
+	"hostileToAll":2,
+	"noRandomizeRelations":true,
+	"noSyncRelations":true,
+	"allowAgentActions":false,
+	"allowPrisonerActions":false,
+	"specialForcesMaxFleets":0,
+}

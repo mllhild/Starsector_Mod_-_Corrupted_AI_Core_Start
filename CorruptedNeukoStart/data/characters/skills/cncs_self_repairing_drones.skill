@@ -1,0 +1,22 @@
+{
+	"id": "cncs_self_repairing_drones",
+	"governingAptitude": "cncs_scavenger",
+	"compressHullmods": false,
+	"scope": "FLEET",
+	"effectGroups": [
+		{
+			"requiredSkillLevel": 1,
+			"effectBasedOnLevel": false,
+			"effects": [
+				{
+					"type": "FLEET",
+					"script": "mllhild.corruptedneuko.skills.ScavengerSkills$FewerSalvageLosses"
+				},
+				{
+					"type": "FLEET",
+					"script": "mllhild.corruptedneuko.skills.ScavengerSkills$FewerRaidLosses"
+				}
+			]
+		}
+	]
+}

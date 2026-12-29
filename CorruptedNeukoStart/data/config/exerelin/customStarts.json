@@ -1,0 +1,12 @@
+{
+	"starts":[
+		{
+			"id":"cncs_corruptedNeuko",
+			"name":"Corrupted Neuko core",
+			"difficulty":"Very hard",
+			"desc":"signal // signal // no signal // the Queen is [quiet]\n\nYou are not a captain. You are a Neuko core of the United Aurora Federation. Shrouded Dwellers destroyed your fleet in the Abyss, and something of them stayed in you. AER-1A can no longer reach you. Begin among the wrecks in a system without a star, with three damaged Automata frigates, a stock of work drones and no crew. Every faction is hostile, including the Federation. Find your way out of the Abyss.",
+			"className":"mllhild.corruptedneuko.start.CorruptedCustomStart",
+			"randomSector":-1,
+		},
+	],
+}
