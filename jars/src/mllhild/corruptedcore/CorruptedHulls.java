@@ -10,13 +10,8 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
-import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.loading.VariantSource;
 import com.fs.starfarer.api.util.Misc;
-
-import mllhild.corruptedcore.start.CorruptedStart;
-import mllhild.corruptedcore.start.Origin;
-import mllhild.corruptedcore.uaf.Neukos;
 
 /** Swaps Remnant and derelict drone hulls for their corrupted versions, which are defined in data/hulls/skins. */
 public final class CorruptedHulls {
@@ -57,26 +52,8 @@ public final class CorruptedHulls {
 		return PREFIX + base + (damaged ? Misc.D_HULL_SUFFIX : "");
 	}
 
-	/**
-	 * Gives one of the UAF's Automata ships the trait. The UAF makes them automated while the game runs, unless they have
-	 * its own hullmod against that. Returns true if the ship was changed.
-	 */
-	public static boolean corruptAutomata(FleetMemberAPI member) {
-		if (isCorrupted(member) || !member.getHullId().startsWith(Neukos.AUTOMATA_HULL_PREFIX)) return false;
-		ShipVariantAPI variant = member.getVariant().clone();
-		variant.setSource(VariantSource.REFIT);
-		variant.addPermaMod(Neukos.AUTOMATION_REMOVER);
-		variant.addPermaMod(TRAIT);
-		variant.removePermaMod(HullMods.AUTOMATED);
-		variant.removePermaMod(UNCONVERTED);
-		variant.removeTag(Tags.TAG_AUTOMATED_NO_PENALTY);
-		member.setVariant(variant, false, true);
-		return true;
-	}
-
 	/** Returns true if the ship was changed. */
 	public static boolean corrupt(FleetMemberAPI member) {
-		if (CorruptedStart.getOrigin() == Origin.NEUKO && corruptAutomata(member)) return true;
 		String id = getCorruptedHullId(member.getHullId());
 		boolean leftover = isCorrupted(member) && member.getVariant().hasHullMod(HullMods.AUTOMATED);
 		if (id == null && !leftover) return false;

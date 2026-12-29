@@ -1,0 +1,137 @@
+{
+	id:"cncs_corrupted",
+	"displayName":"Corrupted",
+	"displayNameWithArticle":"the Corrupted",
+	"displayNameLong":"Corrupted",
+	"displayNameLongWithArticle":"the Corrupted",
+	"entityNamePrefix":"Corrupted",
+	"personNamePrefix":"Corrupted",
+	"personNamePrefixAOrAn":"a",
+	"displayNameIsOrAre":"are",
+
+	"logo":"graphics/factions/ai_remnant.png",
+	"crest":"graphics/factions/crest_ai_remnant.png",
+	"shipNamePrefix":"TTDS",
+
+	"color":[205,70,110,255],
+	"baseUIColor":[205,70,110,255],
+
+	"showInIntelTab":false,
+
+	"shipNameSources":{
+		"MERCANTILE":1,
+		"SPACE":1,
+		"DERELICT_DRONE":1,
+	},
+	"names":{
+		"ai":1,
+	},
+	"variantOverrides":{
+	},
+	"hullFrequency":{
+		"tags":{
+		},
+		"hulls":{
+		},
+	},
+	"shipsWhenImporting":{
+		"tags":["remnant"],
+		"hulls":[
+		],
+	},
+	"knownShips":{
+		"tags":["remnant"],
+		"hulls":[
+		],
+	},
+	"priorityShips":{
+		"tags":[],
+		"hulls":[
+		],
+	},
+	"knownFighters":{
+		"tags":["remnant"],
+		"fighters":[
+		],
+	},
+	"priorityFighters":{
+		"tags":[],
+		"fighters":[
+		],
+	},
+	"knownWeapons":{
+		"tags":["base_bp", "lowtech_bp", "midline_bp", "hightech_bp", "missile_bp", "remnant"],
+		"weapons":[
+		],
+	},
+	"priorityWeapons":{
+		"tags":[],
+		"weapons":[
+		],
+	},
+	"knownHullMods":{
+		"tags":["base_bp", "remnant"],
+		"hullMods":[
+		],
+	},
+	"factionDoctrine":{
+		"warships":4,
+		"carriers":2,
+		"phaseShips":1,
+
+		"officerQuality":5,
+		"shipQuality":3,
+		"numShips":1,
+
+		"shipSize":4,
+
+		"aggression":3,
+
+		"combatFreighterProbability":0,
+		"combatFreighterCombatUseFraction":1,
+		"combatFreighterCombatUseFractionWhenPriority":1,
+		"autofitRandomizeProbability":0.25,
+
+		"commanderSkillsShuffleProbability":1,
+		"commanderSkills":[
+			"flux_regulation",
+			"coordinated_maneuvers",
+		],
+	},
+	"illegalCommodities":[
+	],
+	"music":{
+		"encounter_hostile":"music_remnant_encounter_hostile",
+	},
+	"portraits":{
+		"standard_male":[
+			"graphics/portraits/portrait_ai1b.png",
+			"graphics/portraits/portrait_ai2b.png",
+			"graphics/portraits/portrait_ai3b.png",
+		],
+		"standard_female":[
+			"graphics/portraits/portrait_ai1b.png",
+			"graphics/portraits/portrait_ai2b.png",
+			"graphics/portraits/portrait_ai3b.png",
+		],
+	},
+	"ranks":{
+		"ranks":{
+		},
+		"posts":{
+		},
+	},
+	"custom":{
+		"engageWhenEvenStrength":true,
+		"allowsTransponderOffTrade":true, # so that guard fleets don't stop the player
+		"postsNoBounties":true,
+		"fightToTheLast":true,
+		"noBountyForDefeating":true,
+	},
+	"fleetTypeNames":{
+		"patrolSmall":"Fragment",
+		"patrolMedium":"Sub-Ordo",
+		"patrolLarge":"Ordo",
+		"battlestation":"Nexus",
+	},
+},

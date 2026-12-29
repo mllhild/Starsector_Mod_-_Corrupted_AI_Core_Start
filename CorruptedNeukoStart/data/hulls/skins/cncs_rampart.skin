@@ -1,0 +1,10 @@
+{
+	"baseHullId":"rampart",
+	"skinHullId":"cncs_rampart",
+	"hullName":"Corrupted Rampart",
+	"descriptionId":"rampart",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cncs_corrupted"]
+}

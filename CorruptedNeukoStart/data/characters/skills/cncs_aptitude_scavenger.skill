@@ -1,0 +1,15 @@
+{
+	"id": "cncs_aptitude_scavenger",
+	"governingAptitude": "cncs_scavenger",
+	"effectGroups": [
+		{
+			"requiredSkillLevel": 0,
+			"effects": [
+				{
+					"type": "DESCRIPTION",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.AptitudeDesc$Level0"
+				}
+			]
+		}
+	]
+}

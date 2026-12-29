@@ -2,7 +2,9 @@
 
 A [Starsector](https://fractalsoftworks.com/) mod that adds a custom start to Nexerelin. You are not a captain. You are an AI core that a dying Remnant Nexus built wrong, and everyone wants you gone.
 
-Version 0.13.0, for game version 0.98.5a. The first start, "Corrupted AI core", is complete, but its balance has not been tested over a full campaign. The second one, "Corrupted Neuko core", is being built and only has its opening so far.
+Version 0.14.0, for game version 0.98.5a. This is the release candidate for 1.0.0: every part of the mod is in, but the balance has not been tested over a full campaign.
+
+The corrupted Neuko core, a start for the United Aurora Federation, is a mod of its own in the folder [CorruptedNeukoStart](CorruptedNeukoStart/README.md). Each of the two works without the other, and you can turn on both.
 
 ## Installing
 
@@ -12,6 +14,8 @@ Version 0.13.0, for game version 0.98.5a. The first start, "Corrupted AI core", 
 4. Start a new game, choose Nexerelin's custom start, and pick "Corrupted AI core".
 
 Other starts and saves are not affected by the mod. Don't remove it from a save that was made with this start.
+
+Versions 0.12.0 and 0.13.0 also had content for the United Aurora Federation. A save with AER-1A's core or corrupted Neuko officers, or one of the corrupted Neuko start, needs the version it was made with.
 
 ## How to play
 
@@ -43,23 +47,11 @@ The last two need a corrupted beta or alpha core. The planet's deposits decide w
 
 **Expect visitors.** Omega starts to hunt you when you destroy a Remnant Nexus or capital ship, meet Omega or stranger things, or reach level 10. The Hegemony, Tri-Tachyon and the Knights of Ludd attack your Nexuses near the core worlds. Destroying an Omega ship opens the gates for you.
 
-**Visit the Aurorans.** With the United Aurora Federation mod, you can also consume and corrupt its Neuko cores. They keep their Neuko skills, which you choose in the Core Interface. They command ships, but they can't run a Nexus. Conquer Lunamun, and somebody there will want to talk to you. The mod is optional.
-
 **Win** by leaving no human colony and no free Remnant Nexus in the Sector. The intel tab "Corrupted" shows your Nexuses, your enemies and what is left to destroy.
-
-## The corrupted Neuko
-
-With the United Aurora Federation mod, Nexerelin's custom starts also list "Corrupted Neuko core". Most of the rules above apply to it too. These are different:
-
-- You begin in a system without a star, deep in the Abyss south of the Federation, among the wrecks of your fleet. Nobody hunts you there. The Abyss slows you half as much as other fleets.
-- Your ships are three damaged Automata frigates. Automata ships that you build or recover are corrupted by themselves, like Remnants.
-- You have two Neuko skills instead of the first skill point.
-- You can only build what is in the Federation's normal Automata blueprint package. Destroying a damaged Remnant Nexus teaches you the corrupted Remnant frigates and destroyers, and an intact one teaches you all of them. The first one also teaches you the Remnants' weapons and fighters.
-- Meeting Shrouded Dwellers does not start the Omega hunt.
 
 ## Known limits
 
-- Automated ships from other mods (except the Automata in the corrupted Neuko start), the Guardian and the Onslaught Mk.I keep the base game's automated trait, so corrupted cores can't command them.
+- Automated ships from other mods, the Guardian and the Onslaught Mk.I keep the base game's automated trait, so corrupted cores can't command them.
 - Mods that change the skill screen, officers or salvage may conflict with this start.
 - PatchLib is not needed.
 
@@ -75,7 +67,7 @@ All numbers are in `data/config/settings.json`, with a comment for each group. C
 
 With Console Commands installed, `corrupted <command>` jumps to the situation you want to test. `help corrupted` lists the commands.
 
-The play tests of each build step are in `Planning/`. The newest are [Neuko-start-tests.md](Planning/Neuko-start-tests.md) and [Release-tests.md](Planning/Release-tests.md).
+The play tests of each build step are in `Planning/`. The newest are [Split-tests.md](Planning/Split-tests.md) and [Release-tests.md](Planning/Release-tests.md).
 
 ## Building
 

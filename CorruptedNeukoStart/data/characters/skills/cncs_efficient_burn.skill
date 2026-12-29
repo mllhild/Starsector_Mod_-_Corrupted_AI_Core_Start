@@ -1,0 +1,32 @@
+{
+	"id": "cncs_efficient_burn",
+	"governingAptitude": "cncs_scavenger",
+	"compressHullmods": false,
+	"scope": "FLEET",
+	"effectGroups": [
+		{
+			"requiredSkillLevel": 1,
+			"effectBasedOnLevel": false,
+			"effects": [
+				{
+					"type": "CHARACTER_STATS",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.Navigation$Level1"
+				},
+				{
+					"type": "FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.Navigation$Level3A"
+				},
+				{
+					"type": "FLEET",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.Navigation$Level3B"
+				},
+				{
+					"type": "ABILITY_UNLOCK",
+					"abilities": [
+						"fracture_jump"
+					]
+				}
+			]
+		}
+	]
+}

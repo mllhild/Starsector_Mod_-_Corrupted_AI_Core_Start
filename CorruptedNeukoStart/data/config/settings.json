@@ -1,0 +1,191 @@
+{
+	# What the fleet carries at the start, and again after a total loss
+	"cncs_startingWorkDrones":40,
+	"cncs_startingSupplies":60,
+	# The tanks of the three ships hold 85.
+	"cncs_startingFuel":85,
+
+	# The system without a star where the campaign begins. X and Y are on the hyperspace map, whose southern edge is at
+	# -52000.
+	"cncs_startX":-48000,
+	"cncs_startY":-53000,
+	# How many damages (d-mods) each ship has from the lost battle
+	"cncs_startingDmods":2,
+	# How much of the Abyss's slowdown the player feels. 100 is the same as for everyone else.
+	"cncs_abyssSlowdownPercent":50,
+
+	# Levels. A core gives its value in points, and going from level N to N+1 costs N points.
+	"cncs_maxLevel":20,
+	"cncs_storyPointsPerLevel":2,
+	"cncs_corePoints_gamma_core":1,
+	"cncs_corePoints_beta_core":3,
+	"cncs_corePoints_alpha_core":8,
+	"cncs_corePoints_omega_core":25,
+	"cncs_corePoints_uaf_courtesan_core":1,
+	"cncs_corePoints_uaf_princess_core":3,
+	"cncs_corePoints_uaf_crown_princess_core":8,
+	"cncs_corePoints_cncs_aer1a_core":25,
+
+	# Automated Ship Points
+	"cncs_startingShipPoints":60,
+	"cncs_shipPointsPerLevel":15,
+	"cncs_expandedBandwidthPoints":30,
+	"cncs_hiveMindPoints":70,
+
+	# Drone skills
+	"cncs_droneLossReductionPercent":75,
+	"cncs_raidStrengthPercent":50,
+
+	# Building work drones in the Core Interface
+	"cncs_metalPerWorkDrone":5,
+	"cncs_machineryPerWorkDrone":1,
+
+	# Materials for a Corrupted Nexus. A corrupted beta or alpha core is always needed as well.
+	"cncs_build_metals":4000,
+	"cncs_build_rare_metals":300,
+	"cncs_build_heavy_machinery":300,
+	"cncs_build_hand_weapons":300,
+	"cncs_convert_metals":0,
+	"cncs_convert_rare_metals":50,
+	"cncs_convert_heavy_machinery":50,
+	"cncs_convert_hand_weapons":150,
+
+	# What one Corrupted Nexus gives
+	"cncs_shipPointsPerNexus":20,
+	"cncs_creditsPerNexus":40000,
+	"cncs_productionPerNexus":50000,
+	"cncs_productionMonthsStored":10,
+	"cncs_marineDronesPerMonth":40,
+	"cncs_workDronesPerMonth":20,
+	"cncs_workDronesStored":200,
+
+	# Goods per month: a base amount, plus an amount for each deposit level (1 for the poorest, up to 4 or 5)
+	"cncs_nexusBaseSupplies":60,
+	"cncs_nexusBaseFuel":60,
+	"cncs_suppliesPerOrganics":40,
+	"cncs_fuelPerVolatiles":60,
+	"cncs_metalPerOre":100,
+	"cncs_transplutonicsPerRareOre":20,
+
+	# Fleets that guard a Nexus. Sizes are in the base game's fleet points.
+	"cncs_guardFleetsPerNexus":1,
+	"cncs_guardFleetsForAlphaCore":1,
+	"cncs_guardFleetMinPoints":40,
+	"cncs_guardFleetMaxPoints":80,
+
+	# Ship quality of the guards: 1 means no damaged ships, and every 0.2 below that means one more d-mod per ship.
+	"cncs_guardFleetBaseQuality":0.4,
+	"cncs_guardFleetQualityPerNexus":0.1,
+	# Guards only have gamma cores until the player has this many Nexuses.
+	"cncs_nexusesForBetaGuards":3,
+	"cncs_nexusesForAlphaGuards":6,
+
+	# The Omega hunt starts when the player destroys a Remnant Nexus or capital ship, meets Omega or Threat ships,
+	# or reaches this level.
+	"cncs_huntLevel":10,
+	"cncs_firstHuntDaysMin":5,
+	"cncs_firstHuntDaysMax":10,
+	# Days until a hunting fleet gives up
+	"cncs_huntDuration":40,
+	# Four tiers: from how many Nexuses on, the size of the Remnant escort in fleet points, and the days between the end
+	# of one hunt and the start of the next. The Omega ships are 1 shard, 2 shards, 1 facet and 1 shard, and 1 tesseract
+	# and 2 shards.
+	"cncs_hunt1_nexuses":0,
+	"cncs_hunt1_points":40,
+	"cncs_hunt1_days":60,
+	"cncs_hunt2_nexuses":3,
+	"cncs_hunt2_points":80,
+	"cncs_hunt2_days":45,
+	"cncs_hunt3_nexuses":6,
+	"cncs_hunt3_points":130,
+	"cncs_hunt3_days":30,
+	"cncs_hunt4_nexuses":10,
+	"cncs_hunt4_points":200,
+	"cncs_hunt4_days":20,
+
+	# Attacks on Nexuses by the Hegemony, Tri-Tachyon and the Knights of Ludd. They start after this many days, or as
+	# soon as the player has this many Nexuses.
+	"cncs_attackGraceDays":180,
+	"cncs_attackNexuses":3,
+	# Only Nexuses within this distance from the center of the map are attacked. One light-year is 2000.
+	"cncs_attackRadius":30000,
+	"cncs_firstAttackDaysMin":5,
+	"cncs_firstAttackDaysMax":15,
+	# Days between the end of one attack and the next
+	"cncs_attackDaysMin":60,
+	"cncs_attackDaysMax":90,
+	# Days the fleets prepare before they leave. The player knows about the attack during that time.
+	"cncs_attackWarningDays":15,
+	# Total size of the attacking fleets. 1 is a small patrol, and 10 is the largest fleet of a faction. While the player
+	# is away, a Nexus with a beta core holds against a size of about 6, and one with an alpha core against about 8.
+	"cncs_attackBaseSize":5,
+	"cncs_attackSizePerNexus":1,
+	"cncs_attackMaxSize":14,
+
+	# Nexus Dominion skills
+	"cncs_rapidAssemblyPercent":25,
+	"cncs_deepExtractionPercent":25,
+	"cncs_droneFoundryStoragePercent":50,
+	"cncs_endlessLaborStoragePercent":50,
+	"cncs_rootedDefensesPercent":50,
+	"cncs_falseLedgersPercent":25,
+	"cncs_parasiticConstructionPercent":50,
+	"cncs_perfectReplicationPercent":20,
+	"cncs_chorusPointsPerNexus":30,
+
+	"ruleCommandPackages":["mllhild.corruptedneuko.rulecmd"],
+
+	"graphics":{
+		"cncs_portraits":{
+			# Named like the core they belong to. The player has the one of the crown princess.
+			"gamma_core":"graphics/cncs/portraits/gamma.png",
+			"beta_core":"graphics/cncs/portraits/beta.png",
+			"alpha_core":"graphics/cncs/portraits/alpha.png",
+			"uaf_courtesan_core":"graphics/cncs/portraits/courtesan.png",
+			"uaf_princess_core":"graphics/cncs/portraits/princess.png",
+			"uaf_crown_princess_core":"graphics/cncs/portraits/crown_princess.png",
+			"cncs_aer1a_core":"graphics/cncs/portraits/aer1a.png"
+		},
+		"cncs_cores":{
+			"uaf_courtesan_core":"graphics/cncs/cores/courtesan.png",
+			"uaf_princess_core":"graphics/cncs/cores/princess.png",
+			"uaf_crown_princess_core":"graphics/cncs/cores/crown_princess.png",
+			"cncs_aer1a_core":"graphics/cncs/cores/aer1a.png"
+		},
+		"illustrations":{
+			# All pictures are 480 by 300 pixels.
+			"cncs_birth":"graphics/cncs/illustrations/birth.png",
+			"cncs_respawn":"graphics/cncs/illustrations/respawn.png",
+			"cncs_nexusMenu":"graphics/cncs/illustrations/nexusMenu.png",
+			"cncs_silentStation":"graphics/cncs/illustrations/silentStation.png",
+			"cncs_victory":"graphics/cncs/illustrations/victory.png",
+			# One picture for each of the core's monologues in data/strings/cncs_events.md.
+			"cncs_colony_1":"graphics/cncs/illustrations/colony_1.png",
+			"cncs_colony_2":"graphics/cncs/illustrations/colony_2.png",
+			"cncs_colony_3":"graphics/cncs/illustrations/colony_3.png",
+			"cncs_colony_4":"graphics/cncs/illustrations/colony_4.png",
+			"cncs_colony_5":"graphics/cncs/illustrations/colony_5.png",
+			"cncs_colony_6":"graphics/cncs/illustrations/colony_6.png",
+			"cncs_colony_7":"graphics/cncs/illustrations/colony_7.png",
+			"cncs_colony_8":"graphics/cncs/illustrations/colony_8.png",
+			"cncs_colony_9":"graphics/cncs/illustrations/colony_9.png",
+			"cncs_colony_10":"graphics/cncs/illustrations/colony_10.png",
+			"cncs_colony_11":"graphics/cncs/illustrations/colony_11.png",
+			"cncs_colony_12":"graphics/cncs/illustrations/colony_12.png",
+			"cncs_remnantNexus_1":"graphics/cncs/illustrations/remnantNexus_1.png",
+			"cncs_remnantNexus_2":"graphics/cncs/illustrations/remnantNexus_2.png",
+			"cncs_remnantNexus_3":"graphics/cncs/illustrations/remnantNexus_3.png",
+			"cncs_remnantNexus_4":"graphics/cncs/illustrations/remnantNexus_4.png",
+			"cncs_remnantNexus_5":"graphics/cncs/illustrations/remnantNexus_5.png",
+			"cncs_remnantNexus_6":"graphics/cncs/illustrations/remnantNexus_6.png",
+			"cncs_remnantNexus_7":"graphics/cncs/illustrations/remnantNexus_7.png",
+			"cncs_remnantNexus_8":"graphics/cncs/illustrations/remnantNexus_8.png",
+			"cncs_damagedNexus_1":"graphics/cncs/illustrations/damagedNexus_1.png",
+			"cncs_damagedNexus_2":"graphics/cncs/illustrations/damagedNexus_2.png",
+			"cncs_damagedNexus_3":"graphics/cncs/illustrations/damagedNexus_3.png",
+			"cncs_intactNexus_1":"graphics/cncs/illustrations/intactNexus_1.png",
+			"cncs_intactNexus_2":"graphics/cncs/illustrations/intactNexus_2.png",
+			"cncs_intactNexus_3":"graphics/cncs/illustrations/intactNexus_3.png"
+		}
+	}
+}

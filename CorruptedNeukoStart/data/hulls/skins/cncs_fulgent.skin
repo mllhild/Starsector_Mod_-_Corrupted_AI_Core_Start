@@ -1,0 +1,10 @@
+{
+	"baseHullId":"fulgent",
+	"skinHullId":"cncs_fulgent",
+	"hullName":"Corrupted Fulgent",
+	"descriptionId":"fulgent",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cncs_corrupted"]
+}

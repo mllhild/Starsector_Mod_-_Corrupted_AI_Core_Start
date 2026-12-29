@@ -1,0 +1,10 @@
+{
+	"baseHullId":"bastillon",
+	"skinHullId":"cncs_bastillon",
+	"hullName":"Corrupted Bastillon",
+	"descriptionId":"bastillon",
+	"tags":[],
+	"removeHints":["UNBOARDABLE"],
+	"removeBuiltInMods":["automated"],
+	"builtInMods":["cncs_corrupted"]
+}

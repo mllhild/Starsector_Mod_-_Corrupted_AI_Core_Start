@@ -1,0 +1,42 @@
+{
+	"id": "cncs_system_overdrive",
+	"governingAptitude": "cncs_direct_control",
+	"compressHullmods": false,
+	"elite": true,
+	"scope": "PILOTED_SHIP",
+	"effectGroups": [
+		{
+			"requiredSkillLevel": 1,
+			"effectBasedOnLevel": false,
+			"effects": [
+				{
+					"type": "SHIP",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.SystemsExpertise$Level1"
+				},
+				{
+					"type": "SHIP",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.SystemsExpertise$Level2"
+				},
+				{
+					"type": "SHIP",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.SystemsExpertise$Level3"
+				},
+				{
+					"type": "SHIP",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.SystemsExpertise$Level4"
+				}
+			]
+		},
+		{
+			"name": "Elite",
+			"requiredSkillLevel": 2,
+			"effectBasedOnLevel": false,
+			"effects": [
+				{
+					"type": "SHIP",
+					"script": "com.fs.starfarer.api.impl.campaign.skills.SystemsExpertise$Level8"
+				}
+			]
+		}
+	]
+}

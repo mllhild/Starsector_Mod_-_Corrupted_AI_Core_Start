@@ -54,20 +54,27 @@ public final class CorruptedRules {
 		MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
 		stats.getOfficerNumber().modifyFlat(OFFICER_LIMIT_ID, EXTRA_OFFICERS, "Corrupted cores");
 
-		override("xpGainMult", 0f);
-		lockLevel(stats.getLevel());
-		override("officerSalaryBase", 0f);
-		override("officerSalaryPerLevel", 0f);
-
 		Global.getSector().getCharacterData().addHullMod(CorruptedHulls.CONVERSION);
 		CoreInterfaceAbility.grant(Global.getSector().getPlayerFleet());
 		// The player never keeps a colony, so the game should not ask them to name a faction after the first one.
 		Global.getSector().getMemoryWithoutUpdate().set(FACTION_NAMED_KEY, true);
-		hideOtherAptitudes();
 		Nexuses.register();
 		Conquest.register();
 		Threats.register();
 		Victory.register();
+	}
+
+	/**
+	 * Call once per load, but not before the campaign runs. The mod "Corrupted Neuko Core Start" changes the same settings,
+	 * and puts the normal ones back while a game loads. If this ran earlier, that could undo it.
+	 */
+	static void changeGlobals() {
+		override("xpGainMult", 0f);
+		lockLevel(Global.getSector().getPlayerStats().getLevel());
+		override("officerSalaryBase", 0f);
+		override("officerSalaryPerLevel", 0f);
+		hideOtherAptitudes();
+		Victory.changeGlobals();
 	}
 
 	/** XP is taken back by CorruptedFleetScript, but must not cause a level-up before that. */

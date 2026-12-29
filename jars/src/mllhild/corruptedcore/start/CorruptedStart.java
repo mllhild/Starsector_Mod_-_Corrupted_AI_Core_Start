@@ -13,13 +13,13 @@ import com.fs.starfarer.api.campaign.CargoAPI;
 import com.fs.starfarer.api.campaign.CargoAPI.CargoItemType;
 import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogPlugin;
-import com.fs.starfarer.api.campaign.LocationAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.SpecialItemData;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.AbilityPlugin;
+import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.GateEntityPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Abilities;
@@ -36,7 +36,6 @@ import mllhild.corruptedcore.CorruptedRules;
 import mllhild.corruptedcore.RemnantHunters;
 import mllhild.corruptedcore.nexus.CorruptedFaction;
 import mllhild.corruptedcore.progression.CoreInterfaceAbility;
-import mllhild.corruptedcore.uaf.Neukos;
 
 /** Everything that is specific to a save made with the corrupted core start. */
 public final class CorruptedStart {
@@ -44,8 +43,6 @@ public final class CorruptedStart {
 	private static final Logger log = Global.getLogger(CorruptedStart.class);
 
 	private static final String START_KEY = "$cacs_start";
-	/** The name of the Origin. Missing in saves from before version 0.13.0, which all have the first one. */
-	private static final String ORIGIN_KEY = "$cacs_origin";
 	private static final String INTRO_KEY = "$cacs_showIntro";
 	private static final String RESPAWN_KEY = "$cacs_showRespawn";
 
@@ -64,10 +61,9 @@ public final class CorruptedStart {
 	}
 
 	/** Called while the new sector is being made. */
-	static void markNewSave(Origin origin) {
+	static void markNewSave() {
 		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
 		memory.set(START_KEY, true);
-		memory.set(ORIGIN_KEY, origin.name());
 		memory.set(INTRO_KEY, true);
 	}
 
@@ -75,46 +71,19 @@ public final class CorruptedStart {
 		return Global.getSector().getMemoryWithoutUpdate().getBoolean(START_KEY);
 	}
 
-	public static Origin getOrigin() {
-		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
-		return memory.contains(ORIGIN_KEY) ? Origin.valueOf(memory.getString(ORIGIN_KEY)) : Origin.REMNANT;
-	}
-
 	/** Runs once, after every mod has finished setting up the new game. Nexerelin has placed the fleet by then. */
 	public static void begin() {
 		CampaignFleetAPI player = Global.getSector().getPlayerFleet();
-		Origin origin = getOrigin();
-		// The Neuko has two skills of its own instead.
-		Global.getSector().getPlayerStats().setPoints(origin == Origin.NEUKO ? 0 : 1);
+		MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
+		stats.setPoints(1);
 
 		CorruptedRules.activate();
 		makeEveryoneHostile();
 		closeGalatiaQuests();
 		closeGates(player.getCargo());
-		Blueprints.begin(origin);
-		if (origin == Origin.NEUKO) {
-			beginNeuko(player);
-		} else {
-			beginRemnant(player);
-		}
-	}
-
-	private static void beginNeuko(CampaignFleetAPI player) {
-		keepNeukoSkills();
-		StartingFleet.damageAutomata(player);
+		Blueprints.forgetHumanShips();
 		StartingFleet.restoreReadiness(player);
-		SectorEntityToken battlefield = NeukoGrave.create();
-		moveTo(player, battlefield.getContainingLocation(), battlefield.getLocation());
-		log.info("Started in the Abyss, at " + battlefield.getLocationInHyperspace());
-	}
 
-	/** Reassigning skills would take them away, so CorruptedFleetScript repeats this every day. */
-	public static void keepNeukoSkills() {
-		if (getOrigin() == Origin.NEUKO) Neukos.installPlayerSkills(Global.getSector().getPlayerStats());
-	}
-
-	private static void beginRemnant(CampaignFleetAPI player) {
-		StartingFleet.restoreReadiness(player);
 		CampaignFleetAPI nexus = HomeNexus.findOrCreate();
 		if (nexus == null) {
 			log.error("Found no star system for the starting Nexus, so the fleet stays where Nexerelin put it");
@@ -128,27 +97,25 @@ public final class CorruptedStart {
 		// A Nexus that was only just added is not on its orbit until this runs.
 		if (nexus.getOrbit() != null) nexus.getOrbit().updateLocation();
 
+		StarSystemAPI system = (StarSystemAPI) nexus.getContainingLocation();
+		player.getContainingLocation().removeEntity(player);
+		system.addEntity(player);
+		Global.getSector().setCurrentLocation(system);
+		system.setEnteredByPlayer(true);
+
 		// On the far side of the Nexus from the star.
 		Vector2f outward = Misc.getUnitVectorAtDegreeAngle(
 				Misc.getAngleInDegrees(new Vector2f(), nexus.getLocation()));
-		moveTo(player, nexus.getContainingLocation(),
-				new Vector2f(nexus.getLocation().x + outward.x * DISTANCE_FROM_NEXUS,
-						nexus.getLocation().y + outward.y * DISTANCE_FROM_NEXUS));
+		player.setLocation(nexus.getLocation().x + outward.x * DISTANCE_FROM_NEXUS,
+				nexus.getLocation().y + outward.y * DISTANCE_FROM_NEXUS);
+		player.setVelocity(0f, 0f);
+
+		turnOffTransponder(player);
 
 		Misc.clearAreaAroundPlayer(CLEAR_DISTANCE);
 		CampaignFleetAPI hunters = RemnantHunters.spawn(player, HUNTER_POINTS,
 				-outward.y * HUNTER_DISTANCE, outward.x * HUNTER_DISTANCE, nexus);
 		if (hunters == null) log.warn("Could not create the first hunter fleet");
-	}
-
-	private static void moveTo(CampaignFleetAPI player, LocationAPI system, Vector2f position) {
-		player.getContainingLocation().removeEntity(player);
-		system.addEntity(player);
-		Global.getSector().setCurrentLocation(system);
-		((StarSystemAPI) system).setEnteredByPlayer(true);
-		player.setLocation(position.x, position.y);
-		player.setVelocity(0f, 0f);
-		turnOffTransponder(player);
 	}
 
 	private static void turnOffTransponder(CampaignFleetAPI player) {
@@ -223,7 +190,7 @@ public final class CorruptedStart {
 	public static void showPendingStory() {
 		MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
 		if (memory.getBoolean(INTRO_KEY)) {
-			show(new IntroDialog(getOrigin()), INTRO_KEY);
+			show(new IntroDialog(), INTRO_KEY);
 		} else if (memory.getBoolean(RESPAWN_KEY)) {
 			show(new RespawnDialog(), RESPAWN_KEY);
 		}

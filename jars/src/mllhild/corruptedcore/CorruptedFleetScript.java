@@ -17,7 +17,6 @@ import mllhild.corruptedcore.nexus.CorruptedFaction;
 import mllhild.corruptedcore.progression.CoreInterfaceAbility;
 import mllhild.corruptedcore.progression.CoreProgression;
 import mllhild.corruptedcore.skills.ScavengerSkills;
-import mllhild.corruptedcore.start.AbyssTravel;
 import mllhild.corruptedcore.start.CorruptedStart;
 import mllhild.corruptedcore.threats.Threats;
 import mllhild.corruptedcore.victory.Victory;
@@ -29,6 +28,7 @@ public class CorruptedFleetScript implements EveryFrameScript {
 
 	private static final Logger log = Global.getLogger(CorruptedFleetScript.class);
 
+	private boolean globalsChanged;
 	private CampaignFleetAPI lastFleet;
 	private final IntervalUtil dailyInterval = new IntervalUtil(1f, 1f);
 
@@ -45,6 +45,10 @@ public class CorruptedFleetScript implements EveryFrameScript {
 	@Override
 	public void advance(float amount) {
 		if (!CorruptedRules.isActive()) return;
+		if (!globalsChanged) {
+			CorruptedRules.changeGlobals();
+			globalsChanged = true;
+		}
 		CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
 		if (fleet == null) return;
 
@@ -78,11 +82,9 @@ public class CorruptedFleetScript implements EveryFrameScript {
 		lastFleet = fleet;
 
 		if (Global.getSector().isPaused()) return;
-		AbyssTravel.apply(fleet);
 		dailyInterval.advance(Global.getSector().getClock().convertToDays(amount));
 		if (dailyInterval.intervalElapsed()) {
 			CorruptedStart.makeEveryoneHostile();
-			CorruptedStart.keepNeukoSkills();
 			CorruptedFaction.setRelations();
 			Victory.check();
 		}

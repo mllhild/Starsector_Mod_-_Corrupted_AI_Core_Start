@@ -1,0 +1,12 @@
+{
+	# Holds the storage of a Corrupted Nexus. The station the player sees is a fleet, and a fleet can't hold storage.
+	"cncs_nexus_dock":{
+		"defaultName":"Corrupted Nexus",
+		"defaultRadius":0,
+		"showInCampaign":false,
+		"showIconOnMap":false,
+		"showNameOnMap":false,
+		"interactable":false,
+		"tags":["non_clickable", "no_entity_tooltip"],
+	},
+}

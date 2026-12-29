@@ -15,7 +15,7 @@ import mllhild.corruptedcore.CorruptedRules;
 /** The player's level, which only rises by consuming AI cores. */
 public final class CoreProgression {
 
-	/** The base game's cores that can be consumed or corrupted, weakest first. Neuko cores have their own screen. */
+	/** The cores that can be consumed or corrupted, weakest first. */
 	public static final List<String> CORES = Collections.unmodifiableList(Arrays.asList(
 			Commodities.GAMMA_CORE, Commodities.BETA_CORE, Commodities.ALPHA_CORE, Commodities.OMEGA_CORE));
 

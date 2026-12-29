@@ -52,7 +52,6 @@ public final class Victory {
 
 	/** Called on every load. */
 	public static void register() {
-		disableNexVictory();
 		// A faction without colonies stays gone, or the player's work would be undone.
 		SectorManager.setAllowRespawnFactions(false, false);
 		// The game returns its own list, which shrinks with every removal.
@@ -63,12 +62,12 @@ public final class Victory {
 	}
 
 	/** Nexerelin would otherwise announce a winner as soon as few enough factions are left. */
-	private static void disableNexVictory() {
+	public static void changeGlobals() {
 		if (originalNexVictory == null) originalNexVictory = NexConfig.enableVictory;
 		NexConfig.enableVictory = false;
 	}
 
-	/** Undoes the change that would carry over into another save. */
+	/** Undoes {@link #changeGlobals}, which would carry over into another save. */
 	public static void restoreGlobals() {
 		if (originalNexVictory != null) NexConfig.enableVictory = originalNexVictory;
 		originalNexVictory = null;
@@ -81,7 +80,7 @@ public final class Victory {
 	/** Runs once a day. */
 	public static void check() {
 		// Changing any of Nexerelin's settings in the game reloads this one too.
-		disableNexVictory();
+		changeGlobals();
 		get().checkProgress();
 	}
 

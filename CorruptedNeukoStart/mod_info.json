@@ -1,0 +1,15 @@
+{
+	"id":"mllhild_corruptedneuko",
+	"name":"Corrupted Neuko Core Start",
+	"author":"mllhild",
+	"version":"0.1.0",
+	"description":"Adds a Nexerelin custom start as a Neuko core of the United Aurora Federation that was corrupted by Shrouded Dwellers. Eat other cores to grow, turn stations into Corrupted Nexuses, and silence a Sector where everyone is your enemy. Other starts are not affected.",
+	"gameVersion":"0.98.5a-RC9",
+	"jars":["jars/corruptedneuko.jar"],
+	"modPlugin":"mllhild.corruptedneuko.CorruptedNeukoModPlugin",
+	"dependencies":[
+		{"id":"nexerelin", "name":"Nexerelin"},
+		{"id":"aaacrew_replacer", "name":"Crew Replacer"},
+		{"id":"uaf", "name":"United Aurora Federation"}
+	]
+}

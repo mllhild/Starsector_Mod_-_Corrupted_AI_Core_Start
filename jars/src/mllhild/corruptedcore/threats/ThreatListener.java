@@ -9,8 +9,6 @@ import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.Misc;
 
-import mllhild.corruptedcore.start.CorruptedStart;
-import mllhild.corruptedcore.start.Origin;
 import mllhild.corruptedcore.voice.Texts;
 
 /** Notices the fights and encounters that start the Omega hunt or open the gates. */
@@ -48,9 +46,7 @@ class ThreatListener extends BaseCampaignEventListener {
 		for (FleetMemberAPI member : members) {
 			if (isOmega(member)) {
 				OmegaHunt.start(Texts.get("omegaHunt.cause.omega"));
-			} else if (member.getHullSpec().hasTag(Tags.THREAT)
-					// The Neuko comes from the Dwellers, so meeting them is nothing new.
-					|| member.getHullSpec().hasTag(Tags.DWELLER) && CorruptedStart.getOrigin() != Origin.NEUKO) {
+			} else if (member.getHullSpec().hasTag(Tags.THREAT) || member.getHullSpec().hasTag(Tags.DWELLER)) {
 				OmegaHunt.start(Texts.get("omegaHunt.cause.hidden"));
 			}
 		}

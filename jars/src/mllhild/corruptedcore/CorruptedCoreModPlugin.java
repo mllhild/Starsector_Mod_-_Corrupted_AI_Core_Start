@@ -5,7 +5,6 @@ import com.fs.starfarer.api.Global;
 
 import mllhild.corruptedcore.start.Blueprints;
 import mllhild.corruptedcore.start.CorruptedStart;
-import mllhild.corruptedcore.uaf.Aer1a;
 import mllhild.corruptedcore.voice.Texts;
 
 public class CorruptedCoreModPlugin extends BaseModPlugin {
@@ -27,14 +26,13 @@ public class CorruptedCoreModPlugin extends BaseModPlugin {
 			CorruptedStart.begin();
 		} else if (CorruptedRules.isActive()) {
 			CorruptedRules.apply();
-			Blueprints.removeForgotten();
-			Aer1a.register();
+			Blueprints.removeForgottenShips();
 		}
 		Global.getSector().addTransientScript(new CorruptedFleetScript());
 	}
 
 	@Override
 	public void beforeGameSave() {
-		Blueprints.keepLearned();
+		Blueprints.keepLearnedShips();
 	}
 }

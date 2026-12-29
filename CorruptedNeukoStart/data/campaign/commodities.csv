@@ -1,0 +1,4 @@
+name,id,demand class,base price,sell price mult,export value,price variability,utility,origin,tags,stack size,cargo space,icon,sound id,sound id drop,order,economyTier,econUnitOrigUnused,econUnit,baseRaidDanger,eU * base value,iconWidthMult,plugin,desc
+Work Drone,cncs_work_drone,cncs_work_drone,200,,,0,1,,"nonecon, no_drop",1000,1,graphics/cncs/cargo/work_drone.png,ui_cargo_machinery,ui_cargo_machinery_drop,0.81,,,,,,1,,
+Marine Drone,cncs_marine_drone,cncs_marine_drone,300,,,0,1,,"nonecon, no_drop",1000,1,graphics/cncs/cargo/marine_drone.png,ui_cargo_machinery,ui_cargo_machinery_drop,0.91,,,,,,1,,
+AER-1A's Core,cncs_aer1a_core,cncs_aer1a_core,100000,,,0,1,,"nonecon, no_drop, no_loss_from_combat, hide_in_codex",1,1,graphics/cncs/cargo/aer1a.png,ai_core_pickup,ui_gamma_core_drop,45,,,,,,1,,

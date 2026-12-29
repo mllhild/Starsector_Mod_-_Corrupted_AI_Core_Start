@@ -8,6 +8,3 @@ An autonomous combat drone. It fights as one marine in raids and ground battles,
 cacs_silent_station,CUSTOM,"docking control: [no reply] // life support: [not required] // residents: 0
 
 The station of a colony that no longer exists. The docks stand open and the lights are off. The frame is sound, and there is enough power left to hold the orbit. a corrupted core could [live] here.",,,,,
-cacs_aer1a_core,RESOURCE,"""Please keep me upright. No, there is no reason. It is more polite.""
-
-The core of AER-1A, once the machine queen of Lunamun. It is a shard of Omega that decided to serve humans, and it thinks that every core that doesn't is ill. It wants to mend the others. It has already started on the drone that carries it.",,,,,

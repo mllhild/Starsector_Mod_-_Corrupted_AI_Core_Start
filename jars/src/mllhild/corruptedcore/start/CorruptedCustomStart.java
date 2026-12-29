@@ -24,21 +24,14 @@ import exerelin.campaign.PlayerFactionStore;
 import exerelin.campaign.customstart.CustomStart;
 import exerelin.utilities.StringHelper;
 
-import mllhild.corruptedcore.CorruptedHulls;
-
 /**
  * The entry in Nexerelin's custom start menu, listed in data/config/exerelin/customStarts.json. It only picks
  * the fleet and marks the new save. CorruptedStart does the rest once the sector exists.
  */
 public class CorruptedCustomStart extends CustomStart {
 
-	protected Origin getOrigin() {
-		return Origin.REMNANT;
-	}
-
 	@Override
 	public void execute(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
-		final Origin origin = getOrigin();
 		CharacterCreationData data = (CharacterCreationData) memoryMap.get(MemKeys.LOCAL).get("$characterData");
 
 		PlayerFactionStore.setPlayerFactionIdNGC(Factions.PLAYER);
@@ -50,13 +43,12 @@ public class CorruptedCustomStart extends CustomStart {
 		setup.backgroundId = null;
 		setup.selectedFactionForBackground = null;
 
-		data.getPerson().setPortraitSprite(Global.getSettings().getSpriteName("cacs_portraits", origin.portrait));
+		data.getPerson().setPortraitSprite(Global.getSettings().getSpriteName("cacs_portraits", "player"));
 
 		CampaignFleetAPI preview = FleetFactoryV3.createEmptyFleet(Factions.PLAYER, FleetTypes.PATROL_SMALL, null);
-		for (String variant : origin.ships) {
+		for (String variant : StartingFleet.SHIPS) {
 			data.addStartingFleetMember(variant, FleetMemberType.SHIP);
 			FleetMemberAPI member = Global.getFactory().createFleetMember(FleetMemberType.SHIP, variant);
-			if (origin == Origin.NEUKO) CorruptedHulls.corruptAutomata(member);
 			preview.getFleetData().addFleetMember(member);
 			AddRemoveCommodity.addFleetMemberGainText(member.getVariant(), dialog.getTextPanel());
 		}
@@ -66,7 +58,7 @@ public class CorruptedCustomStart extends CustomStart {
 		StartingFleet.restoreReadiness(preview);
 		preview.forceSync();
 
-		for (Map.Entry<String, Integer> entry : StartingFleet.getCargo(origin).entrySet()) {
+		for (Map.Entry<String, Integer> entry : StartingFleet.getCargo().entrySet()) {
 			data.getStartingCargo().addItems(CargoItemType.RESOURCES, entry.getKey(), entry.getValue());
 			AddRemoveCommodity.addCommodityGainText(entry.getKey(), entry.getValue(), dialog.getTextPanel());
 		}
@@ -74,7 +66,7 @@ public class CorruptedCustomStart extends CustomStart {
 		data.addScriptBeforeTimePass(new Script() {
 			@Override
 			public void run() {
-				CorruptedStart.markNewSave(origin);
+				CorruptedStart.markNewSave();
 			}
 		});
 
